@@ -1,0 +1,177 @@
+'use client'
+
+import { useRef } from 'react'
+import type { Diagram, DiagramStep } from '@/data/types'
+import { gsap, useGSAP } from '@/lib/gsap'
+import { dur, ease } from '@/lib/motion'
+
+/* Diagram coordinate system (shared by the HTML nodes and the SVG edge layer). */
+const CELL_W = 280
+const CELL_H = 150
+const NODE_W = 196
+
+type Props = {
+  diagram: Diagram
+  step?: DiagramStep
+  variant?: 'full' | 'thumb'
+  className?: string
+}
+
+const pathPairs = (path: string[] = []) => new Set(path.slice(1).map((id, i) => `${path[i]}>${id}`))
+
+/**
+ * Signature #3, the assembling diagram. Nodes are real HTML text, positioned on a grid;
+ * edges live in an SVG with the same aspect ratio, so the two layers always line up.
+ * On step change the active path draws and a request dot travels it once (motion only).
+ */
+export function ArchitectureDiagram({ diagram, step, variant = 'full', className = '' }: Props) {
+  const root = useRef<HTMLDivElement>(null)
+  const dot = useRef<SVGCircleElement>(null)
+  const width = diagram.cols * CELL_W
+  const height = diagram.rows * CELL_H
+  const center = (id: string) => {
+    const n = diagram.nodes.find((x) => x.id === id)!
+    return { x: (n.col + 0.5) * CELL_W, y: (n.row + 0.5) * CELL_H }
+  }
+  const active = new Set(step?.active ?? diagram.nodes.map((n) => n.id))
+  const onPath = pathPairs(step?.path)
+  const stepKey = `${step?.active.join(',')}|${step?.path?.join(',')}`
+
+  useGSAP(
+    () => {
+      if (variant === 'thumb' || !root.current) return
+      if (!document.documentElement.classList.contains('motion')) return
+      const edges = root.current.querySelectorAll<SVGLineElement>('[data-edge-active="true"]')
+      gsap.fromTo(
+        edges,
+        { strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: dur.base, ease: ease.inout, stagger: dur.base * 0.6 },
+      )
+      const nodes = root.current.querySelectorAll('[data-node-active="true"]')
+      gsap.fromTo(
+        nodes,
+        { scale: 0.96 },
+        { scale: 1, duration: dur.reveal, ease: ease.out, stagger: 0.04 },
+      )
+
+      const path = step?.path ?? []
+      if (dot.current && path.length > 1) {
+        const pts = path.map(center)
+        const tl = gsap.timeline()
+        tl.set(dot.current, { attr: { cx: pts[0].x, cy: pts[0].y }, opacity: 1 })
+        pts
+          .slice(1)
+          .forEach((p) =>
+            tl.to(dot.current, {
+              attr: { cx: p.x, cy: p.y },
+              duration: dur.base,
+              ease: ease.inout,
+            }),
+          )
+        tl.to(dot.current, { opacity: 0, duration: dur.micro })
+      }
+    },
+    { scope: root, dependencies: [stepKey, variant], revertOnUpdate: true },
+  )
+
+  return (
+    <figure className={`diagram diagram--${variant} ${className}`} ref={root}>
+      <figcaption className="sr-only">
+        {diagram.title}. {diagram.description}
+      </figcaption>
+      <div
+        className="diagram__canvas"
+        style={{ aspectRatio: `${width} / ${height}` }}
+        aria-hidden="true"
+      >
+        <svg
+          className="diagram__edges"
+          viewBox={`0 0 ${width} ${height}`}
+          preserveAspectRatio="none"
+        >
+          {diagram.edges.map((e) => {
+            const a = center(e.from)
+            const b = center(e.to)
+            const isActive = onPath.has(`${e.from}>${e.to}`)
+            return (
+              <g key={`${e.from}-${e.to}`}>
+                <line
+                  x1={a.x}
+                  y1={a.y}
+                  x2={b.x}
+                  y2={b.y}
+                  className="diagram__edge"
+                  strokeDasharray={e.dashed ? '6 6' : undefined}
+                />
+                {isActive && variant === 'full' ? (
+                  <line
+                    x1={a.x}
+                    y1={a.y}
+                    x2={b.x}
+                    y2={b.y}
+                    className="diagram__edge diagram__edge--active"
+                    pathLength={1}
+                    strokeDasharray="1"
+                    data-edge-active="true"
+                  />
+                ) : null}
+                {e.label && variant === 'full' ? (
+                  <text
+                    x={(a.x + b.x) / 2}
+                    y={(a.y + b.y) / 2 - 12}
+                    className="diagram__edge-label"
+                    textAnchor="middle"
+                  >
+                    {e.label}
+                  </text>
+                ) : null}
+              </g>
+            )
+          })}
+          {variant === 'full' ? (
+            <circle ref={dot} r={6} cx={-20} cy={-20} className="diagram__dot" opacity={0} />
+          ) : null}
+        </svg>
+        {diagram.nodes.map((n) => {
+          const isActive = active.has(n.id)
+          return (
+            <div
+              key={n.id}
+              className={`diagram__node diagram__node--${n.variant ?? 'default'} ${isActive ? 'is-active' : ''}`}
+              data-node-active={isActive}
+              style={{
+                left: `${(((n.col + 0.5) * CELL_W) / width) * 100}%`,
+                top: `${(((n.row + 0.5) * CELL_H) / height) * 100}%`,
+                width: `${(NODE_W / width) * 100}%`,
+              }}
+            >
+              <span className="diagram__label">{n.label}</span>
+              {n.sub && variant === 'full' ? <span className="diagram__sub">{n.sub}</span> : null}
+            </div>
+          )
+        })}
+      </div>
+    </figure>
+  )
+}
+
+/** Mobile rendering: the step's path as a readable vertical list (no pinning, no motion). */
+export function DiagramPath({ diagram, step }: { diagram: Diagram; step: DiagramStep }) {
+  const ids = step.path && step.path.length ? step.path : step.active
+  const nodes = ids.map((id) => diagram.nodes.find((n) => n.id === id)!).filter(Boolean)
+  return (
+    <ol className="diagram-path" aria-label={`${diagram.title}, this step`}>
+      {nodes.map((n, i) => (
+        <li key={n.id} className={step.active.includes(n.id) ? 'is-active' : ''}>
+          <span className="diagram-path__label">{n.label}</span>
+          {n.sub ? <span className="t-mono t-muted">{n.sub}</span> : null}
+          {i < nodes.length - 1 ? (
+            <span className="diagram-path__arrow" aria-hidden="true">
+              ↓
+            </span>
+          ) : null}
+        </li>
+      ))}
+    </ol>
+  )
+}

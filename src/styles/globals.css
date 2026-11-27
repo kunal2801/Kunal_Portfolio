@@ -1,0 +1,634 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'Cascadia Mono', monospace;
+  --ease-out: var(--ease-out);
+  --ease-micro: var(--ease-micro);
+  --ease-inout: var(--ease-inout);
+}
+
+/* ---------- Base ---------- */
+
+html {
+  background: var(--l0-bg);
+  color: var(--fg);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variation-settings: 'wdth' 100;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-weight: 500;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Layout primitives ---------- */
+
+.shell {
+  position: relative;
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: calc(var(--margin) + var(--rail));
+  padding-right: var(--margin);
+}
+
+.grid-page {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+.layer {
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+  padding-block: var(--section-y);
+}
+
+/* ---------- Type helpers ---------- */
+
+.t-display {
+  font-size: var(--step-5);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'wdth' 85;
+  font-weight: 500;
+}
+.t-statement {
+  font-size: var(--step-4);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 88;
+  font-weight: 500;
+}
+.t-h2 {
+  font-size: var(--step-3);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+.t-h3 {
+  font-size: var(--step-2);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+.t-lead {
+  font-size: var(--step-1);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.t-muted {
+  color: var(--muted);
+}
+.measure {
+  max-width: 68ch;
+}
+
+/* ---------- Links ---------- */
+
+.link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out);
+  padding-bottom: 1px;
+}
+.link-u[aria-current='page'] {
+  background-size: 100% 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link-u:hover {
+    background-size: 100% 1px;
+  }
+}
+.link-u:focus-visible {
+  background-size: 100% 1px;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--dur-micro) var(--ease-micro);
+}
+@media (hover: hover) and (pointer: fine) {
+  a:hover > .arrow,
+  button:hover > .arrow {
+    transform: translateX(var(--shift-sm));
+  }
+  a:hover > .arrow-ne,
+  button:hover > .arrow-ne {
+    transform: translate(var(--shift-sm), calc(var(--shift-sm) * -1));
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+  transition:
+    transform var(--dur-micro) var(--ease-micro),
+    background-color var(--dur-instant) linear;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--field);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(calc(var(--shift-sm) * -1));
+  }
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: fixed;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 200;
+  transform: translateY(-200%);
+  background: var(--fg);
+  color: var(--bg);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Trace (signature #1) ---------- */
+
+.trace {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.trace__inner {
+  position: relative;
+  height: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+.trace__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--margin) + var(--rail) / 2 - 1px);
+  width: 2px;
+  background: var(--accent);
+  transform-origin: top;
+}
+.trace__base {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--margin) + var(--rail) / 2 - 0.5px);
+  width: 1px;
+  background: var(--line);
+}
+
+.marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+.marker__node {
+  position: absolute;
+  left: calc(var(--rail) / -2 - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  z-index: 2;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.marker.is-lit .marker__node,
+html:not(.motion) .marker__node {
+  background: var(--accent);
+}
+
+/* ---------- Reveal gating ----------
+   Initial hidden states apply only when JS + motion are on (html.motion).
+   html.motion-fallback (set by the inline boot script after 4s if the motion
+   runtime never reported ready) forces everything visible. */
+
+html.motion [data-reveal] {
+  visibility: hidden;
+}
+html.motion-fallback [data-reveal] {
+  visibility: visible !important;
+}
+
+/* ---------- Preloader ---------- */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  place-items: center;
+  background: var(--l3-bg);
+  color: var(--l3-fg);
+}
+html.is-preloading .preloader {
+  display: grid;
+}
+html.is-preloading body {
+  overflow: hidden;
+}
+.preloader__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--l3-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.preloader__label {
+  position: relative;
+  margin-top: var(--space-9);
+  opacity: 0;
+}
+
+/* ---------- Route transitions (signature #5) ---------- */
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.route) {
+  animation: route-out 350ms var(--ease-inout) both;
+}
+::view-transition-new(.route) {
+  animation: route-in 550ms var(--ease-inout) 250ms both;
+}
+@keyframes route-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--shift-md) * -1));
+  }
+}
+@keyframes route-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The accent wipe line is only painted while a "route" transition is active. */
+.route-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120;
+  view-transition-name: route-line;
+}
+html:active-view-transition-type(route) .route-line {
+  opacity: 1;
+}
+::view-transition-old(route-line) {
+  display: none;
+}
+::view-transition-new(route-line) {
+  animation: route-line 800ms var(--ease-inout) both;
+  transform-origin: left;
+}
+@keyframes route-line {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- Architecture diagram ---------- */
+
+.diagram {
+  container-type: inline-size;
+  margin: 0;
+}
+.diagram__canvas {
+  position: relative;
+  width: 100%;
+}
+.diagram__edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.diagram__edge {
+  stroke: var(--field);
+  stroke-width: 1.5;
+  fill: none;
+}
+.diagram__edge--active {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.diagram__edge-label {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+.diagram__dot {
+  fill: var(--accent);
+}
+.diagram__node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.6em 0.75em;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--field);
+  font-size: clamp(10px, calc(100cqw / 44), 17px);
+  line-height: 1.2;
+  transition:
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+.diagram--full .diagram__node {
+  font-size: clamp(11px, calc(100cqw / 40), 17px);
+}
+.diagram__node--planned {
+  box-shadow: inset 0 0 0 1px var(--field);
+  outline: 1px dashed var(--field);
+  outline-offset: 3px;
+}
+.diagram__node--external {
+  background: transparent;
+}
+.diagram__node.is-active {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.diagram__label {
+  font-weight: 500;
+}
+.diagram__sub {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.diagram-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block: var(--space-6);
+}
+.diagram-path li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--field);
+  position: relative;
+}
+.diagram-path li.is-active {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.diagram-path__label {
+  font-weight: 500;
+}
+.diagram-path__arrow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--space-2) * -1 - 0.7em);
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  color: var(--muted);
+  line-height: 1;
+  z-index: 1;
+}
+
+/* ---------- Work table (signature #6 lives in WorkTable.tsx) ---------- */
+
+.work-row {
+  position: relative;
+}
+.work-row__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+.work-row__link {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: var(--space-2) var(--gutter);
+  padding-block: var(--space-6);
+  align-items: baseline;
+}
+@media (min-width: 1024px) {
+  .work-row__link {
+    grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) 2rem;
+    padding-block: var(--space-7);
+  }
+}
+.work-row__index {
+  color: var(--muted);
+  transition: color var(--dur-micro) var(--ease-micro);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-row__link:hover .work-row__index {
+    color: var(--accent);
+  }
+}
+.work-row__link:focus-visible .work-row__index {
+  color: var(--accent);
+}
+
+.row-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: min(360px, 28vw);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--field);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-micro) var(--ease-micro);
+}
+.row-preview.is-visible {
+  opacity: 1;
+}
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  .row-preview {
+    display: none;
+  }
+}
+
+/* ---------- Stack bands ---------- */
+
+.stack-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .stack-band {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-xs);
+  box-shadow: inset 0 0 0 1px var(--field);
+}
+.tag--listed {
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+}
+
+/* ---------- Dev-only TODO notes ---------- */
+
+.todo-note {
+  display: block;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  outline: 1px dashed var(--accent);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}

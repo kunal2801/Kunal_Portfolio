@@ -1,0 +1,209 @@
+/* Design tokens. Source of truth: docs/design-direction.md §2.
+   Colours are per "layer" (L0 interface → L3 core). A section picks its layer with
+   [data-layer], which resolves the semantic vars (--bg, --fg, …) used by every component. */
+
+:root {
+  /* L0 Interface */
+  --l0-bg: #f2f1ec;
+  --l0-fg: #121417;
+  --l0-muted: #5b5f66;
+  --l0-line: #cfcdc4;
+  --l0-field: #83878d;
+  --l0-accent: #b4400f;
+  /* L1 Service */
+  --l1-bg: #e3e5e1;
+  --l1-fg: #121417;
+  --l1-muted: #50555c;
+  --l1-line: #c3c7c2;
+  --l1-field: #7a7f85;
+  --l1-accent: #a83b0c;
+  /* L2 Data */
+  --l2-bg: #171a1e;
+  --l2-fg: #ecede8;
+  --l2-muted: #9ba1a8;
+  --l2-line: #2c3137;
+  --l2-field: #6a7179;
+  --l2-accent: #ff8a4c;
+  /* L3 Core */
+  --l3-bg: #0c0e10;
+  --l3-fg: #ecede8;
+  --l3-muted: #8e959c;
+  --l3-line: #23272c;
+  --l3-field: #646b73;
+  --l3-accent: #ff8a4c;
+
+  --on-accent: #ffffff;
+
+  /* Type */
+  --step--1: clamp(0.75rem, 0.7319rem + 0.0806vw, 0.8125rem);
+  --step-0: clamp(1rem, 0.9637rem + 0.1613vw, 1.125rem);
+  --step-1: clamp(1.1875rem, 1.0968rem + 0.4032vw, 1.5rem);
+  --step-2: clamp(1.375rem, 1.1936rem + 0.8065vw, 2rem);
+  --step-3: clamp(1.875rem, 1.4032rem + 2.0968vw, 3.5rem);
+  --step-4: clamp(2.25rem, 1.4516rem + 3.5484vw, 5rem);
+  --step-5: clamp(2.75rem, 1.0806rem + 7.4194vw, 8.5rem);
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 192px;
+  --section-y: clamp(5rem, 14svh, 10rem);
+
+  /* Grid */
+  --page-max: 1680px;
+  --margin: 16px;
+  --gutter: 16px;
+  --cols: 4;
+  --rail: 24px; /* left column that carries the trace */
+
+  /* Shape */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --dur-instant: 120ms;
+  --dur-micro: 220ms;
+  --dur-base: 450ms;
+  --dur-reveal: 700ms;
+  --dur-route: 900ms;
+  --dur-intro: 1600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-micro: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --stagger-line: 60ms;
+  --stagger-row: 80ms;
+  --stagger-tag: 25ms;
+  --shift-sm: 3px;
+  --shift-md: 16px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --margin: 32px;
+    --gutter: 20px;
+    --cols: 8;
+    --rail: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --margin: clamp(24px, 4vw, 64px);
+    --gutter: clamp(16px, 1.6vw, 28px);
+    --cols: 12;
+    --rail: clamp(56px, 5vw, 88px);
+  }
+}
+
+/* Dark theme: the same descent as a strict lightest → darkest graphite ramp.
+   Contrast for every pair is listed in docs/design-direction.md §2.1. */
+:root[data-theme='dark'] {
+  --l0-bg: #1e2125;
+  --l1-bg: #171a1d;
+  --l2-bg: #111316;
+  --l3-bg: #0b0c0e;
+  --l0-fg: #ecede8;
+  --l1-fg: #ecede8;
+  --l0-muted: #a3a9b0;
+  --l1-muted: #a3a9b0;
+  --l2-muted: #a3a9b0;
+  --l3-muted: #a3a9b0;
+  --l0-line: #2f3338;
+  --l1-line: #2a2e33;
+  --l2-line: #24282d;
+  --l3-line: #1e2125;
+  --l0-field: #70777e;
+  --l1-field: #70777e;
+  --l2-field: #70777e;
+  --l3-field: #70777e;
+  --l0-accent: #ff8a4c;
+  --l1-accent: #ff8a4c;
+  --on-accent: #0c0e10;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --l0-bg: #1e2125;
+    --l1-bg: #171a1d;
+    --l2-bg: #111316;
+    --l3-bg: #0b0c0e;
+    --l0-fg: #ecede8;
+    --l1-fg: #ecede8;
+    --l0-muted: #a3a9b0;
+    --l1-muted: #a3a9b0;
+    --l2-muted: #a3a9b0;
+    --l3-muted: #a3a9b0;
+    --l0-line: #2f3338;
+    --l1-line: #2a2e33;
+    --l2-line: #24282d;
+    --l3-line: #1e2125;
+    --l0-field: #70777e;
+    --l1-field: #70777e;
+    --l2-field: #70777e;
+    --l3-field: #70777e;
+    --l0-accent: #ff8a4c;
+    --l1-accent: #ff8a4c;
+    --on-accent: #0c0e10;
+    color-scheme: dark;
+  }
+}
+
+/* Resolve semantic colours from a layer. The root defaults to L0. */
+:root,
+[data-layer='0'] {
+  --bg: var(--l0-bg);
+  --fg: var(--l0-fg);
+  --muted: var(--l0-muted);
+  --line: var(--l0-line);
+  --field: var(--l0-field);
+  --accent: var(--l0-accent);
+}
+[data-layer='1'] {
+  --bg: var(--l1-bg);
+  --fg: var(--l1-fg);
+  --muted: var(--l1-muted);
+  --line: var(--l1-line);
+  --field: var(--l1-field);
+  --accent: var(--l1-accent);
+}
+[data-layer='2'] {
+  --bg: var(--l2-bg);
+  --fg: var(--l2-fg);
+  --muted: var(--l2-muted);
+  --line: var(--l2-line);
+  --field: var(--l2-field);
+  --accent: var(--l2-accent);
+  --on-accent: #0c0e10;
+}
+[data-layer='3'] {
+  --bg: var(--l3-bg);
+  --fg: var(--l3-fg);
+  --muted: var(--l3-muted);
+  --line: var(--l3-line);
+  --field: var(--l3-field);
+  --accent: var(--l3-accent);
+  --on-accent: #0c0e10;
+}
+
+/* When LayerScroll is running, every layer reads the interpolated page colours
+   written on <html> instead of its own static set (see components/motion/LayerScroll). */
+html.layers-live,
+html.layers-live [data-layer]:not([data-layer-static]) {
+  --bg: var(--page-bg);
+  --fg: var(--page-fg);
+  --muted: var(--page-muted);
+  --line: var(--page-line);
+  --field: var(--page-field);
+  --accent: var(--page-accent);
+  --on-accent: var(--page-on-accent);
+}
