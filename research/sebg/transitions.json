@@ -1,0 +1,319 @@
+{
+  "intro": {
+    "pre": null,
+    "nav": {
+      "domContentLoaded": 2896,
+      "load": 2970
+    },
+    "fcp": 764,
+    "anims": [],
+    "firstTweens": [
+      [
+        1619,
+        "body.text-ink.font-sans.antialiased \"Hi, I'm Seb. Scroll down and I'll"
+      ],
+      [
+        1619,
+        "canvas.mascot.pointer-events-none.absolute[data-look,data-astro-transi"
+      ],
+      [
+        1974,
+        "div.mascot-bubble.pointer-events-none.absolute[data-astro-cid-oa4r7qw6"
+      ],
+      [
+        1974,
+        "div.mascot-handle.pointer-events-auto.absolute[data-astro-transition-p"
+      ],
+      [
+        1974,
+        "div.size-full.rounded-full.opacity-0[data-astro-cid-oa4r7qw6]"
+      ],
+      [
+        2962,
+        "canvas.pointer-events-none.absolute.top-0"
+      ],
+      [
+        2962,
+        "span.guess__coin.absolute.top-0"
+      ],
+      [
+        2962,
+        "html.bg-paper.lenis \"Sebastien Graf - Frontend Developer.tour\""
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ],
+      [
+        2962,
+        "img.size-full!.object-cover.transition-transform[data-astro-cid-j7pv25"
+      ]
+    ]
+  },
+  "href": "/projects/jaeger-le-coultre",
+  "transition": {
+    "url": "https://www.sebg.ch/projects/jaeger-le-coultre",
+    "anims": [
+      {
+        "kind": "CSSTransition",
+        "name": "scale",
+        "pseudo": "",
+        "target": "IMG.size-full!.object-cover.transition-transform",
+        "duration": 700,
+        "delay": 0,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "firstSeen": 19932,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"scale\":\"none\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"scale\":\"1.04\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "scale",
+        "pseudo": "",
+        "target": "CANVAS.pointer-events-none.absolute.top-0",
+        "duration": 700,
+        "delay": 0,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "firstSeen": 19932,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"scale\":\"none\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"scale\":\"1.04\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "box-shadow",
+        "pseudo": "",
+        "target": "DIV.size-full.rounded-full.opacity-0",
+        "duration": 500,
+        "delay": 0,
+        "easing": "ease",
+        "firstSeen": 21429,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"boxShadow\":\"rgb(251, 251, 248) 0px 0px 0px 4px, rgb(34, 97, 233) 0px 0px 0px 6px\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"boxShadow\":\"rgb(251, 251, 248) 0px 0px 0px 4px, rgb(144, 102, 31) 0px 0px 0px 6px\"}]"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "-ua-view-transition-group-anim-cover",
+        "pseudo": "::view-transition-group(cover)",
+        "target": "HTML.bg-paper",
+        "duration": 900,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 21429,
+        "keyframes": "[{\"offset\":0,\"easing\":\"cubic-bezier(0.87, 0, 0.13, 1)\",\"composite\":\"auto\",\"width\":\"439.688px\",\"transform\":\"matrix(1.02, 0, 0, 1.02, 40, 284)\",\"height\":\"293.125px\",\"backdropFilter\":\"none\"},{\"offset\":1,\"easing\":\"cubic-bezier(0.87, 0, 0.13, 1)\",\"composite\":\"replace\",\"width\":\"899.531px\",\"transform\":\"mat"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "-ua-view-transition-group-anim-root",
+        "pseudo": "::view-transition-group(root)",
+        "target": "HTML.bg-paper",
+        "duration": 250,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 21430,
+        "keyframes": "[{\"offset\":0,\"easing\":\"ease\",\"composite\":\"auto\",\"width\":\"1440px\",\"transform\":\"matrix(1, 0, 0, 1, 0, 0)\",\"height\":\"900px\",\"backdropFilter\":\"none\"},{\"offset\":1,\"easing\":\"ease\",\"composite\":\"replace\",\"width\":\"1440px\",\"transform\":\"matrix(1, 0, 0, 1, 0, 0)\",\"height\":\"900px\",\"backdropFilter\":\"none\"}]"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "-ua-view-transition-group-anim-mascot",
+        "pseudo": "::view-transition-group(mascot)",
+        "target": "HTML.bg-paper",
+        "duration": 250,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 21430,
+        "keyframes": "[{\"offset\":0,\"easing\":\"ease\",\"composite\":\"auto\",\"width\":\"1440px\",\"transform\":\"matrix(1, 0, 0, 1, 0, 0)\",\"height\":\"900px\",\"backdropFilter\":\"none\"},{\"offset\":1,\"easing\":\"ease\",\"composite\":\"replace\",\"width\":\"1440px\",\"transform\":\"matrix(1, 0, 0, 1, 0, 0)\",\"height\":\"900px\",\"backdropFilter\":\"none\"}]"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "flood",
+        "pseudo": "::view-transition-new(root)",
+        "target": "HTML.bg-paper",
+        "duration": 900,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 21430,
+        "keyframes": "[{\"offset\":0,\"easing\":\"cubic-bezier(0.65, 0, 0.35, 1)\",\"composite\":\"auto\",\"clipPath\":\"circle(80px at 104px 796px)\"},{\"offset\":1,\"easing\":\"cubic-bezier(0.65, 0, 0.35, 1)\",\"composite\":\"auto\",\"clipPath\":\"circle(1555.16px at 104px 796px)\"}]"
+      }
+    ],
+    "tweens": [
+      {
+        "el": "picture.relative.block.aspect-[3/2][data-cover,data-dither]",
+        "start": 5295,
+        "dur": 178,
+        "n": 6,
+        "from": "view-transition-name: cover;",
+        "to": "view-transition-name: cover; translate: none; rotate: none; scale: none; transform: scale(1.02, 1.02);"
+      },
+      {
+        "el": "html.bg-paper.lenis \"Sebastien Graf - Frontend Developer.tour\"",
+        "start": 5295,
+        "dur": 5394,
+        "n": 4,
+        "from": "class:bg-paper",
+        "to": "class:bg-paper lenis"
+      },
+      {
+        "el": "span.tour__host.[grid-area:1/1][data-astro-cid-j7pv25f6] \"valdannivier",
+        "start": 6335,
+        "dur": 0,
+        "n": 3,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"
+      },
+      {
+        "el": "img.tour__look.invisible.size-full![data-astro-cid-j7pv25f6,data-astro",
+        "start": 6335,
+        "dur": 0,
+        "n": 4,
+        "from": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;",
+        "to": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;"
+      },
+      {
+        "el": "img.tour__look.invisible.size-full![data-astro-cid-j7pv25f6,data-astro",
+        "start": 6335,
+        "dur": 0,
+        "n": 4,
+        "from": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;",
+        "to": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;"
+      },
+      {
+        "el": "img.tour__look.invisible.size-full![data-astro-cid-j7pv25f6,data-astro",
+        "start": 6335,
+        "dur": 0,
+        "n": 4,
+        "from": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;",
+        "to": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;"
+      },
+      {
+        "el": "img.tour__look.invisible.size-full![data-astro-cid-j7pv25f6,data-astro",
+        "start": 6335,
+        "dur": 0,
+        "n": 4,
+        "from": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;",
+        "to": "--fit: cover; --pos: center; opacity: 0; visibility: hidden;"
+      },
+      {
+        "el": "div.mascot-bubble.pointer-events-none.absolute[data-astro-cid-oa4r7qw6",
+        "start": 6803,
+        "dur": 515,
+        "n": 5,
+        "from": "max-width: 439.68px; transform: translate(915px, 319px); --tail: 160px;",
+        "to": "max-width: 439.68px; transform: translate(1079px, 255px); --tail: 160px;"
+      },
+      {
+        "el": "div.mascot-handle.pointer-events-auto.absolute[data-astro-transition-p",
+        "start": 6803,
+        "dur": 515,
+        "n": 9,
+        "from": "transform: translate(932px, 461px); width: 282px; height: 510px;",
+        "to": "transform: translate(1074px, 407px); width: 328px; height: 592px;"
+      },
+      {
+        "el": "img.case-hero__image.size-full!.object-cover[data-astro-image]",
+        "start": 10689,
+        "dur": 932,
+        "n": 3,
+        "from": "--fit: cover; --pos: center; opacity: 0;",
+        "to": "--fit: cover; --pos: center;"
+      },
+      {
+        "el": "div.mascot-bubble__body.opacity-0[data-astro-cid-oa4r7qw6] \"This is Ja",
+        "start": 10689,
+        "dur": 349,
+        "n": 8,
+        "from": "translate: none; rotate: none; scale: none; transform: scale(0.9, 0.9);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"
+      },
+      {
+        "el": "div.word \"Jaeger-LeCoultre\"",
+        "start": 10689,
+        "dur": 1481,
+        "n": 18,
+        "from": "position: relative; display: inline-block; translate: none; rotate: none; scale: none; transform: translate(0%",
+        "to": "position: relative; display: inline-block; translate: none; rotate: none; scale: none; transform: translate(0p"
+      },
+      {
+        "el": "div.col-span-2 \"Year 2025\"",
+        "start": 10689,
+        "dur": 1303,
+        "n": 23,
+        "from": "translate: none; rotate: none; scale: none; opacity: 0; transform: translate(0px, 16px);",
+        "to": "translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);"
+      },
+      {
+        "el": "div.col-span-2.md:col-span-3 \"Role Full-stack development\"",
+        "start": 10689,
+        "dur": 1303,
+        "n": 23,
+        "from": "translate: none; rotate: none; scale: none; opacity: 0; transform: translate(0px, 16px);",
+        "to": "translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);"
+      },
+      {
+        "el": "div.col-span-4.md:col-span-3 \"Stack Laravel, Vue, Storybook\"",
+        "start": 10689,
+        "dur": 1481,
+        "n": 23,
+        "from": "translate: none; rotate: none; scale: none; opacity: 0; transform: translate(0px, 16px);",
+        "to": "translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);"
+      }
+    ]
+  },
+  "urlBefore": "https://www.sebg.ch/"
+}

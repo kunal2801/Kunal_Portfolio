@@ -1,0 +1,482 @@
+{
+  "intro": {
+    "pre": {
+      "firstSeen": 4979,
+      "texts": [
+        [
+          4979,
+          "000 %"
+        ],
+        [
+          12292,
+          "LOADING 044 %"
+        ],
+        [
+          20867,
+          "LOADING 048 %"
+        ],
+        [
+          27526,
+          "LOADING 100 %"
+        ]
+      ]
+    },
+    "nav": {
+      "domContentLoaded": 5024,
+      "load": 7610
+    },
+    "fcp": 5644,
+    "anims": [
+      {
+        "kind": "CSSAnimation",
+        "name": "topbar-blend",
+        "pseudo": "",
+        "target": "HEADER.topbar.is-blend",
+        "duration": {},
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 3,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"mixBlendMode\":\"difference\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"mixBlendMode\":\"difference\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "transform",
+        "pseudo": "",
+        "target": "TIME.hb1-date",
+        "duration": 450,
+        "delay": 0,
+        "easing": "cubic-bezier(0.11, 0.06, 0.18, 1)",
+        "firstSeen": 5463,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"none\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"translate(0%, 100%)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "color",
+        "pseudo": "",
+        "target": "TIME.hb1-date",
+        "duration": 300,
+        "delay": 0,
+        "easing": "cubic-bezier(0.11, 0.06, 0.18, 1)",
+        "firstSeen": 5463,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(0.106002 0.0378689 0.0211944 / 0.62)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(1 -2.98023e-8 5.96046e-8 / 0.62)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "color",
+        "pseudo": "",
+        "target": "DIV.hb1-main",
+        "duration": 300,
+        "delay": 0,
+        "easing": "cubic-bezier(0.11, 0.06, 0.18, 1)",
+        "firstSeen": 5464,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(0.106002 0.037869 0.0211944)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(1 0 0)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "color",
+        "pseudo": "",
+        "target": "SPAN.hb1-meta",
+        "duration": 300,
+        "delay": 0,
+        "easing": "cubic-bezier(0.11, 0.06, 0.18, 1)",
+        "firstSeen": 5464,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(0.106002 0.0378689 0.0211944 / 0.62)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(1 -2.98023e-8 5.96046e-8 / 0.62)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "color",
+        "pseudo": "",
+        "target": "svg",
+        "duration": 300,
+        "delay": 0,
+        "easing": "cubic-bezier(0.11, 0.06, 0.18, 1)",
+        "firstSeen": 5464,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(0.106002 0.0378689 0.0211944 / 0.62)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"oklab(1 -2.98023e-8 5.96046e-8 / 0.62)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "transform",
+        "pseudo": "",
+        "target": "SPAN.f-cover.f-cover--album",
+        "duration": 600,
+        "delay": 0,
+        "easing": "cubic-bezier(0.11, 0.06, 0.18, 1)",
+        "firstSeen": 5464,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"none\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"translate(0px, 18px)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "transform",
+        "pseudo": "",
+        "target": "A.f-cover.f-cover--book",
+        "duration": 600,
+        "delay": 0,
+        "easing": "cubic-bezier(0.11, 0.06, 0.18, 1)",
+        "firstSeen": 5464,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"none\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"translate(0px, 18px)\"}]"
+      }
+    ],
+    "firstTweens": [
+      [
+        1915,
+        "html.pmQ8ua_variable.motion.f-loading[data-dpl-id] \"melon studio — web"
+      ],
+      [
+        7346,
+        "body \"Skip to content{\"@context\":\"https://sche\""
+      ],
+      [
+        10465,
+        "section#hero.hero[data-wm] \"melon studio — UX/UI, web, app and SaaS \""
+      ],
+      [
+        10465,
+        "div.f-page"
+      ],
+      [
+        10465,
+        "header.topbar \"work(7)articles(7)aboutcontact\""
+      ],
+      [
+        10465,
+        "img[data-nimg]"
+      ],
+      [
+        10465,
+        "span.f-nav__in \"work(7)\""
+      ],
+      [
+        10465,
+        "span.f-nav__in \"articles(7)\""
+      ],
+      [
+        10465,
+        "span.f-nav__in \"about\""
+      ],
+      [
+        10465,
+        "span.f-nav__in \"contact\""
+      ],
+      [
+        10465,
+        "div.f-wm__l"
+      ],
+      [
+        10465,
+        "div.f-sil__l"
+      ],
+      [
+        10465,
+        "div.f-wm__l"
+      ],
+      [
+        10465,
+        "div.f-sil__l"
+      ],
+      [
+        10465,
+        "div.f-wm__l"
+      ],
+      [
+        10465,
+        "div.f-sil__l"
+      ],
+      [
+        10465,
+        "div.f-wm__l"
+      ],
+      [
+        10465,
+        "div.f-sil__l"
+      ],
+      [
+        10465,
+        "div.f-wm__l"
+      ],
+      [
+        10465,
+        "div.f-sil__l"
+      ],
+      [
+        10465,
+        "span.atf-m__in \"--:-- Poznań, Poland\""
+      ],
+      [
+        10465,
+        "span.atf-m__in \"Open to new projects.\""
+      ],
+      [
+        10465,
+        "div.atf-mask-line-mask.atf-lmask \"I design and build websites\""
+      ],
+      [
+        10465,
+        "div.atf-mask-line-mask.atf-lmask \"and digital products.\""
+      ],
+      [
+        10465,
+        "div.atf-line \"I design and build websites\""
+      ]
+    ]
+  },
+  "href": "/work/mastercard-music",
+  "transition": {
+    "url": "https://melon.studio/work/mastercard-music",
+    "anims": [
+      {
+        "kind": "CSSTransition",
+        "name": "background-color",
+        "pseudo": "",
+        "target": "A.ov-close",
+        "duration": 250,
+        "delay": 0,
+        "easing": "ease",
+        "firstSeen": 93070,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"oklab(0.191 -0.000571042 0.00191675)\"}]"
+      }
+    ],
+    "tweens": [
+      {
+        "el": "article.proj.is-gl[data-slug,data-video] \"Mastercard MusicProduct desi",
+        "start": 1,
+        "dur": 6350,
+        "n": 11,
+        "from": "class:proj is-gl",
+        "to": "class:proj is-gl"
+      },
+      {
+        "el": "article.proj.is-gl[data-slug,data-video] \"All Aces GamesBrand and webs",
+        "start": 1,
+        "dur": 6350,
+        "n": 10,
+        "from": "class:proj is-gl",
+        "to": "class:proj is-gl"
+      },
+      {
+        "el": "article.proj.is-gl[data-slug,data-video] \"oneDynamicsCompany website, ",
+        "start": 1,
+        "dur": 6350,
+        "n": 10,
+        "from": "class:proj is-gl",
+        "to": "class:proj is-gl"
+      },
+      {
+        "el": "div#overlay.overlay \"CloseAll workWork›Mastercard MusicMaster\"",
+        "start": 6326,
+        "dur": 1533,
+        "n": 11,
+        "from": "--pj-inset: 24px; --pj-bar: 80px; --pj-bg: oklch(69.778% 0.20088 41.95); --pj-fg: oklch(19.1% 0.002 106.59); -",
+        "to": "--pj-inset: 24px; --pj-bar: 80px; --pj-bg: oklch(69.778% 0.20088 41.95); --pj-fg: oklch(19.1% 0.002 106.59); -"
+      },
+      {
+        "el": "div.pj \"Work›Mastercard MusicMastercard MusicPro\"",
+        "start": 6326,
+        "dur": 1533,
+        "n": 9,
+        "from": "--pj-bg: oklch(69.778% 0.20088 41.95); --pj-fg: oklch(19.1% 0.002 106.59); --pj-b-bg: oklch(96.5% 0.0074 80.72",
+        "to": "--pj-bg: oklch(69.778% 0.20088 41.95); --pj-fg: oklch(19.1% 0.002 106.59); --pj-b-bg: oklch(96.5% 0.0074 80.72"
+      },
+      {
+        "el": "main#main.pj-wrap \"Work›Mastercard MusicMastercard MusicPro\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0px, 80px) scale(0.9667, 0.9667);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 80px) scale(0.9667, 0.9667);"
+      },
+      {
+        "el": "article.pj-sheet \"Work›Mastercard MusicMastercard MusicPro\"",
+        "start": 6326,
+        "dur": 1533,
+        "n": 6,
+        "from": "translate: none; rotate: none; scale: none; transform-origin: 50% 100%; transform: translate(0px, 0px);",
+        "to": "translate: none; rotate: none; scale: none; transform-origin: 50% 100%; transform: translate(0px, 0px); opacit"
+      },
+      {
+        "el": "a.pj-teaser__card[data-next]",
+        "start": 6326,
+        "dur": 0,
+        "n": 5,
+        "from": "--pj-bg: oklch(27.1% 0.0714 135.04); --pj-fg: oklch(94.4% 0.1241 133.03); translate: none; rotate: none; scale",
+        "to": "--pj-bg: oklch(27.1% 0.0714 135.04); --pj-fg: oklch(94.4% 0.1241 133.03); translate: none; rotate: none; scale"
+      },
+      {
+        "el": "html.pmQ8ua_variable.motion.f-loading[data-dpl-id] \"melon studio — web",
+        "start": 6326,
+        "dur": 1626,
+        "n": 7,
+        "from": "class:pmQ8ua_variable motion motion-live motion-revealed lenis pj-open pj-flying",
+        "to": "class:pmQ8ua_variable motion motion-live motion-revealed pj-open lenis lenis-stopped pjfx-fabric"
+      },
+      {
+        "el": "div.ov-bar \"Close\"",
+        "start": 6326,
+        "dur": 1533,
+        "n": 5,
+        "from": "opacity: 0; visibility: hidden;",
+        "to": "opacity: 1; visibility: inherit;"
+      },
+      {
+        "el": "button.ov-pull \"All work\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 8,
+        "from": "transform: translate(-58.3984px, 0px); translate: none; rotate: none; scale: none; opacity: 0; visibility: hid",
+        "to": "class:ov-pull"
+      },
+      {
+        "el": "h1.pj__title.ts-locked \"Mastercard Music\"",
+        "start": 6326,
+        "dur": 1626,
+        "n": 7,
+        "from": "class:pj__title ts-locked",
+        "to": "filter: url(\"#liquid-39\"); color: color-mix(in srgb, currentcolor 100%, currentcolor 0%);"
+      },
+      {
+        "el": "video",
+        "start": 6326,
+        "dur": 25,
+        "n": 5,
+        "from": "--pj-vid: 0;",
+        "to": "--pj-vid: 1;"
+      },
+      {
+        "el": "span.up \"Work›Mastercard Music\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Mastercard Music\"",
+        "start": 6326,
+        "dur": 1886,
+        "n": 11,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none;"
+      },
+      {
+        "el": "span.up \"Product design, 2025\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Role\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Product design\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Client\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Mastercard\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Agency\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Assembly\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Year\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"2025\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Services\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Product design\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"UX flows\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"UI design\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Prototyping\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      },
+      {
+        "el": "span.up \"Motion\"",
+        "start": 6326,
+        "dur": 0,
+        "n": 4,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0%, 105%);"
+      }
+    ]
+  },
+  "urlBefore": "https://melon.studio/"
+}

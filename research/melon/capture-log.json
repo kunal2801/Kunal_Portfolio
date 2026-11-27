@@ -1,0 +1,179 @@
+{
+  "slug": "melon",
+  "url": "https://melon.studio/",
+  "viewports": {
+    "390": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 1393
+        },
+        {
+          "target": 1000,
+          "actual": 1472
+        },
+        {
+          "target": 2000,
+          "actual": 5753
+        },
+        {
+          "target": 3000,
+          "actual": 9171
+        }
+      ],
+      "cookieDeclined": true,
+      "scrollSteps": 39,
+      "maxScrollY": 8871,
+      "fullPage": true,
+      "menuFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 150,
+          "actual": 165
+        },
+        {
+          "target": 300,
+          "actual": 308
+        },
+        {
+          "target": 600,
+          "actual": 603
+        },
+        {
+          "target": 1000,
+          "actual": 1008
+        },
+        {
+          "target": 1500,
+          "actual": 1504
+        }
+      ],
+      "menuLabel": null
+    },
+    "768": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 2962
+        },
+        {
+          "target": 1000,
+          "actual": 3388
+        },
+        {
+          "target": 2000,
+          "actual": 12227
+        },
+        {
+          "target": 3000,
+          "actual": 41390
+        }
+      ],
+      "cookieDeclined": true,
+      "scrollSteps": 42,
+      "maxScrollY": 11791,
+      "fullPage": true,
+      "menuFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 150,
+          "actual": 10399
+        },
+        {
+          "target": 300,
+          "actual": 22276
+        },
+        {
+          "target": 600,
+          "actual": 35300
+        },
+        {
+          "target": 1000,
+          "actual": 47253
+        },
+        {
+          "target": 1500,
+          "actual": 58552
+        }
+      ],
+      "menuLabel": null
+    },
+    "1440": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 6683
+        },
+        {
+          "target": 1000,
+          "actual": 38116
+        },
+        {
+          "target": 2000,
+          "actual": 69302
+        },
+        {
+          "target": 3000,
+          "actual": 99874
+        }
+      ],
+      "cookieDeclined": true,
+      "scrollSteps": 41,
+      "maxScrollY": 10042,
+      "fullPage": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting f",
+      "transitionHref": "/work/mastercard-music",
+      "transitionClickErr": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href^=\"/work/\"]').first()",
+      "transitionFrames": [
+        0
+      ],
+      "transitionUrl": "https://melon.studio/work/mastercard-music",
+      "innerProjectSteps": 14
+    },
+    "1920": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 4670
+        },
+        {
+          "target": 1000,
+          "actual": 35708
+        },
+        {
+          "target": 2000,
+          "actual": 65836
+        },
+        {
+          "target": 3000,
+          "actual": 86434
+        }
+      ],
+      "cookieDeclined": true,
+      "scrollSteps": 41,
+      "maxScrollY": 11990,
+      "fullPage": "TimeoutError: page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting f"
+    }
+  }
+}

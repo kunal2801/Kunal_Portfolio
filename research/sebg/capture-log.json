@@ -1,0 +1,128 @@
+{
+  "slug": "sebg",
+  "url": "https://www.sebg.ch/",
+  "viewports": {
+    "390": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 8485
+        },
+        {
+          "target": 1000,
+          "actual": 13111
+        },
+        {
+          "target": 2000,
+          "actual": 17595
+        },
+        {
+          "target": 3000,
+          "actual": 22437
+        }
+      ],
+      "cookieDeclined": false,
+      "scrollSteps": 50,
+      "maxScrollY": 10536,
+      "fullPage": true,
+      "menuFrames": "no menu button found"
+    },
+    "768": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 947
+        },
+        {
+          "target": 1000,
+          "actual": 6722
+        },
+        {
+          "target": 2000,
+          "actual": 9018
+        },
+        {
+          "target": 3000,
+          "actual": 11119
+        }
+      ],
+      "cookieDeclined": false,
+      "scrollSteps": 48,
+      "maxScrollY": 12086,
+      "fullPage": true,
+      "menuFrames": "no menu button found"
+    },
+    "1440": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 3204
+        },
+        {
+          "target": 1000,
+          "actual": 5069
+        },
+        {
+          "target": 2000,
+          "actual": 7206
+        },
+        {
+          "target": 3000,
+          "actual": 8506
+        }
+      ],
+      "cookieDeclined": false,
+      "scrollSteps": 57,
+      "maxScrollY": 12744,
+      "fullPage": true,
+      "transitionHref": "/projects/jaeger-le-coultre",
+      "transitionClickErr": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href*=\"/projects/\"]').fir",
+      "transitionFrames": [
+        0,
+        1410
+      ],
+      "transitionUrl": "https://www.sebg.ch/",
+      "innerProjectSteps": 17
+    },
+    "1920": {
+      "loadFrames": [
+        {
+          "target": 0,
+          "actual": 0
+        },
+        {
+          "target": 500,
+          "actual": 12980
+        },
+        {
+          "target": 1000,
+          "actual": 22604
+        },
+        {
+          "target": 2000,
+          "actual": 29903
+        },
+        {
+          "target": 3000,
+          "actual": 36303
+        }
+      ],
+      "cookieDeclined": false,
+      "scrollSteps": 58,
+      "maxScrollY": 15511,
+      "fullPage": true
+    }
+  }
+}

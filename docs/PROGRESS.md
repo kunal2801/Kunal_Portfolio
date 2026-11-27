@@ -1,0 +1,51 @@
+# Progress
+
+## Status
+**Phase 2: Design direction. Done, waiting at the checkpoint.** See `docs/design-direction.md`: the "Down the Stack" concept, tokens (all WCAG AA checked), sitemap, wireframes, 6 signature interactions, and the stack decision. Phase 1 was approved with "continue".
+
+### Phase 2 decisions awaiting confirmation
+- No global custom cursor. The `<Cursor>` primitive becomes the work-row preview follower (fine pointer only).
+- No `<Marquee>`.
+- No WebGL.
+- Contact form uses Resend through a route handler (Formspree is the alternative).
+- Dark theme follows the system setting, with a manual toggle.
+
+### Earlier status
+**Phase 1: Research.** Done. (Phase 0 approved with "continue"; its `TODO(confirm)` questions are still open, and the defaults below apply.)
+
+## Phase 1 (2026-11-27)
+- Playwright + Chromium installed in `research/`. Scripts are in `research/scripts/`.
+- Both sites captured at 1440 / 1920 / 768 / 390, covering:
+  - load frames, scroll steps every 25% of the viewport, and full pages
+  - hover states (desktop) and reduced-motion runs
+  - page-transition timing via `document.getAnimations()`
+  - inner pages (sebg: a project page and `/404`; melon: `/work`, `/about`, `/contact`, a case-study overlay)
+- Outputs:
+  - `research/sebg-analysis.md`
+  - `research/melon-analysis.md`
+  - `research/synthesis.md`
+  - per-site `design-digest.md` and `motion-log.md`
+- **Limitation:** software WebGL plus CPU contention made frame-by-frame screencasts sparse. Motion timings come from style-mutation logs and the Web Animations API instead, and are labelled measured or verified.
+- `research/.gitignore` excludes the captured third-party code and screenshots from git.
+
+## Defaults applied while Phase 0 questions are open
+- Display name "Kunal"; hero title ".NET Developer", timeline title "Software Developer"; location "Gurugram, India".
+- Publish email, LinkedIn and GitHub only; the phone number is never published.
+- "Open to" stays a placeholder until answered.
+
+## Done
+- 2026-11-27: Parsed `Kunal_Software_Developer_Resume.pdf` (text PDF, 2 pages, no OCR needed).
+- 2026-11-27: Wrote `docs/resume-extract.md` (verbatim structured extract) and `docs/content-draft.md` (web copy, featured work, TODO list, missing assets).
+- 2026-11-27: Created `assets-input/` for media.
+
+## Next
+- Resolve the `TODO(confirm)` list in `content-draft.md` §7 (items 1–5 matter most before Phase 2).
+- Phase 3: scaffold Next.js and build in the MASTER_PROMPT §6.2 order, after design-direction approval.
+- `src/data/*.ts` is written in Phase 3, when the app is scaffolded.
+
+## Decisions
+- **Phone number** is kept out of every repo file, including `/docs`.
+- **Resume PDF** stays out of `/public`. When git is initialised in Phase 3, it goes in `.gitignore`, so a public repo never contains the phone number.
+- **Positioning:** a backend-leaning full-stack .NET developer, led by the data layer and APIs. Pending approval.
+- **Featured work:** 4 items (LIS modules, performance + Postgres migration, Web API, chat app). No padding with invented projects.
+- **GitHub links** were not fetched or verified yet; they need Kunal's go-ahead or confirmation.

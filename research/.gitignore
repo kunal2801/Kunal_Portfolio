@@ -1,0 +1,9 @@
+# Third-party material captured for analysis only. Never commit or publish it.
+*/raw/
+*/screenshots/
+sheets/
+*/motion-raw.json
+*/extract.json
+*/probe.json
+*/probe-1440.png
+node_modules/
