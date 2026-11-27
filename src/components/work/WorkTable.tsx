@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import type { Project } from '@/data/types'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { onceInView } from '@/lib/inview'
 import { isTodo } from '@/lib/site'
 import { dur, ease, hasFinePointer, prefersReducedMotion, shift, stagger } from '@/lib/motion'
 import { ArchitectureDiagram } from './ArchitectureDiagram'
@@ -33,23 +34,27 @@ export function WorkTable({
 
   // Row reveal
   useGSAP(
-    () => {
+    (_ctx, contextSafe) => {
       const el = list.current
       if (!el || !document.documentElement.classList.contains('motion')) return
-      gsap.set(el, { visibility: 'visible' })
-      const rows = el.querySelectorAll('.work-row')
-      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%', once: true } })
-      tl.from(el.querySelectorAll('.work-row__rule'), {
-        scaleX: 0,
-        duration: dur.base,
-        ease: ease.inout,
-        stagger: stagger.row,
+      // Built only when the list nears the viewport, so hydration does no work for it.
+      const play = contextSafe!(() => {
+        gsap.set(el, { opacity: 1 })
+        const rows = el.querySelectorAll('.work-row')
+        const tl = gsap.timeline()
+        tl.from(el.querySelectorAll('.work-row__rule'), {
+          scaleX: 0,
+          duration: dur.base,
+          ease: ease.inout,
+          stagger: stagger.row,
+        })
+        tl.from(
+          Array.from(rows).map((r) => r.querySelector('.work-row__link')),
+          { opacity: 0, y: shift.md, duration: dur.reveal, ease: ease.out, stagger: stagger.row },
+          dur.base * 0.5,
+        )
       })
-      tl.from(
-        Array.from(rows).map((r) => r.querySelector('.work-row__link')),
-        { autoAlpha: 0, y: shift.md, duration: dur.reveal, ease: ease.out, stagger: stagger.row },
-        dur.base * 0.5,
-      )
+      return onceInView(el, play, '0px 0px -15% 0px')
     },
     { scope: list },
   )
@@ -95,7 +100,7 @@ export function WorkTable({
     <div className="relative">
       <ol
         ref={list}
-        data-reveal=""
+        data-reveal="block"
         className="border-line border-b"
         onPointerLeave={() => setHovered(null)}
       >

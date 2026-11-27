@@ -254,6 +254,12 @@
     background: var(--accent);
     transform-origin: top;
   }
+  html.motion .trace__line {
+    transform: scaleY(0);
+  }
+  html.motion-fallback .trace__line {
+    transform: none;
+  }
   .trace__base {
     position: absolute;
     top: 0;
@@ -291,11 +297,15 @@
      html.motion-fallback (set by the inline boot script after 4s if the motion
      runtime never reported ready) forces everything visible. */
 
-  html.motion [data-reveal] {
-    visibility: hidden;
+  /* Reveal targets start transparent, never visibility:hidden, so they stay in the
+     accessibility tree and the tab order. Focusing one scrolls it into view, which plays it. */
+  html.motion [data-reveal='text'],
+  html.motion [data-reveal='block'] {
+    opacity: 0;
   }
   html.motion-fallback [data-reveal] {
     visibility: visible !important;
+    opacity: 1 !important;
   }
 
   /* ---------- Preloader ---------- */

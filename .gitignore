@@ -50,3 +50,7 @@ next-env.d.ts
 
 # tool caches
 .impeccable/
+.next-build.log
+
+# QA: keep summaries, skip heavy HTML reports
+/docs/qa/lighthouse/*.html

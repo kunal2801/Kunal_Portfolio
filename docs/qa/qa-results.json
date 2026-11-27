@@ -1,0 +1,153 @@
+{
+  "base": "http://localhost:3100",
+  "axe": {
+    "light-1440-home": [],
+    "light-1440-work": [],
+    "light-1440-case-lis": [],
+    "light-1440-case-perf": [],
+    "light-1440-about": [],
+    "light-1440-contact": [],
+    "light-1440-404": [],
+    "dark-1440-home": [],
+    "dark-1440-work": [],
+    "dark-1440-case-lis": [],
+    "dark-1440-case-perf": [],
+    "dark-1440-about": [],
+    "dark-1440-contact": [],
+    "dark-1440-404": [],
+    "light-390-home": [],
+    "light-390-work": [],
+    "light-390-case-lis": [],
+    "light-390-case-perf": [],
+    "light-390-about": [],
+    "light-390-contact": [],
+    "light-390-404": []
+  },
+  "keyboard": {
+    "stops": [
+      {
+        "tag": "a",
+        "text": "Skip to content",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "Kunal.NET Developer",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "Work",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "About",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "Contact",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "text": "Light theme, switch to dark",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "Email",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "GitHub ↗ (opens in a new tab)",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "LinkedIn ↗ (opens in a new tab)",
+        "outline": "solid 2px rgb(180, 64, 15)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "All work (4) →",
+        "outline": "solid 2px rgb(168, 59, 12)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "01LIS platform modulesCore platform modu",
+        "outline": "solid 2px rgb(168, 59, 12)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "02Query performance & the PostgreSQL mig",
+        "outline": "solid 2px rgb(168, 59, 12)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "03.NET Core Web API: CRUD applicationA s",
+        "outline": "solid 2px rgb(168, 59, 12)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "04Chat Room Web AppA real-time React cha",
+        "outline": "solid 2px rgb(168, 59, 12)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "More about me →",
+        "outline": "solid 2px rgb(168, 59, 12)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "Read the case study →",
+        "outline": "solid 2px rgb(168, 59, 12)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "work.kunal.s@gmail.com",
+        "outline": "solid 2px rgb(255, 138, 76)",
+        "visible": true
+      },
+      {
+        "tag": "a",
+        "text": "Contact →",
+        "outline": "solid 2px rgb(255, 138, 76)",
+        "visible": true
+      }
+    ],
+    "afterSkip": "main"
+  },
+  "reducedMotion": {
+    "htmlClass": "sDTkAa_variable cjC0Ca_variable js",
+    "lenis": false,
+    "preloaderVisible": false,
+    "hiddenReveals": 0,
+    "heroText": "I build the APIs and data layers that keep products fast."
+  },
+  "transition": null,
+  "errors": [],
+  "noJs": {
+    "h1": "LIS platform modules",
+    "hiddenReveals": 0,
+    "chapters": 5
+  }
+}

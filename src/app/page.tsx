@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { PageTransition } from '@/components/motion/PageTransition'
 import { AboutTeaser } from '@/components/sections/AboutTeaser'
 import { ContactCTA } from '@/components/sections/ContactCTA'
@@ -9,10 +10,19 @@ export default function HomePage() {
   return (
     <PageTransition>
       <Hero />
-      <SelectedWork />
-      <AboutTeaser />
-      <StackSection />
-      <ContactCTA />
+      {/* Boundaries let React hydrate below-the-fold sections as separate, yielding tasks. */}
+      <Suspense>
+        <SelectedWork />
+      </Suspense>
+      <Suspense>
+        <AboutTeaser />
+      </Suspense>
+      <Suspense>
+        <StackSection />
+      </Suspense>
+      <Suspense>
+        <ContactCTA />
+      </Suspense>
     </PageTransition>
   )
 }

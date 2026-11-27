@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
+import { whenIdle } from '@/lib/idle'
 import { prefersReducedMotion } from '@/lib/motion'
 
 const KEYS = ['bg', 'fg', 'muted', 'line', 'field', 'accent'] as const
@@ -79,12 +80,17 @@ export function LayerScroll() {
     }
 
     const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(apply)
+      if (live && !raf) raf = requestAnimationFrame(apply)
     }
 
-    collect()
-    apply()
-    root.classList.add('layers-live')
+    let live = false
+    const start = () => {
+      collect()
+      apply()
+      root.classList.add('layers-live')
+      live = true
+    }
+    const cancelStart = whenIdle(start)
 
     const onThemeChange = () => {
       palettes = readPalettes()
@@ -102,6 +108,7 @@ export function LayerScroll() {
     window.addEventListener('resize', onResize)
 
     return () => {
+      cancelStart()
       cancelAnimationFrame(raf)
       observer.disconnect()
       scheme.removeEventListener('change', onThemeChange)

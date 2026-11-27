@@ -17,11 +17,7 @@ export function Header() {
       style={{ viewTransitionName: 'site-header' }}
     >
       <div className="shell flex h-16 items-center justify-between gap-6">
-        <TransitionLink
-          href="/"
-          className="flex items-baseline gap-3"
-          aria-label={`${profile.name}, home`}
-        >
+        <TransitionLink href="/" className="flex items-baseline gap-3">
           <span className="text-[1.0625rem] font-medium tracking-tight">{profile.name}</span>
           <span className="t-mono t-muted hidden md:inline">{profile.title}</span>
         </TransitionLink>

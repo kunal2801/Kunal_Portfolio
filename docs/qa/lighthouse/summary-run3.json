@@ -1,0 +1,62 @@
+[
+  {
+    "route": "/",
+    "perf": 85,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "CLS": "0",
+    "TBT": "520 ms",
+    "FCP": "0.8 s",
+    "failing": "speed-index(0.84) total-blocking-time(0.56) max-potential-fid(0.19) mainthread-work-breakdown(0) unused-javascript(0.5) forced-reflow-insight(0) legacy-javascript-insight(0.5) network-dependency-tree-insight(0) render-blocking-insight(0)"
+  },
+  {
+    "route": "/work",
+    "perf": 93,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "CLS": "0",
+    "TBT": "280 ms",
+    "FCP": "0.8 s",
+    "failing": "speed-index(0.87) total-blocking-time(0.81) max-potential-fid(0.22) mainthread-work-breakdown(0) bootup-time(0) unused-javascript(0.5) legacy-javascript-insight(0.5) network-dependency-tree-insight(0) render-blocking-insight(0)"
+  },
+  {
+    "route": "/work/query-performance-postgres-migration",
+    "perf": 80,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "CLS": "0",
+    "TBT": "770 ms",
+    "FCP": "0.8 s",
+    "failing": "speed-index(0.81) total-blocking-time(0.38) max-potential-fid(0.11) interactive(0.88) mainthread-work-breakdown(0) bootup-time(0) unused-javascript(0.5) forced-reflow-insight(0) legacy-javascript-insight(0.5) network-dependency-tree-insight(0) render-blocking-insight(0)"
+  },
+  {
+    "route": "/about",
+    "perf": 90,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "CLS": "0",
+    "TBT": "350 ms",
+    "FCP": "0.8 s",
+    "failing": "speed-index(0.85) total-blocking-time(0.73) max-potential-fid(0.26) mainthread-work-breakdown(0) unused-javascript(0.5) forced-reflow-insight(0) legacy-javascript-insight(0.5) network-dependency-tree-insight(0) render-blocking-insight(0)"
+  },
+  {
+    "route": "/contact",
+    "perf": 90,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "CLS": "0",
+    "TBT": "400 ms",
+    "FCP": "0.8 s",
+    "failing": "total-blocking-time(0.67) max-potential-fid(0.14) mainthread-work-breakdown(0) unused-javascript(0.5) legacy-javascript-insight(0.5) network-dependency-tree-insight(0) render-blocking-insight(0)"
+  }
+]

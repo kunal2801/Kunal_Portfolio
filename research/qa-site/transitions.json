@@ -1,0 +1,566 @@
+{
+  "intro": {
+    "pre": {
+      "firstSeen": 89,
+      "texts": [
+        [
+          89,
+          "KUNAL · .NET DEVELOPER"
+        ]
+      ],
+      "gone": 1794
+    },
+    "nav": {
+      "domContentLoaded": 41,
+      "load": 155
+    },
+    "fcp": 164,
+    "anims": [
+      {
+        "kind": "CSSTransition",
+        "name": "background-color",
+        "pseudo": "",
+        "target": "SPAN.marker__node",
+        "duration": 450,
+        "delay": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "firstSeen": 210,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(242, 241, 236)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(180, 64, 15)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "color",
+        "pseudo": "",
+        "target": "SPAN.work-row__index.t-mono",
+        "duration": 220,
+        "delay": 0,
+        "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "firstSeen": 249,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"rgb(80, 85, 92)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"rgb(91, 95, 102)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "background-color",
+        "pseudo": "",
+        "target": "A.btn",
+        "duration": 120,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 249,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(255, 138, 76)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(180, 64, 15)\"}]"
+      }
+    ],
+    "firstTweens": [
+      [
+        36,
+        "html.sDTkAa_variable.cjC0Ca_variable.js \"Kunal · .NET Developer(functi"
+      ],
+      [
+        183,
+        "body \"Skip to contentKunal · .NET DeveloperKun\""
+      ],
+      [
+        211,
+        "div \"I build the APIs and\""
+      ],
+      [
+        211,
+        "div \"data layers that\""
+      ],
+      [
+        211,
+        "div \"keep products fast.\""
+      ],
+      [
+        211,
+        "h1#hero-title.t-statement.max-w-[15ch][data-reveal] \"I build the APIs "
+      ],
+      [
+        211,
+        "div \"I build the APIs and\""
+      ],
+      [
+        211,
+        "div \"data layers that\""
+      ],
+      [
+        211,
+        "div \"keep products fast.\""
+      ],
+      [
+        211,
+        "div.grid-page.mt-auto.gap-y-8[data-reveal] \".NET developer at Global C"
+      ],
+      [
+        211,
+        "div.col-span-full.space-y-2.sm:col-span-4 \".NET developer at Global Ch"
+      ],
+      [
+        211,
+        "ul.col-span-full.flex.flex-wrap \"EmailGitHub ↗ (opens in a new tab)Lin"
+      ],
+      [
+        211,
+        "div.col-span-full.lg:col-span-3.lg:text-right"
+      ],
+      [
+        212,
+        "div.preloader__line"
+      ],
+      [
+        223,
+        "div.marker.t-mono.is-lit \"L0 / Interface\""
+      ],
+      [
+        231,
+        "div.col-span-full.space-y-5.lg:col-span-8[data-reveal] \"I'm Kunal, a ."
+      ],
+      [
+        231,
+        "dl.border-line.border-b[data-reveal] \"FrontendReactJavaScriptHTML/CSSS"
+      ],
+      [
+        231,
+        "div.stack-band \"FrontendReactJavaScriptHTML/CSSSCSSMater\""
+      ],
+      [
+        231,
+        "div.stack-band \"BackendC#ASP.NET Core MVCWeb APIADO.NETE\""
+      ],
+      [
+        231,
+        "div.stack-band \"DataSQL ServerStored proceduresQuery opt\""
+      ],
+      [
+        231,
+        "div.stack-band \"DeliveryGit/GitHubJiraAgile/ScrumProduct\""
+      ],
+      [
+        268,
+        "div.trace__line"
+      ],
+      [
+        452,
+        "p.preloader__label.t-mono \"Kunal · .NET Developer\""
+      ],
+      [
+        1352,
+        "div.preloader \"Kunal · .NET Developer\""
+      ]
+    ]
+  },
+  "href": "/work/lis-platform-modules",
+  "transition": {
+    "url": "http://localhost:3100/work/lis-platform-modules",
+    "anims": [
+      {
+        "kind": "CSSTransition",
+        "name": "color",
+        "pseudo": "",
+        "target": "SPAN.work-row__index.t-mono",
+        "duration": 220,
+        "delay": 0,
+        "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "firstSeen": 8841,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"rgb(80, 85, 92)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"color\":\"rgb(168, 59, 12)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "transform",
+        "pseudo": "",
+        "target": "SPAN.arrow.hidden.lg:inline-block",
+        "duration": 220,
+        "delay": 0,
+        "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "firstSeen": 8841,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"none\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"transform\":\"translateX(3px)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "opacity",
+        "pseudo": "",
+        "target": "DIV.row-preview.is-visible",
+        "duration": 220,
+        "delay": 0,
+        "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "firstSeen": 8842,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"opacity\":\"0\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"opacity\":\"1\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "background-size",
+        "pseudo": "",
+        "target": "A.link-u",
+        "duration": 450,
+        "delay": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "firstSeen": 8997,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundSize\":\"0% 1px\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundSize\":\"100% 1px\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "background-color",
+        "pseudo": "",
+        "target": "SPAN.marker__node",
+        "duration": 450,
+        "delay": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "firstSeen": 8997,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(227, 229, 225)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(242, 241, 236)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "box-shadow",
+        "pseudo": "",
+        "target": "DIV.diagram__node.diagram__node--external.is-active",
+        "duration": 450,
+        "delay": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "firstSeen": 8997,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"boxShadow\":\"rgb(168, 59, 12) 0px 0px 0px 2px inset\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"boxShadow\":\"rgb(255, 138, 76) 0px 0px 0px 2px inset\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "background-color",
+        "pseudo": "",
+        "target": "DIV.diagram__node.diagram__node--default.is-active",
+        "duration": 450,
+        "delay": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "firstSeen": 8997,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(227, 229, 225)\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"backgroundColor\":\"rgb(23, 26, 30)\"}]"
+      },
+      {
+        "kind": "CSSTransition",
+        "name": "box-shadow",
+        "pseudo": "",
+        "target": "DIV.diagram__node.diagram__node--default.is-active",
+        "duration": 450,
+        "delay": 0,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "firstSeen": 8997,
+        "keyframes": "[{\"offset\":0,\"easing\":\"linear\",\"composite\":\"auto\",\"boxShadow\":\"rgb(168, 59, 12) 0px 0px 0px 2px inset\"},{\"offset\":1,\"easing\":\"linear\",\"composite\":\"auto\",\"boxShadow\":\"rgb(255, 138, 76) 0px 0px 0px 2px inset\"}]"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "-ua-view-transition-group-anim-route-line",
+        "pseudo": "::view-transition-group(route-line)",
+        "target": "HTML.sDTkAa_variable.cjC0Ca_variable.js",
+        "duration": 250,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 8998,
+        "keyframes": "[{\"offset\":0,\"easing\":\"ease\",\"composite\":\"auto\",\"transform\":\"matrix(1, 0, 0, 1, 0, 0)\",\"backdropFilter\":\"none\"},{\"offset\":1,\"easing\":\"ease\",\"composite\":\"replace\",\"transform\":\"matrix(1, 0, 0, 1, 0, 0)\",\"backdropFilter\":\"none\"}]"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "-ua-view-transition-fade-out",
+        "pseudo": "::view-transition-old(root)",
+        "target": "HTML.sDTkAa_variable.cjC0Ca_variable.js",
+        "duration": 250,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 8998,
+        "keyframes": "[{\"offset\":0,\"easing\":\"ease\",\"composite\":\"replace\",\"opacity\":\"1\"},{\"offset\":1,\"easing\":\"ease\",\"composite\":\"auto\",\"opacity\":\"0\"}]"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "route-out",
+        "pseudo": "::view-transition-old(_t_0_)",
+        "target": "HTML.sDTkAa_variable.cjC0Ca_variable.js",
+        "duration": 350,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 8998,
+        "keyframes": "[{\"offset\":0,\"easing\":\"cubic-bezier(0.76, 0, 0.24, 1)\",\"composite\":\"replace\",\"transform\":\"none\",\"opacity\":\"1\"},{\"offset\":1,\"easing\":\"cubic-bezier(0.76, 0, 0.24, 1)\",\"composite\":\"auto\",\"transform\":\"translateY(-16px)\",\"opacity\":\"0\"}]"
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "route-line",
+        "pseudo": "::view-transition-new(route-line)",
+        "target": "HTML.sDTkAa_variable.cjC0Ca_variable.js",
+        "duration": 800,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 8998,
+        "keyframes": "[{\"offset\":0,\"easing\":\"cubic-bezier(0.76, 0, 0.24, 1)\",\"composite\":\"auto\",\"transform\":\"scaleX(0)\",\"opacity\":\"1\"},{\"offset\":0.6,\"easing\":\"cubic-bezier(0.76, 0, 0.24, 1)\",\"composite\":\"auto\",\"transform\":\"scaleX(1)\",\"opacity\":\"1\"},{\"offset\":1,\"easing\":\"cubic-bezier(0.76, 0, 0.24, 1)\",\"composite\":\"auto\","
+      },
+      {
+        "kind": "CSSAnimation",
+        "name": "route-in",
+        "pseudo": "::view-transition-new(_t_1_)",
+        "target": "HTML.sDTkAa_variable.cjC0Ca_variable.js",
+        "duration": 550,
+        "delay": 250,
+        "easing": "linear",
+        "firstSeen": 8998,
+        "keyframes": "[{\"offset\":0,\"easing\":\"cubic-bezier(0.76, 0, 0.24, 1)\",\"composite\":\"auto\",\"clipPath\":\"inset(0px 100% 0px 0px)\"},{\"offset\":1,\"easing\":\"cubic-bezier(0.76, 0, 0.24, 1)\",\"composite\":\"auto\",\"clipPath\":\"inset(0px)\"}]"
+      },
+      {
+        "kind": "Animation",
+        "name": "",
+        "pseudo": "::view-transition-group(root)",
+        "target": "HTML.sDTkAa_variable.cjC0Ca_variable.js",
+        "duration": 0,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 8998,
+        "keyframes": "[{\"offset\":null,\"easing\":\"linear\",\"composite\":\"auto\",\"opacity\":\"0\",\"pointerEvents\":\"none\"},{\"offset\":null,\"easing\":\"linear\",\"composite\":\"auto\",\"opacity\":\"0\",\"pointerEvents\":\"none\"}]"
+      },
+      {
+        "kind": "Animation",
+        "name": "",
+        "pseudo": "::view-transition",
+        "target": "HTML.sDTkAa_variable.cjC0Ca_variable.js",
+        "duration": 0,
+        "delay": 0,
+        "easing": "linear",
+        "firstSeen": 8998,
+        "keyframes": "[{\"offset\":null,\"easing\":\"linear\",\"composite\":\"auto\",\"width\":\"0px\",\"height\":\"0px\"},{\"offset\":null,\"easing\":\"linear\",\"composite\":\"auto\",\"width\":\"0px\",\"height\":\"0px\"}]"
+      }
+    ],
+    "tweens": [
+      {
+        "el": "div.row-preview",
+        "start": 56,
+        "dur": 1028,
+        "n": 4,
+        "from": "transform: translate3d(780px, 433.95px, 0px);",
+        "to": "class:row-preview "
+      },
+      {
+        "el": "div \"L0 / InterfaceI build the APIs and data \"",
+        "start": 101,
+        "dur": 131,
+        "n": 5,
+        "from": "view-transition-name: _t_0_; view-transition-class: route;",
+        "to": "display: none !important;"
+      },
+      {
+        "el": "div.trace__line",
+        "start": 180,
+        "dur": 65,
+        "n": 13,
+        "from": "",
+        "to": "translate: none; rotate: none; scale: none; transform: scale(1, 0);"
+      },
+      {
+        "el": "div \"keep products fast.\"",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "position: relative; display: block; text-align: start;",
+        "to": "position: relative; display: block; text-align: start;"
+      },
+      {
+        "el": "div \"data layers that\"",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "position: relative; display: block; text-align: start;",
+        "to": "position: relative; display: block; text-align: start;"
+      },
+      {
+        "el": "div \"I build the APIs and\"",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "position: relative; display: block; text-align: start;",
+        "to": "position: relative; display: block; text-align: start;"
+      },
+      {
+        "el": "div.col-span-full.lg:col-span-3.lg:text-right",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "ul.col-span-full.flex.flex-wrap \"EmailGitHub ↗ (opens in a new tab)Lin",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div.col-span-full.space-y-2.sm:col-span-4 \".NET developer at Global Ch",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div \"Selected work\"",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "position: relative; display: block; text-align: start;",
+        "to": "position: relative; display: block; text-align: start;"
+      },
+      {
+        "el": "a.work-row__link \"04Chat Room Web AppA real-time React cha\"",
+        "start": 180,
+        "dur": 0,
+        "n": 5,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "a.work-row__link \"03.NET Core Web API: CRUD applicationA s\"",
+        "start": 180,
+        "dur": 0,
+        "n": 5,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "a.work-row__link \"02Query performance & the PostgreSQL mig\"",
+        "start": 180,
+        "dur": 0,
+        "n": 5,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "a.work-row__link \"01LIS platform modulesCore platform modu\"",
+        "start": 180,
+        "dur": 0,
+        "n": 5,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "span.work-row__rule",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "span.work-row__rule",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "span.work-row__rule",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "span.work-row__rule",
+        "start": 180,
+        "dur": 0,
+        "n": 4,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div.col-span-full.space-y-5.lg:col-span-8[data-reveal] \"I'm Kunal, a .",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div.stack-band \"DeliveryGit/GitHubJiraAgile/ScrumProduct\"",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div.stack-band \"DataSQL ServerStored proceduresQuery opt\"",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div.stack-band \"BackendC#ASP.NET Core MVCWeb APIADO.NETE\"",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div.stack-band \"FrontendReactJavaScriptHTML/CSSSCSSMater\"",
+        "start": 180,
+        "dur": 0,
+        "n": 11,
+        "from": "",
+        "to": ""
+      },
+      {
+        "el": "div \"LIS platform modules\"",
+        "start": 188,
+        "dur": 629,
+        "n": 35,
+        "from": "position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; transform: ",
+        "to": "position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; transform: "
+      },
+      {
+        "el": "div.col-span-2.sm:col-span-4.lg:col-span-3 \"RoleSoftware Developer\"",
+        "start": 188,
+        "dur": 930,
+        "n": 71,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0px, 16px); opacity: 0;",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"
+      },
+      {
+        "el": "div.col-span-2.sm:col-span-4.lg:col-span-3 \"CompanyGlobal Checks AI (B",
+        "start": 188,
+        "dur": 1011,
+        "n": 71,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0px, 16px); opacity: 0;",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"
+      },
+      {
+        "el": "div.col-span-2.sm:col-span-4.lg:col-span-3 \"PeriodFeb 2024 – present\"",
+        "start": 188,
+        "dur": 1095,
+        "n": 74,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0px, 16px); opacity: 0;",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"
+      },
+      {
+        "el": "div.col-span-2.sm:col-span-4.lg:col-span-3 \"LinksInternal system, no p",
+        "start": 188,
+        "dur": 1177,
+        "n": 77,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0px, 16px); opacity: 0;",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"
+      },
+      {
+        "el": "div.col-span-full \"StackASP.NET Core MVCC#Web APIADO.NETLIN\"",
+        "start": 188,
+        "dur": 1261,
+        "n": 80,
+        "from": "translate: none; rotate: none; scale: none; transform: translate(0px, 16px); opacity: 0;",
+        "to": "translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;"
+      },
+      {
+        "el": "div \"L0 / Case study← All work01 / 04LIS plat\"",
+        "start": 196,
+        "dur": 36,
+        "n": 4,
+        "from": "view-transition-name: _t_1_; view-transition-class: route;",
+        "to": ""
+      }
+    ]
+  },
+  "urlBefore": "http://localhost:3100/"
+}

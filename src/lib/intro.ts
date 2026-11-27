@@ -7,6 +7,16 @@
 let resolved = false
 const waiters = new Set<() => void>()
 
+/**
+ * False during the first hydration of a hard load, true afterwards. Lets entrance effects tell
+ * "already painted by SSR" (animating would flash) from "mounting before paint" (client nav).
+ */
+let hydrated = false
+export const markHydrated = () => {
+  hydrated = true
+}
+export const isHydrated = () => hydrated
+
 export function markIntroDone() {
   resolved = true
   waiters.forEach((fn) => fn())

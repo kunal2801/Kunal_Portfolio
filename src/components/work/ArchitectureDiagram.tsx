@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import type { Diagram, DiagramStep } from '@/data/types'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { onceInView } from '@/lib/inview'
 import { dur, ease } from '@/lib/motion'
 
 /* Diagram coordinate system (shared by the HTML nodes and the SVG edge layer). */
@@ -37,37 +38,51 @@ export function ArchitectureDiagram({ diagram, step, variant = 'full', className
   const onPath = pathPairs(step?.path)
   const stepKey = `${step?.active.join(',')}|${step?.path?.join(',')}`
 
-  useGSAP(
-    () => {
-      if (variant === 'thumb' || !root.current) return
-      if (!document.documentElement.classList.contains('motion')) return
-      const edges = root.current.querySelectorAll<SVGLineElement>('[data-edge-active="true"]')
-      gsap.fromTo(
-        edges,
-        { strokeDashoffset: 1 },
-        { strokeDashoffset: 0, duration: dur.base, ease: ease.inout, stagger: dur.base * 0.6 },
-      )
-      const nodes = root.current.querySelectorAll('[data-node-active="true"]')
-      gsap.fromTo(
-        nodes,
-        { scale: 0.96 },
-        { scale: 1, duration: dur.reveal, ease: ease.out, stagger: 0.04 },
-      )
+  const seen = useRef(false)
 
-      const path = step?.path ?? []
-      if (dot.current && path.length > 1) {
-        const pts = path.map(center)
-        const tl = gsap.timeline()
-        tl.set(dot.current, { attr: { cx: pts[0].x, cy: pts[0].y }, opacity: 1 })
-        pts.slice(1).forEach((p) =>
-          tl.to(dot.current, {
-            attr: { cx: p.x, cy: p.y },
-            duration: dur.base,
-            ease: ease.inout,
-          }),
+  useGSAP(
+    (_ctx, contextSafe) => {
+      const el = root.current
+      if (variant === 'thumb' || !el) return
+      if (!document.documentElement.classList.contains('motion')) return
+      if (el.offsetParent === null) return // not rendered at this breakpoint
+
+      const animate = contextSafe!(() => {
+        const edges = el.querySelectorAll<SVGLineElement>('[data-edge-active="true"]')
+        gsap.fromTo(
+          edges,
+          { strokeDashoffset: 1 },
+          { strokeDashoffset: 0, duration: dur.base, ease: ease.inout, stagger: dur.base * 0.6 },
         )
-        tl.to(dot.current, { opacity: 0, duration: dur.micro })
-      }
+        const nodes = el.querySelectorAll('[data-node-active="true"]')
+        gsap.fromTo(
+          nodes,
+          { scale: 0.96 },
+          { scale: 1, duration: dur.reveal, ease: ease.out, stagger: 0.04 },
+        )
+
+        const path = step?.path ?? []
+        if (dot.current && path.length > 1) {
+          const pts = path.map(center)
+          const tl = gsap.timeline()
+          tl.set(dot.current, { attr: { cx: pts[0].x, cy: pts[0].y }, opacity: 1 })
+          pts.slice(1).forEach((p) =>
+            tl.to(dot.current, {
+              attr: { cx: p.x, cy: p.y },
+              duration: dur.base,
+              ease: ease.inout,
+            }),
+          )
+          tl.to(dot.current, { opacity: 0, duration: dur.micro })
+        }
+      })
+
+      // The first step plays when the diagram comes into view; later steps play at once.
+      if (seen.current) return animate()
+      return onceInView(el, () => {
+        seen.current = true
+        animate()
+      })
     },
     { scope: root, dependencies: [stepKey, variant], revertOnUpdate: true },
   )

@@ -1,0 +1,62 @@
+[
+  {
+    "route": "/",
+    "runs": 3,
+    "perf": 93,
+    "perfAll": "93/93/93",
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "TBTmedianMs": 270,
+    "CLS": "0"
+  },
+  {
+    "route": "/work",
+    "runs": 3,
+    "perf": 98,
+    "perfAll": "98/98/97",
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "TBTmedianMs": 140,
+    "CLS": "0"
+  },
+  {
+    "route": "/work/query-performance-postgres-migration",
+    "runs": 3,
+    "perf": 95,
+    "perfAll": "95/95/91",
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "TBTmedianMs": 230,
+    "CLS": "0"
+  },
+  {
+    "route": "/about",
+    "runs": 3,
+    "perf": 94,
+    "perfAll": "94/95/90",
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "TBTmedianMs": 240,
+    "CLS": "0"
+  },
+  {
+    "route": "/contact",
+    "runs": 3,
+    "perf": 97,
+    "perfAll": "97/99/78",
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "0.8 s",
+    "TBTmedianMs": 200,
+    "CLS": "0"
+  }
+]

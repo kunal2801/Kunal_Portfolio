@@ -4,6 +4,7 @@ import Lenis from 'lenis'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { markHydrated } from '@/lib/intro'
 import { setLenis } from '@/lib/lenis'
 import { lenisOptions, prefersReducedMotion } from '@/lib/motion'
 
@@ -17,6 +18,8 @@ export function SmoothScroll() {
 
   useEffect(() => {
     window.__motionReady = true
+    // Runs after the page's own layout effects, so first-load reveals have already decided.
+    markHydrated()
     if (prefersReducedMotion()) return
 
     const lenis = new Lenis(lenisOptions)

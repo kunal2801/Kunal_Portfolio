@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { onceInView } from '@/lib/inview'
 import { dur, ease } from '@/lib/motion'
 
 type Props = { value: number; prefix?: string; suffix?: string; label: string; className?: string }
@@ -14,20 +15,22 @@ export function Metric({ value, prefix = '', suffix = '', label, className = '' 
     const el = num.current
     if (!el || !document.documentElement.classList.contains('motion')) return
     const counter = { v: 0 }
-    gsap.to(counter, {
+    const tween = gsap.to(counter, {
       v: value,
       duration: dur.route,
       ease: ease.out,
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      paused: true,
       onUpdate: () => {
         el.textContent = String(Math.round(counter.v))
       },
     })
+    return onceInView(el, () => tween.play(), '0px 0px -15% 0px')
   })
 
   return (
     <figure className={className}>
-      <p className="t-display" aria-label={`${prefix}${value}${suffix}`}>
+      <p className="t-display">
+        <span className="sr-only">{`${prefix}${value}${suffix}`}</span>
         <span aria-hidden="true">
           {prefix}
           <span ref={num}>{value}</span>

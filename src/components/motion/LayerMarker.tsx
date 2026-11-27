@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef } from 'react'
-import { ScrollTrigger, useGSAP } from '@/lib/gsap'
+import { useEffect, useRef } from 'react'
+import { onceInView } from '@/lib/inview'
 
 type Props = { layer: number; label: string; className?: string }
 
@@ -9,15 +9,11 @@ type Props = { layer: number; label: string; className?: string }
 export function LayerMarker({ layer, label, className = '' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useGSAP(() => {
-    if (!ref.current || !document.documentElement.classList.contains('motion')) return
-    ScrollTrigger.create({
-      trigger: ref.current,
-      start: 'top 60%',
-      toggleClass: 'is-lit',
-      once: true,
-    })
-  })
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !document.documentElement.classList.contains('motion')) return
+    return onceInView(el, () => el.classList.add('is-lit'), '0px 0px -40% 0px')
+  }, [])
 
   return (
     <div ref={ref} className={`marker t-mono ${className}`}>

@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useRef } from 'react'
 import { gsap, useGSAP } from '@/lib/gsap'
+import { whenIdle } from '@/lib/idle'
 
 /**
  * Signature #1: the request trace. A 1px base line runs the full height of <main>; the
@@ -13,18 +14,23 @@ export function Trace() {
   const pathname = usePathname()
 
   useGSAP(
-    () => {
+    (_ctx, contextSafe) => {
       if (!line.current || !document.documentElement.classList.contains('motion')) return
-      const main = document.getElementById('main')
-      gsap.fromTo(
-        line.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: main, start: 'top top', end: 'bottom bottom', scrub: true },
-        },
-      )
+      // CSS already starts the line at scaleY(0) under html.motion; the scrub is wired up
+      // when the main thread is idle so it stays out of hydration.
+      const setup = contextSafe!(() => {
+        const main = document.getElementById('main')
+        gsap.fromTo(
+          line.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: main, start: 'top top', end: 'bottom bottom', scrub: true },
+          },
+        )
+      })
+      return whenIdle(setup)
     },
     { dependencies: [pathname], revertOnUpdate: true },
   )

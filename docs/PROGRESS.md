@@ -1,7 +1,15 @@
 # Progress
 
 ## Status
-**Phase 3: Build. Done** (branch `phase-3-build`). Phase 4 (verify) is next.
+**Phase 4: Verify. Done, waiting at the checkpoint.** See `docs/qa/report.md`.
+- **Lighthouse (median):** Perf 93–98, A11y / Best Practices / SEO 100.
+- **axe:** 0 violations.
+- **Also checked:** keyboard, reduced motion and no-JS paths.
+- **Motion:** all timings measured against the tokens.
+- **Fixed during QA:** focusability of hidden reveals, two ARIA naming issues, LCP (3.1 s → 0.8 s), and TBT (deferred setup).
+
+### Phase 3 summary
+**Phase 3: Build. Done** (branch `phase-3-build`).
 
 ### Phase 3 notes (2026-11-27)
 - **Next.js 16.4** scaffolded with Cache Components and Partial Prefetching on (the scaffold defaults).

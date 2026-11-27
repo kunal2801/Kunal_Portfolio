@@ -2,7 +2,8 @@
 
 import { useRef, type ElementType } from 'react'
 import { gsap, SplitText, useGSAP } from '@/lib/gsap'
-import { onIntroDone } from '@/lib/intro'
+import { onceInView } from '@/lib/inview'
+import { isHydrated, onIntroDone } from '@/lib/intro'
 import { dur, ease, stagger } from '@/lib/motion'
 
 type Props = {
@@ -10,7 +11,7 @@ type Props = {
   children: string
   className?: string
   id?: string
-  /** "load" waits for the preloader; "scroll" plays when entering the viewport. */
+  /** "load" is for page titles (the LCP element); "scroll" plays when entering the viewport. */
   trigger?: 'load' | 'scroll'
   delay?: number
 }
@@ -18,8 +19,14 @@ type Props = {
 /**
  * Signature #4: lines rise out of masks like rows arriving from a query.
  * SplitText's `aria: "auto"` keeps the full sentence on the parent's aria-label and
- * hides the split spans, so screen readers read it once. Without motion the text is
- * plain and visible (the hidden state only exists under html.motion).
+ * hides the split spans, so screen readers read it once.
+ *
+ * Page titles ("load") are never hidden by CSS, so they paint at first paint and LCP stays
+ * fast. They animate only when nobody can see a flash:
+ * - first visit: the preloader covers the page; lines are tucked away under it and rise
+ *   when it lifts;
+ * - client-side navigation: the split runs before paint;
+ * - a repeat hard load (no preloader) shows the title as it is.
  */
 export function RevealText({
   as = 'p',
@@ -35,33 +42,42 @@ export function RevealText({
   useGSAP(
     (_ctx, contextSafe) => {
       const el = ref.current
-      if (!el || !document.documentElement.classList.contains('motion')) return
+      const html = document.documentElement
+      if (!el || !html.classList.contains('motion')) return
+      if (trigger === 'load' && !html.classList.contains('is-preloading') && !isHydrated()) return
 
+      let cancelIntro = () => {}
       let split: SplitText | undefined
-      const start = contextSafe!(() => {
+      // Splitting measures layout, so scroll reveals only split when they reach the viewport.
+      const run = contextSafe!(() => {
         split = SplitText.create(el, {
           type: 'lines',
           mask: 'lines',
           autoSplit: true,
           aria: 'auto',
           onSplit(self) {
-            gsap.set(el, { visibility: 'visible' })
-            return gsap.from(self.lines, {
+            gsap.set(el, { opacity: 1 })
+            const tween = gsap.from(self.lines, {
               yPercent: 110,
               duration: dur.reveal,
               ease: ease.out,
               stagger: stagger.line,
               delay,
-              scrollTrigger:
-                trigger === 'scroll' ? { trigger: el, start: 'top 88%', once: true } : undefined,
+              paused: trigger === 'load',
             })
+            if (trigger === 'load') {
+              cancelIntro()
+              cancelIntro = onIntroDone(() => tween.play())
+            }
+            return tween
           },
         })
       })
 
-      const cancel = trigger === 'load' ? onIntroDone(start) : (start(), () => {})
+      const stopWatching = trigger === 'scroll' ? onceInView(el, run) : (run(), () => {})
       return () => {
-        cancel()
+        stopWatching()
+        cancelIntro()
         split?.revert()
       }
     },
@@ -69,7 +85,7 @@ export function RevealText({
   )
 
   return (
-    <Tag ref={ref} id={id} className={className} data-reveal="">
+    <Tag ref={ref} id={id} className={className} data-reveal={trigger === 'load' ? 'lcp' : 'text'}>
       {children}
     </Tag>
   )

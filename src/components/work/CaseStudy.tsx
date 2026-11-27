@@ -17,18 +17,26 @@ export function CaseStudy({ diagram, sections }: { diagram: Diagram; sections: C
   const [active, setActive] = useState(0)
 
   useGSAP(
-    () => {
-      const chapters = root.current?.querySelectorAll<HTMLElement>('[data-chapter]') ?? []
-      chapters.forEach((el, i) => {
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 60%',
-          end: 'bottom 60%',
-          onToggle: (self) => {
-            if (self.isActive) setActive(i)
-          },
+    (_ctx, contextSafe) => {
+      // Step tracking only matters once the reader scrolls, so set it up when the main
+      // thread is idle instead of during hydration.
+      const setup = contextSafe!(() => {
+        const chapters = root.current?.querySelectorAll<HTMLElement>('[data-chapter]') ?? []
+        chapters.forEach((el, i) => {
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 60%',
+            end: 'bottom 60%',
+            onToggle: (self) => {
+              if (self.isActive) setActive(i)
+            },
+          })
         })
       })
+      const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200))
+      const cancel = window.cancelIdleCallback ?? window.clearTimeout
+      const id = idle(setup)
+      return () => cancel(id)
     },
     { scope: root },
   )
