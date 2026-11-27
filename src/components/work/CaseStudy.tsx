@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { RevealImage } from '@/components/motion/RevealImage'
 import { Metric } from '@/components/ui/Metric'
 import { Todo } from '@/components/ui/Todo'
 import type { CaseSection, Diagram } from '@/data/types'
@@ -78,6 +79,9 @@ export function CaseStudy({ diagram, sections }: { diagram: Diagram; sections: C
               ))}
             </div>
             {s.metric ? <Metric {...s.metric} className="mt-10" /> : null}
+            {s.media?.map((m) => (
+              <RevealImage key={m.src} media={m} className="mt-8" />
+            ))}
             <Todo>{s.todo}</Todo>
           </article>
         ))}

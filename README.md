@@ -61,40 +61,94 @@ assets-input/           drop project screenshots / headshot here (git-ignored)
 
 ## Editing content
 
+**Full guide:** [`CONTENT_GUIDE.md`](CONTENT_GUIDE.md) gives every field, the open `TODO(confirm)` items, and how to add images.
+
 All copy lives in typed files under `src/data/`. Every fact should trace back to the resume.
 
-- **Profile, hero line, bio, links:** `src/data/profile.ts`
-- **Projects and case studies:** `src/data/projects.ts`
-  - Each project has a `diagram` (nodes on a grid, plus edges) and `sections`.
-  - Each section has a one-line `heading`, `body` paragraphs, the diagram `step` it highlights, and an optional `metric`.
-  - A section with an empty `body` is hidden in production.
-- **Timeline, certifications, training:** `src/data/experience.ts`
-- **Skills:** `src/data/skills.ts`. `evidence: 'listed'` renders muted (on the resume, not yet shown in a project).
+| What | File |
+|---|---|
+| Profile, hero line, bio, links, headshot | `src/data/profile.ts` |
+| Projects and case studies (diagram, sections, metrics, images) | `src/data/projects.ts` |
+| Timeline, certifications, training | `src/data/experience.ts` |
+| Skills (`evidence: 'listed'` renders muted) | `src/data/skills.ts` |
 
-**Unconfirmed details:** put `TODO(confirm): …` in a `todo` field (or as a value such as `period`). These notes show in development and are hidden in production builds.
+**Unconfirmed details:** write `TODO(confirm): …` in a `todo` field, or as a value such as `period`. These notes show in development and are hidden in production builds.
 
 ### Adding a project
-1. Append an object to `projects` in `src/data/projects.ts`. Give it a unique `slug` and the next `index`, and fill `diagram` and `sections`.
-2. Its page, OG image and sitemap entry are generated automatically.
+1. Copy an object in `src/data/projects.ts` and give it a unique `slug` and the next `index`.
+2. Write its `oneLiner`, `stack` and `links`.
+3. Describe the system as a small `diagram`: nodes on a grid, plus edges.
+4. Write 3–5 `sections`. Each has a one-line `heading`, short `body` paragraphs, and the diagram `step` it lights up.
+5. Optionally add `media` images under `public/images/work/` (see CONTENT_GUIDE §4).
 
-## Design tokens
+The page, its OG image and its sitemap entry are generated automatically; nothing else needs wiring.
 
-- **Colours:** per stack layer, in `src/styles/tokens.css` (`--l0-*` … `--l3-*`, plus a dark-theme ramp).
-  - A section opts in with `data-layer="0…3"` (use the `<Layer>` component).
-  - Contrast ratios are listed in `docs/design-direction.md` §2.1. Re-check them after changes with `node research/scripts/contrast.mjs`.
-- **Fonts:** loaded in `src/app/layout.tsx` with `next/font/google` (Instrument Sans with its `wdth` axis, IBM Plex Mono). To swap a font, change the import and keep the `variable` names.
-- **Type scale:** `--step--1` … `--step-5`, all `clamp()` from 360 to 1600px.
-- **Motion:** `--dur-*`, `--ease-*`, `--stagger-*` in CSS. GSAP equivalents are in `src/lib/motion.ts`, and Lenis settings live there too. Change both together.
+## Changing the look
+
+### Colours
+- Edit `src/styles/tokens.css`. Each stack layer has six values: `--lN-bg`, `-fg`, `-muted`, `-line`, `-field`, `-accent`.
+  - L0 is the lightest (interface) and L3 the darkest (core).
+  - The dark theme has its own ramp further down the file, repeated in the `prefers-color-scheme` block. Change both.
+- Sections pick a layer with `<Layer layer={0…3}>`. The page interpolates between layers as you scroll (`LayerScroll`).
+- **Keep WCAG AA** after any change: fg/muted/accent ≥ 4.5:1 and field borders ≥ 3:1 against their bg. Edit the palette in `research/scripts/contrast.mjs` and run `node research/scripts/contrast.mjs`.
+
+### Fonts
+1. In `src/app/layout.tsx`, swap the `next/font/google` imports (`Instrument_Sans`, `IBM_Plex_Mono`) for any Google font, keeping `variable: '--font-instrument'` and `variable: '--font-plex-mono'`. Rename the variables only if you also update `@theme` in `src/styles/globals.css`.
+2. The display styles use the `wdth` axis (`font-variation-settings: 'wdth' 85/88` in `.t-display` / `.t-statement`). With a font that has no width axis, those lines simply render at normal width; delete the settings for clarity.
+3. The type scale is `--step--1` … `--step-5` in `tokens.css`. Each step is a `clamp()` between 360px and 1600px viewports.
+
+### Animation
+- **Tokens live in two places that must match:**
+  - CSS: `--dur-*`, `--ease-*`, `--stagger-*`, `--shift-*` in `src/styles/tokens.css`
+  - GSAP: `dur`, `ease`, `stagger`, `shift` in `src/lib/motion.ts`
+- **Smooth scroll:** `lenisOptions` in `src/lib/motion.ts`. A higher `lerp` is snappier and a lower one floatier; 0.08–0.14 is the comfortable range.
+- **Route transition:** the `route-out` / `route-in` / `route-line` keyframes at the end of `src/styles/globals.css`.
+- **Preloader:** `src/components/motion/Preloader.tsx`. Keep the total ≤ 1.6s; it only shows on the first visit in a tab.
+- **Turning things off:** remove `<Preloader />`, `<Trace />` or `<LayerScroll />` from `src/app/layout.tsx`. Each one is independent.
 
 ## Motion and accessibility rules
 
 - Only transform, opacity, clip-path, `stroke-dashoffset` and colour are animated.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, Lenis is not created, reveals and the preloader are skipped, the trace is drawn statically, and view transitions are instant.
-- **Without JavaScript:** content is always visible. Hidden start states only exist under `html.motion`, which the inline boot script sets. If the motion runtime fails to start within 4s, everything is forced visible.
-- Hover-only effects (row preview, magnetic) are gated to fine pointers.
-- Split text keeps the full sentence available to screen readers (SplitText `aria: "auto"`).
-- Route changes use React `<ViewTransition>`: internal links tagged by `<TransitionLink>` play the wipe, while browser back/forward swaps instantly.
+- **Content never hides:**
+  - **No JavaScript:** content is always visible. Start states only exist under `html.motion`, which the inline boot script sets, and a 4s safety net forces everything visible if the motion runtime never starts.
+  - **Page titles:** never hidden by CSS (they are the LCP element). They animate only under the first-visit preloader or on client-side navigation.
+  - **Reveal targets:** start at `opacity: 0`, never `visibility: hidden`, so they stay in the tab order and the accessibility tree.
+- **Deferred setup:** below-the-fold effects start from a shared IntersectionObserver (`src/lib/inview.ts`). Scroll-linked setup waits for idle (`src/lib/idle.ts`). This keeps hydration cheap.
+- **Hover-only effects** (row preview, magnetic) are gated to fine pointers.
+- **Screen readers:** split text keeps the full sentence on its parent (SplitText `aria: "auto"`).
+- **Route changes** use React `<ViewTransition>`. Internal links built with `<TransitionLink>` play the wipe; browser back/forward swaps instantly.
 
-## Deploying
+## Quality checks
 
-The site is built for Vercel. Push the repo, import it in Vercel, set the environment variables above, and deploy. Full steps, including a custom domain, will be in the Phase 5 handoff.
+QA tooling lives in `research/` and runs against a production build. Results and the latest report are in `docs/qa/`.
+
+```bash
+npm run build && npx next start -p 3100     # in one terminal
+cd research
+node scripts/qa-site.mjs                     # screenshots, axe, keyboard, reduced motion, no-JS
+node scripts/qa-lighthouse.mjs               # Lighthouse (mobile) for 5 routes
+```
+
+## Deploying to Vercel
+
+1. **Push the repository** to GitHub, GitLab or Bitbucket (a private repo is fine). Work currently sits on the `phase-3-build` branch; merge it into `main` first.
+2. In Vercel, choose **Add New → Project**, import the repo and keep the detected **Next.js** preset. No build settings need changing: build `next build`, output `.next`, Node 20+.
+3. **Environment variables** (Project → Settings → Environment Variables, Production):
+   - `NEXT_PUBLIC_SITE_URL`: your final URL, e.g. `https://kunal.dev`. No trailing slash.
+   - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, to turn on the contact form. Without them the form falls back to a prefilled email link.
+4. **Deploy.** Every push to `main` redeploys; other branches get preview URLs.
+5. **Custom domain** (Project → Settings → Domains → Add):
+   - **Apex domain** (`example.com`): set the `A` record shown by Vercel at your DNS provider.
+   - **Subdomain** (`www.example.com`): set a `CNAME` to the target Vercel shows.
+   - **Domain bought through Vercel:** this is automatic.
+   - Add both `example.com` and `www.example.com` and let Vercel redirect one to the other.
+   - HTTPS is issued automatically once DNS resolves (minutes to a few hours).
+   - Then update `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy, so canonical URLs, the sitemap and OG tags are correct.
+6. **Contact email via Resend:**
+   - Create a Resend account and add your domain under **Domains**.
+   - Add the DNS records it shows (SPF/DKIM) at your DNS provider and wait for "Verified".
+   - Create an API key and set `CONTACT_FROM_EMAIL` to an address on that domain, e.g. `Portfolio <hello@example.com>`.
+7. **After launch:**
+   - Run [PageSpeed Insights](https://pagespeed.web.dev/) on the live URL. That is the authoritative Lighthouse number; local scores on a busy machine vary a lot.
+   - Submit `https://your-domain/sitemap.xml` in Google Search Console.

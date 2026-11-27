@@ -6,6 +6,18 @@
 
 export type Layer = 0 | 1 | 2 | 3
 
+/**
+ * A local image in /public (e.g. "/images/work/lis-dashboard.png").
+ * width/height are the file's pixel size; they reserve space so nothing shifts.
+ */
+export type Media = {
+  src: string
+  alt: string
+  width: number
+  height: number
+  caption?: string
+}
+
 export type ExternalLink = {
   label: string
   href: string
@@ -31,6 +43,8 @@ export type Profile = {
   links: { github: ExternalLink; linkedin: ExternalLink }
   /** "Open to" status, e.g. full-time / freelance. null until confirmed. */
   openTo: string | null
+  /** Optional portrait for the About page. */
+  headshot?: Media
   todos: string[]
 }
 
@@ -82,6 +96,8 @@ export type CaseSection = {
   body: string[]
   /** Optional single metric shown large. */
   metric?: { value: number; prefix?: string; suffix?: string; label: string }
+  /** Optional screenshots or recordings shown under the section text. */
+  media?: Media[]
   /** Which diagram step to show while this section is in view. */
   step: DiagramStep
   /** Unconfirmed details; dev-only. */

@@ -1,7 +1,23 @@
 # Progress
 
 ## Status
-**Phase 4: Verify. Done, waiting at the checkpoint.** See `docs/qa/report.md`.
+**Phase 5: Handoff. Done.** All phases in MASTER_PROMPT are complete.
+
+### Phase 5 (2026-11-28)
+- **`README.md`:** run, build and QA; deploy to Vercel (including custom domain and Resend DNS); adding a project; changing colours and fonts; tuning animation tokens.
+- **`CONTENT_GUIDE.md`:** every content file and field, the open `TODO(confirm)` items mapped to exact fields, adding images, and copy that lives in components.
+- **`docs/NEXT_STEPS.md`:** content gaps, analytics, case-study writing tips, CI, optional WebGL.
+- **Image support:** optional `profile.headshot` and per-section `media` (`next/image` with a clip-path `RevealImage`). Verified with a temporary image, which was then removed. Images go in `public/images/`.
+- `research/scripts/contrast.mjs` now mirrors the shipped tokens, including the dark ramp and field borders; all pairs pass.
+
+### Deviations from MASTER_PROMPT, approved or noted
+- No global custom cursor; `<Cursor>` became the work-row preview follower (approved at Phase 2).
+- No `<Marquee>`; no WebGL (approved at Phase 2).
+- `<PageTransition>` uses React `<ViewTransition>` + CSS rather than GSAP (works in all browsers; instant where unsupported).
+- Preloader measures ~1.7s versus the 1.6s token (MASTER_PROMPT cap 2.5s).
+
+### Phase 4 summary
+**Phase 4: Verify. Done.** See `docs/qa/report.md`.
 - **Lighthouse (median):** Perf 93–98, A11y / Best Practices / SEO 100.
 - **axe:** 0 violations.
 - **Also checked:** keyboard, reduced motion and no-JS paths.

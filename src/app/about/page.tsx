@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Layer } from '@/components/layout/Layer'
 import { PageTransition } from '@/components/motion/PageTransition'
 import { Reveal } from '@/components/motion/Reveal'
+import { RevealImage } from '@/components/motion/RevealImage'
 import { RevealText } from '@/components/motion/RevealText'
 import { StackLayers } from '@/components/sections/StackLayers'
 import { Todo } from '@/components/ui/Todo'
@@ -28,6 +29,9 @@ export default function AboutPage() {
               {profile.title} · {profile.location}
             </p>
             <Todo>{profile.todoFullName}</Todo>
+            {profile.headshot ? (
+              <RevealImage media={profile.headshot} className="mt-10 max-w-sm" priority />
+            ) : null}
           </div>
           <Reveal
             trigger="load"
