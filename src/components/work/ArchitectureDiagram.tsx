@@ -59,15 +59,13 @@ export function ArchitectureDiagram({ diagram, step, variant = 'full', className
         const pts = path.map(center)
         const tl = gsap.timeline()
         tl.set(dot.current, { attr: { cx: pts[0].x, cy: pts[0].y }, opacity: 1 })
-        pts
-          .slice(1)
-          .forEach((p) =>
-            tl.to(dot.current, {
-              attr: { cx: p.x, cy: p.y },
-              duration: dur.base,
-              ease: ease.inout,
-            }),
-          )
+        pts.slice(1).forEach((p) =>
+          tl.to(dot.current, {
+            attr: { cx: p.x, cy: p.y },
+            duration: dur.base,
+            ease: ease.inout,
+          }),
+        )
         tl.to(dot.current, { opacity: 0, duration: dur.micro })
       }
     },

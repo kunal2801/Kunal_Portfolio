@@ -1,7 +1,20 @@
 # Progress
 
 ## Status
-**Phase 2: Design direction. Done, waiting at the checkpoint.** See `docs/design-direction.md`: the "Down the Stack" concept, tokens (all WCAG AA checked), sitemap, wireframes, 6 signature interactions, and the stack decision. Phase 1 was approved with "continue".
+**Phase 3: Build. Done** (branch `phase-3-build`). Phase 4 (verify) is next.
+
+### Phase 3 notes (2026-11-27)
+- **Next.js 16.4** scaffolded with Cache Components and Partial Prefetching on (the scaffold defaults).
+  - The case-study page reads `params` inside `<Suspense>`, as Partial Prefetching requires.
+  - All pages are prerendered.
+- **Route transition:** built with React 19.3 `<ViewTransition>` plus CSS, not GSAP. Verified in Chromium: `route-out` 350ms, `route-in` 550ms, accent line 800ms.
+- **Contact:** `/api/contact` (zod + honeypot + per-IP rate limit + Resend). It returns `503 not_configured` until Resend env vars are set; the form then offers a prefilled `mailto:`.
+- **Cascade:** custom CSS sits in `@layer base` / `@layer components`, so Tailwind utilities win.
+- **TODO(confirm)** items render in dev only (`NEXT_PUBLIC_SHOW_TODOS`).
+- **Commits are on branch `phase-3-build`.** `main` has no commits yet; merge when ready.
+
+### Phase 2 status
+**Phase 2: Design direction. Approved.** See `docs/design-direction.md`: the "Down the Stack" concept, tokens (all WCAG AA checked), sitemap, wireframes, 6 signature interactions, and the stack decision. Phase 1 was approved with "continue".
 
 ### Phase 2 decisions awaiting confirmation
 - No global custom cursor. The `<Cursor>` primitive becomes the work-row preview follower (fine pointer only).

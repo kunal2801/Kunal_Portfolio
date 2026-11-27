@@ -10,7 +10,7 @@ export const contactSchema = z.object({
     .min(10, 'A little more detail helps (10+ characters).')
     .max(4000, 'Please keep it under 4000 characters.'),
   /** Honeypot: real people leave it empty. */
-  company: z.string().max(0).optional().or(z.literal('')),
+  company: z.string().max(200).optional(),
 })
 
 export type ContactInput = z.infer<typeof contactSchema>

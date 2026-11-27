@@ -79,7 +79,7 @@ export function MobileMenu({ items, isActive }: Props) {
             </ul>
           </nav>
           <div className="mt-auto flex items-end justify-between gap-4">
-            <a href={`mailto:${profile.email}`} className="t-mono link-u break-all">
+            <a href={`mailto:${profile.email}`} className="link-u font-mono text-sm break-all">
               {profile.email}
             </a>
             <ThemeToggle />
