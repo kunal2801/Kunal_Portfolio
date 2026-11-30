@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local Cloudflare Worker previews (`npm run preview`). Never commit .dev.vars.
+NEXTJS_ENV=development
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=

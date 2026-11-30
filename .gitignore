@@ -53,5 +53,11 @@ next-env.d.ts
 .taste-skill/
 .next-build.log
 
+# OpenNext & Cloudflare Wrangler
+/.open-next/
+/.wrangler/
+.dev.vars*
+!.dev.vars.example
+
 # QA: keep summaries, skip heavy HTML reports
 /docs/qa/lighthouse/*.html

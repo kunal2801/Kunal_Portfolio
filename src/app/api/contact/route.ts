@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   })
 
   if (error) {
-    console.error('[contact] send failed:', error.name)
+    console.error(JSON.stringify({ event: 'contact_send_failed', error: error.name }))
     return json({ ok: false, error: 'send_failed' }, 502)
   }
   return json({ ok: true }, 200)
