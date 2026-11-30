@@ -50,6 +50,7 @@ next-env.d.ts
 
 # tool caches
 .impeccable/
+.taste-skill/
 .next-build.log
 
 # QA: keep summaries, skip heavy HTML reports
