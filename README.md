@@ -18,24 +18,24 @@ cp .env.example .env.local   # then fill in values (optional for local dev)
 npm run dev                  # http://localhost:3000
 ```
 
-| Script | What it does |
-|---|---|
-| `npm run dev` | Dev server (Turbopack) |
-| `npm run build` | Production build. All pages are prerendered; only `/api/contact` runs on demand |
-| `npm start` | Serve the production build |
-| `npm run lint` | ESLint (flat config) |
-| `npm run typecheck` | Generate route types, then `tsc --noEmit` |
-| `npm run format` / `format:check` | Prettier (with the Tailwind class sorter) |
+| Script                            | What it does                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`                     | Dev server (Turbopack)                                                          |
+| `npm run build`                   | Production build. All pages are prerendered; only `/api/contact` runs on demand |
+| `npm start`                       | Serve the production build                                                      |
+| `npm run lint`                    | ESLint (flat config)                                                            |
+| `npm run typecheck`               | Generate route types, then `tsc --noEmit`                                       |
+| `npm run format` / `format:check` | Prettier (with the Tailwind class sorter)                                       |
 
 ## Environment variables
 
 See [`.env.example`](.env.example). Never commit `.env.local`.
 
-| Variable | Needed for |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph. Defaults to `http://localhost:3000` |
+| Variable                                                   | Needed for                                                                                                              |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                     | Canonical URLs, sitemap, Open Graph. Defaults to `http://localhost:3000`                                                |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Contact form delivery. Without them the API returns `503 not_configured` and the form offers a prefilled `mailto:` link |
-| `NEXT_PUBLIC_SHOW_TODOS` | Force `TODO(confirm)` notes on or off. Default: shown in dev, hidden in production |
+| `NEXT_PUBLIC_SHOW_TODOS`                                   | Force `TODO(confirm)` notes on or off. Default: shown in dev, hidden in production                                      |
 
 ## Project structure
 
@@ -65,16 +65,17 @@ assets-input/           drop project screenshots / headshot here (git-ignored)
 
 All copy lives in typed files under `src/data/`. Every fact should trace back to the resume.
 
-| What | File |
-|---|---|
-| Profile, hero line, bio, links, headshot | `src/data/profile.ts` |
-| Projects and case studies (diagram, sections, metrics, images) | `src/data/projects.ts` |
-| Timeline, certifications, training | `src/data/experience.ts` |
-| Skills (`evidence: 'listed'` renders muted) | `src/data/skills.ts` |
+| What                                                           | File                     |
+| -------------------------------------------------------------- | ------------------------ |
+| Profile, hero line, bio, links, headshot                       | `src/data/profile.ts`    |
+| Projects and case studies (diagram, sections, metrics, images) | `src/data/projects.ts`   |
+| Timeline, certifications, training                             | `src/data/experience.ts` |
+| Skills (`evidence: 'listed'` renders muted)                    | `src/data/skills.ts`     |
 
 **Unconfirmed details:** write `TODO(confirm): …` in a `todo` field, or as a value such as `period`. These notes show in development and are hidden in production builds.
 
 ### Adding a project
+
 1. Copy an object in `src/data/projects.ts` and give it a unique `slug` and the next `index`.
 2. Write its `oneLiner`, `stack` and `links`.
 3. Describe the system as a small `diagram`: nodes on a grid, plus edges.
@@ -86,6 +87,7 @@ The page, its OG image and its sitemap entry are generated automatically; nothin
 ## Changing the look
 
 ### Colours
+
 - Edit `src/styles/tokens.css`. Each stack layer has six values: `--lN-bg`, `-fg`, `-muted`, `-line`, `-field`, `-accent`.
   - L0 is the lightest (interface) and L3 the darkest (core).
   - The dark theme has its own ramp further down the file, repeated in the `prefers-color-scheme` block. Change both.
@@ -93,11 +95,13 @@ The page, its OG image and its sitemap entry are generated automatically; nothin
 - **Keep WCAG AA** after any change: fg/muted/accent ≥ 4.5:1 and field borders ≥ 3:1 against their bg. Edit the palette in `research/scripts/contrast.mjs` and run `node research/scripts/contrast.mjs`.
 
 ### Fonts
+
 1. In `src/app/layout.tsx`, swap the `next/font/google` imports (`Instrument_Sans`, `IBM_Plex_Mono`) for any Google font, keeping `variable: '--font-instrument'` and `variable: '--font-plex-mono'`. Rename the variables only if you also update `@theme` in `src/styles/globals.css`.
 2. The display styles use the `wdth` axis (`font-variation-settings: 'wdth' 85/88` in `.t-display` / `.t-statement`). With a font that has no width axis, those lines simply render at normal width; delete the settings for clarity.
 3. The type scale is `--step--1` … `--step-5` in `tokens.css`. Each step is a `clamp()` between 360px and 1600px viewports.
 
 ### Animation
+
 - **Tokens live in two places that must match:**
   - CSS: `--dur-*`, `--ease-*`, `--stagger-*`, `--shift-*` in `src/styles/tokens.css`
   - GSAP: `dur`, `ease`, `stagger`, `shift` in `src/lib/motion.ts`

@@ -3,6 +3,7 @@
 Recommendations after launch, roughly in order of value. None of them is required for the site to work.
 
 ## 1. Close the content gaps (highest value)
+
 - **Answer the `TODO(confirm)` list** in [`CONTENT_GUIDE.md`](../CONTENT_GUIDE.md) §1. The biggest gains:
   - **What LIS PathShala, LIS Sathi and Category Tracking do**, and whether they can be named.
   - **How the 15% and 20% figures were measured.** Even a rough before/after ("p95 report query 2.5s → 2.0s") makes the performance case study far stronger.
@@ -11,12 +12,14 @@ Recommendations after launch, roughly in order of value. None of them is require
 - **Decide on a sanitized resume download** (CONTENT_GUIDE §8).
 
 ## 2. Analytics (privacy-first)
+
 - **Vercel Web Analytics** (`@vercel/analytics`, add `<Analytics />` in `layout.tsx`): page views and referrers, cookieless, so no consent banner is needed.
 - **Vercel Speed Insights** (`@vercel/speed-insights`): real-user Core Web Vitals. This tells you how the site performs on visitors' actual phones, which is better evidence than local Lighthouse.
 - **Alternatives:** Plausible or Umami (also cookieless). Avoid Google Analytics unless you want to add a consent flow.
 - **One event worth tracking:** contact form submissions (success or failure). It shows whether the form or the mailto fallback is used.
 
 ## 3. Case-study writing tips
+
 - **Lead with the outcome in the heading.** "Cut report retrieval by 20%" beats "Query optimization".
 - **One claim per section, one piece of evidence per claim:** a number, a diagram step, a screenshot or a code excerpt.
 - **Show your judgement, not just your tasks.** Explain why stored procedures over EF here, what you tried that didn't work, and what you'd do differently. Reviewers hiring backend developers look for trade-offs.
@@ -26,6 +29,7 @@ Recommendations after launch, roughly in order of value. None of them is require
 - **A migration write-up is a natural fit for a short blog post later.** Covering SQL Server → PostgreSQL gotchas (identity columns, case sensitivity, stored-procedure translation) would show depth and rank in search.
 
 ## 4. Engineering polish
+
 - **CI on GitHub Actions** (a skill on your resume worth demonstrating). On every PR:
   - run `npm run lint`, `npm run typecheck` and `npm run build`
   - run a small Playwright smoke test plus axe against `next start` (reuse `research/scripts/qa-site.mjs`)
@@ -36,6 +40,7 @@ Recommendations after launch, roughly in order of value. None of them is require
 ## 5. Optional WebGL enhancement (only if it earns its weight)
 
 The current site deliberately ships **no WebGL**, to protect mobile performance. If you want one signature WebGL moment later, keep it small and isolated:
+
 - **Candidate: a subtle "data layer" field behind the L2/L3 sections.** For example, slow-moving points along the trace that converge on the request path, drawn with OGL (~25 KB) on a single canvas.
 - **Rules:**
   - load it with `next/dynamic` only on fine-pointer desktops

@@ -44,8 +44,9 @@ If something is missing, use clearly marked placeholder content. Never invent cl
 **Purpose:** learn their layout logic, typography, spacing, color use, interaction patterns, motion language, and technical approach.
 
 **Hard rules:**
+
 - Do **not** copy their code, text, images, logos, licensed fonts, or exact layouts and sequences.
-- Extract *principles* and *patterns*, then design something original that reflects my identity as a software developer.
+- Extract _principles_ and _patterns_, then design something original that reflects my identity as a software developer.
 - My final site must not be recognizable as a clone of either site.
 - I have not described these sites to you, and you must not assume anything about them. Everything you document must come from your own observation.
 
@@ -74,6 +75,7 @@ If something is missing, use clearly marked placeholder content. Never invent cl
 6. List gaps: missing project screenshots, live links, repo links, case-study detail, headshot, and so on.
 
 **[CHECKPOINT]** Show me:
+
 - the proposed hero line, bio, and positioning
 - which 3–6 items you'd feature as projects, and why
 - the `TODO(confirm)` list and missing assets
@@ -83,6 +85,7 @@ If something is missing, use clearly marked placeholder content. Never invent cl
 ## 4. Phase 1: Research with a real browser
 
 ### 4.1 Set up tooling
+
 - Check whether a browser-automation MCP or tool is available (Playwright MCP, Puppeteer, etc.). If not, create a `/research` folder and install Playwright there (`npm i -D playwright` then `npx playwright install chromium`).
 - Use Chromium at these viewports: **1440×900**, **1920×1080**, **768×1024**, **390×844**.
 - If a site blocks automation, is slow, or fails, tell me, retry with longer waits and a realistic user agent, and fall back to whatever you can legitimately observe. State clearly what you could and couldn't verify. Do not fabricate observations.
@@ -90,6 +93,7 @@ If something is missing, use clearly marked placeholder content. Never invent cl
 ### 4.2 For EACH reference site, capture and analyze
 
 **A. Visual capture** (save to `/research/<site>/screenshots/`)
+
 - Full-page and viewport screenshots at each viewport.
 - Scroll in steps (every ~25% of viewport height) and screenshot each step to see scroll-driven changes.
 - Hover states for nav links, buttons, project cards, and images.
@@ -97,6 +101,7 @@ If something is missing, use clearly marked placeholder content. Never invent cl
 - Page transitions: click through to an inner page and capture frames.
 
 **B. Design system extraction** (use `getComputedStyle` and DOM inspection)
+
 - **Typography:** families (and where loaded from), weights, sizes (display, heading, body, caption), line-height, letter-spacing, text-transform, fluid scaling (`clamp`, `vw`).
 - **Color:** background, text, accent, hover; gradients; dark/light switching.
 - **Layout:** grid (columns, gutters, max-width, margins), spacing scale, section heights, alignment, whitespace, asymmetry, overlaps.
@@ -104,6 +109,7 @@ If something is missing, use clearly marked placeholder content. Never invent cl
 - **Imagery:** aspect ratios, masks, rounded corners, grain, filters, video use.
 
 **C. Motion and interaction analysis**
+
 - Detect libraries via `window` globals, script URLs, network requests, and DOM attributes. Look for GSAP, ScrollTrigger, Lenis, Locomotive Scroll, Framer Motion, Barba.js, Three.js/WebGL, Swiper, Lottie, or CSS-only approaches.
 - Describe the smooth-scroll feel (inertial or native).
 - Document every animation in a table: **trigger** (load / scroll / hover / click), **element**, **property**, **approx duration**, **easing** (read from CSS/JS if possible, otherwise mark "estimated"), **stagger/delay**.
@@ -113,12 +119,14 @@ If something is missing, use clearly marked placeholder content. Never invent cl
 - Note performance techniques: `will-change`, transforms vs. layout properties, lazy loading, video formats.
 
 **D. Structure and UX**
+
 - Information architecture, nav items, section order, and how users get from the homepage to a project.
 - Mobile adaptation: what changes, and what is removed or simplified.
 - Footer and contact pattern.
 - Micro-interactions worth noting.
 
 ### 4.3 Output of Phase 1
+
 - `/research/sebg-analysis.md`
 - `/research/melon-analysis.md`
 - `/research/synthesis.md`, containing:
@@ -148,6 +156,7 @@ Create `/docs/design-direction.md` with:
 6. **Stack decision** with reasoning.
 
 **Default stack (use unless you have a strong reason to change):**
+
 - Next.js (App Router) + TypeScript
 - Tailwind CSS + CSS variables for tokens
 - GSAP + ScrollTrigger for animation (avoid paid-only plugins unless licensing allows)
@@ -165,6 +174,7 @@ If you recommend a different stack, justify it in 3–4 lines.
 ## 6. Phase 3: Build
 
 ### 6.1 Setup
+
 ```
 /src
   /app            (routes)
@@ -177,11 +187,13 @@ If you recommend a different stack, justify it in 3–4 lines.
 /docs
 /assets-input
 ```
+
 - Configure ESLint, Prettier, TypeScript strict mode, and absolute imports.
 - Write a `README.md` with setup, scripts, and how to edit content.
 - Initialize git and commit in small, meaningful steps.
 
 ### 6.2 Build order
+
 1. Tokens, global styles, font loading (`next/font`), layout shell
 2. Smooth-scroll provider (Lenis synced with GSAP ticker/ScrollTrigger)
 3. Motion primitives: `<RevealText>`, `<RevealImage>`, `<Magnetic>`, `<Marquee>`, `<PageTransition>`, `<Cursor>` (fine pointer only)
@@ -193,6 +205,7 @@ If you recommend a different stack, justify it in 3–4 lines.
 9. 404 page, favicon, OG images
 
 ### 6.3 Developer-portfolio specifics
+
 - Each project page follows a case-study structure: **overview → problem → my role → tech stack → architecture or key decisions → outcome → links** (live demo, GitHub). Only include sections the resume or I can support. Mark the rest `TODO(confirm)`.
 - Show the tech stack visually (grouped tags or a restrained list), not as a wall of logos.
 - Link to GitHub, LinkedIn, and email prominently.
@@ -200,6 +213,7 @@ If you recommend a different stack, justify it in 3–4 lines.
 - Provide a sanitized resume download only if I approve, with phone and address removed.
 
 ### 6.4 Animation rules
+
 - Animate only `transform`, `opacity`, `clip-path`, and `filter` where possible. Avoid animating layout properties.
 - Use `useGSAP` or GSAP contexts and clean up every ScrollTrigger and listener on unmount.
 - Smooth scroll must never feel laggy or hijacked.
@@ -209,6 +223,7 @@ If you recommend a different stack, justify it in 3–4 lines.
 - Prevent layout shift and flashes of hidden content. Content must remain visible if JS fails.
 
 ### 6.5 Quality bar
+
 - **Responsive:** fluid from 320px to 2560px.
 - **Performance:** Lighthouse on mobile of Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95. Use `next/image`, AVIF/WebP, lazy loading, compressed video with posters, and code-split heavy libraries.
 - **Accessibility:** semantic HTML, visible focus states, keyboard navigation, skip link, alt text, ARIA only where needed, AA contrast. Split-text animations must keep the full text readable by screen readers (e.g. `aria-label` on the parent and `aria-hidden` on split spans).
