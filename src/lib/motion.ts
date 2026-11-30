@@ -1,17 +1,22 @@
 /**
- * Motion tokens for GSAP, mirroring the CSS custom properties in styles/tokens.css.
- * GSAP takes seconds; CSS takes milliseconds.
+ * Motion tokens shared across Framer Motion, GSAP, and Lenis.
  */
 export const dur = {
   instant: 0.12,
-  micro: 0.22,
+  micro: 0.18,
+  roll: 0.42,
   base: 0.45,
-  reveal: 0.7,
-  route: 0.9,
-  intro: 1.6,
+  reveal: 0.72,
+  route: 0.75,
 } as const
 
-/** GSAP equivalents of --ease-out, --ease-micro, --ease-inout. */
+export const fmEase = {
+  out: [0.22, 1, 0.36, 1] as const,
+  roll: [0.11, 0.06, 0.18, 1] as const,
+  micro: [0.2, 0.8, 0.2, 1] as const,
+  inout: [0.65, 0, 0.35, 1] as const,
+}
+
 export const ease = {
   out: 'power4.out',
   micro: 'power2.out',
@@ -19,21 +24,9 @@ export const ease = {
   none: 'none',
 } as const
 
-export const stagger = {
-  line: 0.06,
-  row: 0.08,
-  tag: 0.025,
-} as const
-
-export const shift = {
-  sm: 3,
-  md: 16,
-} as const
-
-/** Lenis settings (docs/design-direction.md §2.4). */
 export const lenisOptions = {
   lerp: 0.1,
-  wheelMultiplier: 1,
+  wheelMultiplier: 1.05,
   smoothWheel: true,
   syncTouch: false,
   autoRaf: false,

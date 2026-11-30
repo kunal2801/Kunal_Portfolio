@@ -1,47 +1,57 @@
-/* Design tokens. Source of truth: docs/design-direction.md §2.
-   Colours are per "layer" (L0 interface → L3 core). A section picks its layer with
-   [data-layer], which resolves the semantic vars (--bg, --fg, …) used by every component. */
+/* Design system tokens: "The Request Lifecycle" (Obsidian, Alabaster & Electric Cyan).
+   Alternates seamlessly between volumetric Dark chapters and crisp Light editorial chapters. */
 
 :root {
-  /* L0 Interface */
-  --l0-bg: #f2f1ec;
-  --l0-fg: #121417;
-  --l0-muted: #5b5f66;
-  --l0-line: #cfcdc4;
-  --l0-field: #83878d;
-  --l0-accent: #b4400f;
-  /* L1 Service */
-  --l1-bg: #e3e5e1;
-  --l1-fg: #121417;
-  --l1-muted: #50555c;
-  --l1-line: #c3c7c2;
-  --l1-field: #7a7f85;
-  --l1-accent: #a83b0c;
-  /* L2 Data */
-  --l2-bg: #171a1e;
-  --l2-fg: #ecede8;
-  --l2-muted: #9ba1a8;
-  --l2-line: #2c3137;
-  --l2-field: #6a7179;
-  --l2-accent: #ff8a4c;
-  /* L3 Core */
-  --l3-bg: #0c0e10;
-  --l3-fg: #ecede8;
-  --l3-muted: #8e959c;
-  --l3-line: #23272c;
-  --l3-field: #646b73;
-  --l3-accent: #ff8a4c;
+  /* Dark chapter tokens */
+  --d-bg: #07090d;
+  --d-surface: #0e131b;
+  --d-card: #121824;
+  --d-panel: #090d14;
+  --d-fg: #f3f5f8;
+  --d-muted: #a3b0c4;
+  --d-line: rgba(243, 245, 248, 0.14);
+  --d-field: #5f6c80;
+  --d-accent: #22d3ee;
+  --d-accent-ink: #07090d;
+  --d-highlight: rgba(255, 255, 255, 0.06);
+  --d-glow: rgba(14, 165, 233, 0.16);
 
-  --on-accent: #ffffff;
+  /* Light chapter tokens */
+  --l-bg: #f4f5f7;
+  --l-surface: #e8ebf0;
+  --l-card: #ffffff;
+  --l-panel: #eceff4;
+  --l-fg: #0b0e14;
+  --l-muted: #505866;
+  --l-line: rgba(11, 14, 20, 0.12);
+  --l-field: #6b7485;
+  --l-accent: #0284c7;
+  --l-accent-ink: #ffffff;
+  --l-highlight: rgba(255, 255, 255, 0.92);
+  --l-glow: rgba(2, 132, 199, 0.1);
 
-  /* Type */
-  --step--1: clamp(0.75rem, 0.7319rem + 0.0806vw, 0.8125rem);
-  --step-0: clamp(1rem, 0.9637rem + 0.1613vw, 1.125rem);
-  --step-1: clamp(1.1875rem, 1.0968rem + 0.4032vw, 1.5rem);
-  --step-2: clamp(1.375rem, 1.1936rem + 0.8065vw, 2rem);
-  --step-3: clamp(1.875rem, 1.4032rem + 2.0968vw, 3.5rem);
-  --step-4: clamp(2.25rem, 1.4516rem + 3.5484vw, 5rem);
-  --step-5: clamp(2.75rem, 1.0806rem + 7.4194vw, 8.5rem);
+  /* Active ground defaults (Dark Hero opening) */
+  --bg: var(--d-bg);
+  --surface: var(--d-surface);
+  --card: var(--d-card);
+  --panel: var(--d-panel);
+  --fg: var(--d-fg);
+  --muted: var(--d-muted);
+  --line: var(--d-line);
+  --field: var(--d-field);
+  --accent: var(--d-accent);
+  --on-accent: var(--d-accent-ink);
+  --highlight: var(--d-highlight);
+  --glow: var(--d-glow);
+
+  /* Type scale */
+  --step--1: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
+  --step-0: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+  --step-1: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --step-2: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  --step-3: clamp(1.75rem, 1.32rem + 1.8vw, 3rem);
+  --step-4: clamp(2.375rem, 1.55rem + 3.5vw, 4.75rem);
+  --step-5: clamp(2.75rem, 1.3rem + 6.2vw, 7.5rem);
 
   /* Space */
   --space-1: 4px;
@@ -54,156 +64,128 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 128px;
-  --space-11: 192px;
-  --section-y: clamp(5rem, 14svh, 10rem);
+  --section-y: clamp(4.5rem, 11svh, 8rem);
 
   /* Grid */
-  --page-max: 1680px;
-  --margin: 16px;
+  --page-max: 1280px;
+  --margin: 20px;
   --gutter: 16px;
-  --cols: 4;
-  --rail: 24px; /* left column that carries the trace */
+  --cols: 12;
 
-  /* Shape */
-  --radius-xs: 2px;
+  /* Sharp precision radii */
+  --radius-xs: 4px;
   --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
 
-  /* Motion */
+  /* Motion tokens */
   --dur-instant: 120ms;
-  --dur-micro: 220ms;
+  --dur-micro: 180ms;
+  --dur-roll: 420ms;
   --dur-base: 450ms;
-  --dur-reveal: 700ms;
-  --dur-route: 900ms;
-  --dur-intro: 1600ms;
+  --dur-reveal: 720ms;
+  --dur-route: 750ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-micro: cubic-bezier(0.33, 1, 0.68, 1);
-  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
-  --stagger-line: 60ms;
-  --stagger-row: 80ms;
-  --stagger-tag: 25ms;
+  --ease-roll: cubic-bezier(0.11, 0.06, 0.18, 1);
+  --ease-micro: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
   --shift-sm: 3px;
-  --shift-md: 16px;
 }
 
 @media (min-width: 640px) {
   :root {
-    --margin: 32px;
-    --gutter: 20px;
-    --cols: 8;
-    --rail: 40px;
+    --margin: 40px;
+    --gutter: 24px;
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --margin: clamp(24px, 4vw, 64px);
-    --gutter: clamp(16px, 1.6vw, 28px);
-    --cols: 12;
-    --rail: clamp(56px, 5vw, 88px);
+    --margin: clamp(40px, 5vw, 72px);
+    --gutter: 24px;
   }
 }
 
-/* Dark theme: the same descent as a strict lightest → darkest graphite ramp.
-   Contrast for every pair is listed in docs/design-direction.md §2.1. */
-:root[data-theme='dark'] {
-  --l0-bg: #1e2125;
-  --l1-bg: #171a1d;
-  --l2-bg: #111316;
-  --l3-bg: #0b0c0e;
-  --l0-fg: #ecede8;
-  --l1-fg: #ecede8;
-  --l0-muted: #a3a9b0;
-  --l1-muted: #a3a9b0;
-  --l2-muted: #a3a9b0;
-  --l3-muted: #a3a9b0;
-  --l0-line: #2f3338;
-  --l1-line: #2a2e33;
-  --l2-line: #24282d;
-  --l3-line: #1e2125;
-  --l0-field: #70777e;
-  --l1-field: #70777e;
-  --l2-field: #70777e;
-  --l3-field: #70777e;
-  --l0-accent: #ff8a4c;
-  --l1-accent: #ff8a4c;
-  --on-accent: #0c0e10;
+/* Explicit Light / Dark chapter polarity */
+[data-chapter='dark'],
+[data-ground='inverse'] {
+  --bg: var(--d-bg);
+  --surface: var(--d-surface);
+  --card: var(--d-card);
+  --panel: var(--d-panel);
+  --fg: var(--d-fg);
+  --muted: var(--d-muted);
+  --line: var(--d-line);
+  --field: var(--d-field);
+  --accent: var(--d-accent);
+  --on-accent: var(--d-accent-ink);
+  --highlight: var(--d-highlight);
+  --glow: var(--d-glow);
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --l0-bg: #1e2125;
-    --l1-bg: #171a1d;
-    --l2-bg: #111316;
-    --l3-bg: #0b0c0e;
-    --l0-fg: #ecede8;
-    --l1-fg: #ecede8;
-    --l0-muted: #a3a9b0;
-    --l1-muted: #a3a9b0;
-    --l2-muted: #a3a9b0;
-    --l3-muted: #a3a9b0;
-    --l0-line: #2f3338;
-    --l1-line: #2a2e33;
-    --l2-line: #24282d;
-    --l3-line: #1e2125;
-    --l0-field: #70777e;
-    --l1-field: #70777e;
-    --l2-field: #70777e;
-    --l3-field: #70777e;
-    --l0-accent: #ff8a4c;
-    --l1-accent: #ff8a4c;
-    --on-accent: #0c0e10;
-    color-scheme: dark;
-  }
+[data-chapter='light'],
+[data-ground='base'],
+[data-ground='surface'] {
+  --bg: var(--l-bg);
+  --surface: var(--l-surface);
+  --card: var(--l-card);
+  --panel: var(--l-panel);
+  --fg: var(--l-fg);
+  --muted: var(--l-muted);
+  --line: var(--l-line);
+  --field: var(--l-field);
+  --accent: var(--l-accent);
+  --on-accent: var(--l-accent-ink);
+  --highlight: var(--l-highlight);
+  --glow: var(--l-glow);
+  color-scheme: light;
 }
 
-/* Resolve semantic colours from a layer. The root defaults to L0. */
-:root,
-[data-layer='0'] {
-  --bg: var(--l0-bg);
-  --fg: var(--l0-fg);
-  --muted: var(--l0-muted);
-  --line: var(--l0-line);
-  --field: var(--l0-field);
-  --accent: var(--l0-accent);
-}
-[data-layer='1'] {
-  --bg: var(--l1-bg);
-  --fg: var(--l1-fg);
-  --muted: var(--l1-muted);
-  --line: var(--l1-line);
-  --field: var(--l1-field);
-  --accent: var(--l1-accent);
-}
-[data-layer='2'] {
-  --bg: var(--l2-bg);
-  --fg: var(--l2-fg);
-  --muted: var(--l2-muted);
-  --line: var(--l2-line);
-  --field: var(--l2-field);
-  --accent: var(--l2-accent);
-  --on-accent: #0c0e10;
-}
-[data-layer='3'] {
-  --bg: var(--l3-bg);
-  --fg: var(--l3-fg);
-  --muted: var(--l3-muted);
-  --line: var(--l3-line);
-  --field: var(--l3-field);
-  --accent: var(--l3-accent);
-  --on-accent: #0c0e10;
+[data-ground='surface'] {
+  --bg: var(--l-surface);
+  --surface: var(--l-bg);
 }
 
-/* When LayerScroll is running, every layer reads the interpolated page colours
-   written on <html> instead of its own static set (see components/motion/LayerScroll). */
-html.layers-live,
-html.layers-live [data-layer]:not([data-layer-static]) {
-  --bg: var(--page-bg);
-  --fg: var(--page-fg);
-  --muted: var(--page-muted);
-  --line: var(--page-line);
-  --field: var(--page-field);
-  --accent: var(--page-accent);
-  --on-accent: var(--page-on-accent);
+/* Manual full-site Dark or Light theme lock */
+:root[data-theme='dark'],
+:root[data-theme='dark'] [data-chapter='light'],
+:root[data-theme='dark'] [data-ground='base'],
+:root[data-theme='dark'] [data-ground='surface'] {
+  --bg: #0c1017;
+  --surface: #131923;
+  --card: #161d29;
+  --panel: #0a0d13;
+  --fg: var(--d-fg);
+  --muted: var(--d-muted);
+  --line: var(--d-line);
+  --field: var(--d-field);
+  --accent: var(--d-accent);
+  --on-accent: var(--d-accent-ink);
+  --highlight: var(--d-highlight);
+  --glow: var(--d-glow);
+  color-scheme: dark;
+}
+:root[data-theme='dark'] [data-ground='surface'] {
+  --bg: #101621;
+  --surface: #0c1017;
+}
+
+:root[data-theme='light'],
+:root[data-theme='light'] [data-chapter='dark'],
+:root[data-theme='light'] [data-ground='inverse'] {
+  --bg: #eef1f5;
+  --surface: #e3e7ee;
+  --card: #ffffff;
+  --panel: #e9edf3;
+  --fg: var(--l-fg);
+  --muted: var(--l-muted);
+  --line: var(--l-line);
+  --field: var(--l-field);
+  --accent: var(--l-accent);
+  --on-accent: var(--l-accent-ink);
+  --highlight: var(--l-highlight);
+  --glow: var(--l-glow);
+  color-scheme: light;
 }
