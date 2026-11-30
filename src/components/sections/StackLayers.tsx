@@ -1,4 +1,4 @@
-import { Reveal } from '@/components/motion/Reveal'
+import { TechIcon } from '@/components/ui/TechIcon'
 import { skills } from '@/data/skills'
 
 /**
@@ -9,10 +9,10 @@ export function StackLayers({ includeFoundations = false }: { includeFoundations
   const groups = includeFoundations ? skills : skills.filter((g) => g.id !== 'foundations')
   return (
     <div>
-      <Reveal as="dl" staggerChildren className="border-line border-b">
+      <dl className="border-line border-b">
         {groups.map((g) => (
           <div key={g.id} className="stack-band">
-            <dt className="t-mono">{g.label}</dt>
+            <dt className="t-mono text-muted">{g.label}</dt>
             <dd>
               <ul className="flex flex-wrap gap-2">
                 {g.items.map((item) => (
@@ -20,17 +20,18 @@ export function StackLayers({ includeFoundations = false }: { includeFoundations
                     key={item.name}
                     className={`tag ${item.evidence === 'listed' ? 'tag--listed' : ''}`}
                   >
-                    {item.name}
+                    <TechIcon name={item.name} />
+                    <span>{item.name}</span>
                   </li>
                 ))}
               </ul>
             </dd>
           </div>
         ))}
-      </Reveal>
-      <p className="t-mono t-muted mt-4">
-        <span className="tag tag--listed mr-2 !min-h-0 py-0.5">Muted</span> listed on my resume, not
-        yet shown in a project here
+      </dl>
+      <p className="t-mono t-muted mt-4 flex flex-wrap items-center gap-2">
+        <span className="tag tag--listed !min-h-0 py-0.5 text-xs">Muted</span>
+        <span>Listed on resume, not yet featured in a case study here</span>
       </p>
     </div>
   )

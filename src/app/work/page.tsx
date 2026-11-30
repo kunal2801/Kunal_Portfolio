@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Layer } from '@/components/layout/Layer'
+import { MaskedLines } from '@/components/motion/MaskedLines'
 import { PageTransition } from '@/components/motion/PageTransition'
-import { RevealText } from '@/components/motion/RevealText'
 import { WorkIndex } from '@/components/work/WorkIndex'
 import { projects } from '@/data/projects'
 
@@ -16,23 +16,28 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <PageTransition>
-      <Layer layer={0} label="Work" labelledBy="work-heading" className="!pb-12">
+      <Layer
+        ground="inverse"
+        label="01 · Selected Work"
+        labelledBy="work-heading"
+        className="volumetric-glow !pb-14"
+      >
         <div className="grid-page gap-y-6">
-          <RevealText
-            as="h1"
-            id="work-heading"
-            trigger="load"
-            className="t-statement col-span-full lg:col-span-6"
-          >
-            Work
-          </RevealText>
-          <p className="t-lead measure col-span-full lg:col-span-5 lg:col-start-8 lg:self-end">
-            Two pieces of production work from my role at Global Checks AI, and two independent
-            projects. Each case study follows a request through the system.
+          <div className="col-span-full lg:col-span-6">
+            <MaskedLines
+              as="h1"
+              id="work-heading"
+              className="t-statement"
+              lines={[{ text: 'Production', italic: 'systems.' }]}
+            />
+          </div>
+          <p className="t-lead text-muted measure col-span-full lg:col-span-6 lg:self-end">
+            Two production platforms at Global Checks AI and two independent builds. Each case study
+            traces an HTTP request from entry to storage.
           </p>
         </div>
       </Layer>
-      <Layer layer={1} label="Index">
+      <Layer ground="surface" label="02 · Case Studies" className="bg-dots">
         <WorkIndex projects={projects} />
       </Layer>
     </PageTransition>

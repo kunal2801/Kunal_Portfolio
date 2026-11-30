@@ -1,7 +1,10 @@
 'use client'
 
+import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { RollText } from '@/components/motion/RollText'
 import type { Project } from '@/data/types'
+import { dur, fmEase } from '@/lib/motion'
 import { WorkTable } from './WorkTable'
 
 const FILTERS = [
@@ -18,19 +21,36 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Filter projects"
+        className="bg-panel border-line mb-8 inline-flex flex-wrap gap-1 rounded-[var(--radius-sm)] border p-1"
+      >
         {FILTERS.map((f) => {
           const count =
             f.id === 'all' ? projects.length : projects.filter((p) => p.kind === f.id).length
+          const active = filter === f.id
           return (
             <button
               key={f.id}
               type="button"
-              aria-pressed={filter === f.id}
+              aria-label={`${f.label} (${count})`}
+              aria-pressed={active}
               onClick={() => setFilter(f.id)}
-              className="tag t-mono aria-pressed:bg-fg aria-pressed:text-bg min-h-11"
+              className={`t-mono roll-host relative inline-flex min-h-10 items-center gap-1.5 rounded-[6px] px-3.5 py-1.5 transition-colors ${
+                active ? 'text-fg' : 'text-muted hover:text-fg'
+              }`}
             >
-              {f.label} ({count})
+              {active ? (
+                <motion.span
+                  layoutId="work-filter-pill"
+                  className="bg-card border-line absolute inset-0 rounded-[6px] border"
+                  transition={{ duration: dur.micro, ease: fmEase.out }}
+                />
+              ) : null}
+              <span className="relative z-10">
+                <RollText text={`${f.label} (${count})`} />
+              </span>
             </button>
           )
         })}
@@ -38,7 +58,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       <p className="sr-only" aria-live="polite">
         Showing {shown.length} projects
       </p>
-      <WorkTable key={filter} projects={shown} headingLevel="h2" />
+      <WorkTable projects={shown} headingLevel="h2" />
     </div>
   )
 }
