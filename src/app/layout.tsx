@@ -1,27 +1,36 @@
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Mono, Instrument_Sans } from 'next/font/google'
+import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
-import { LayerScroll } from '@/components/motion/LayerScroll'
-import { Preloader } from '@/components/motion/Preloader'
+import { MotionProvider } from '@/components/motion/MotionProvider'
 import { SmoothScroll } from '@/components/motion/SmoothScroll'
-import { Trace } from '@/components/motion/Trace'
+import { ActIndicator } from '@/components/ui/ActIndicator'
+import { CommandPalette } from '@/components/ui/CommandPalette'
+import { PointerBadge } from '@/components/ui/PointerBadge'
 import { profile } from '@/data/profile'
 import { bootScript } from '@/lib/boot'
 import { siteUrl } from '@/lib/site'
 import '@/styles/globals.css'
 
-const instrument = Instrument_Sans({
+const geist = Geist({
   subsets: ['latin'],
-  axes: ['wdth'],
-  variable: '--font-instrument',
+  weight: ['400', '500', '600'],
+  variable: '--font-geist',
   display: 'swap',
 })
 
-const plexMono = IBM_Plex_Mono({
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['italic'],
+  variable: '--font-serif',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-plex-mono',
+  variable: '--font-mono',
   display: 'swap',
 })
 
@@ -47,10 +56,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f2f1ec' },
-    { media: '(prefers-color-scheme: dark)', color: '#1e2125' },
+    { media: '(prefers-color-scheme: dark)', color: '#07090d' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f5f7' },
   ],
-  colorScheme: 'light dark',
+  colorScheme: 'dark light',
 }
 
 const personJsonLd = {
@@ -70,32 +79,38 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${instrument.variable} ${plexMono.variable}`}
+      data-type="software"
+      data-radius="sharp"
+      className={`${geist.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <meta name="page-type" content="software" />
+        <meta name="site-kind" content="software" />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Preloader />
-        <Header />
-        <main id="main" tabIndex={-1} className="relative flex-1 pt-16 outline-none">
-          <Trace />
-          {children}
-        </main>
-        <Footer />
-        <div className="route-line" aria-hidden="true" />
+      <body data-chapter="dark">
+        <MotionProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <Header />
+          <main id="main" tabIndex={-1} className="relative flex-1 pt-16 outline-none">
+            {children}
+          </main>
+          <Footer />
+          <div className="route-line" aria-hidden="true" />
+          <SmoothScroll />
+          <ActIndicator />
+          <CommandPalette />
+          <PointerBadge />
+        </MotionProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
           }}
         />
-        <SmoothScroll />
-        <LayerScroll />
       </body>
     </html>
   )

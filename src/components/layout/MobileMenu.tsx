@@ -1,9 +1,12 @@
 'use client'
 
-import { useRef } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { getLenis } from '@/components/motion/SmoothScroll'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { profile } from '@/data/profile'
-import { getLenis } from '@/lib/lenis'
+import { dur, fmEase } from '@/lib/motion'
 import { ThemeToggle } from './ThemeToggle'
 
 type Props = {
@@ -11,81 +14,107 @@ type Props = {
   isActive: (href: string) => boolean
 }
 
-/**
- * Below 640px the three links move into a native <dialog>, which gives focus trapping,
- * Escape-to-close and an inert background for free.
- */
 export function MobileMenu({ items, isActive }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
 
-  const open = () => {
-    dialog.current?.showModal()
+  useEffect(() => {
+    if (!open) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     getLenis()?.stop()
+    closeRef.current?.focus()
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        triggerRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      getLenis()?.start()
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  const close = () => {
+    setOpen(false)
+    triggerRef.current?.focus()
   }
-  const close = () => dialog.current?.close()
-  const onClose = () => getLenis()?.start()
 
   return (
     <div className="sm:hidden">
       <button
+        ref={triggerRef}
         type="button"
-        className="t-mono min-h-11 px-2"
-        aria-haspopup="dialog"
+        className="t-mono border-line bg-card inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-xs)] border px-3"
+        aria-expanded={open}
         aria-controls="mobile-menu"
-        onClick={open}
+        onClick={() => setOpen(true)}
       >
+        <Menu className="size-4" aria-hidden="true" />
         Menu
       </button>
-      <dialog
-        id="mobile-menu"
-        ref={dialog}
-        onClose={onClose}
-        aria-label="Menu"
-        data-layer="3"
-        data-layer-static=""
-        className="mobile-menu bg-bg text-fg m-0 h-dvh max-h-none w-full max-w-none p-0 backdrop:bg-transparent"
-      >
-        <div className="shell flex h-full flex-col pb-8">
-          <div className="flex h-16 items-center justify-between">
-            <span className="t-mono t-muted">L3 / Navigation</span>
-            <button type="button" className="t-mono min-h-11 px-2" onClick={close}>
-              Close
-            </button>
-          </div>
-          <nav aria-label="Mobile" className="mt-10">
-            <ul className="flex flex-col gap-4">
-              <li>
-                <TransitionLink
-                  href="/"
-                  onClick={close}
-                  className="t-h2"
-                  aria-current={isActive('/') ? 'page' : undefined}
-                >
-                  Home
-                </TransitionLink>
-              </li>
-              {items.map((item) => (
-                <li key={item.href}>
-                  <TransitionLink
-                    href={item.href}
-                    onClick={close}
-                    className="t-h2"
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </TransitionLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="mt-auto flex items-end justify-between gap-4">
-            <a href={`mailto:${profile.email}`} className="link-u font-mono text-sm break-all">
-              {profile.email}
-            </a>
-            <ThemeToggle />
-          </div>
-        </div>
-      </dialog>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation menu"
+            data-chapter="dark"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: dur.micro, ease: fmEase.out }}
+            className="bg-bg text-fg fixed inset-0 z-[100] flex h-dvh flex-col"
+          >
+            <div className="shell border-line flex h-16 items-center justify-between border-b">
+              <span className="t-mono t-muted">{profile.name} · Menu</span>
+              <button
+                ref={closeRef}
+                type="button"
+                className="t-mono border-line bg-card inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-xs)] border px-3"
+                onClick={close}
+              >
+                <X className="size-4" aria-hidden="true" />
+                Close
+              </button>
+            </div>
+
+            <div className="shell flex flex-1 flex-col py-8">
+              <nav aria-label="Mobile">
+                <ul className="divide-line border-line flex flex-col divide-y border-b">
+                  {items.map((item, i) => (
+                    <li key={item.href}>
+                      <TransitionLink
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        className="t-h2 flex min-h-14 items-center justify-between py-3"
+                        aria-current={isActive(item.href) ? 'page' : undefined}
+                      >
+                        <span>{item.label}</span>
+                        <span className="t-mono text-accent">0{i + 1}</span>
+                      </TransitionLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+                <a href={`mailto:${profile.email}`} className="link-u font-mono text-sm break-all">
+                  {profile.email}
+                </a>
+                <ThemeToggle />
+              </div>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   )
 }

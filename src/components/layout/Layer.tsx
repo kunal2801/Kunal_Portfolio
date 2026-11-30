@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import { LayerMarker } from '@/components/motion/LayerMarker'
-import type { Layer as LayerN } from '@/data/types'
+
+type Ground = 'base' | 'surface' | 'inverse'
 
 type Props = {
-  layer: LayerN
-  /** Mono label next to the trace node, e.g. "Interface". Omit for no marker. */
+  ground?: Ground
+  layer?: 0 | 1 | 2 | 3
   label?: string
   id?: string
   labelledBy?: string
@@ -13,8 +13,8 @@ type Props = {
   children: ReactNode
 }
 
-/** A full-bleed section on a given stack layer, with its trace marker. */
 export function Layer({
+  ground,
   layer,
   label,
   id,
@@ -23,15 +23,20 @@ export function Layer({
   innerClassName = '',
   children,
 }: Props) {
+  const activeGround =
+    ground ?? (layer === 1 ? 'surface' : layer === 2 || layer === 3 ? 'inverse' : 'base')
+  const chapter = activeGround === 'inverse' ? 'dark' : 'light'
+
   return (
     <section
-      data-layer={layer}
+      data-ground={activeGround}
+      data-chapter={chapter}
       id={id}
       aria-labelledby={labelledBy}
-      className={`layer ${className}`}
+      className={`section-band ${className}`}
     >
       <div className={`shell ${innerClassName}`}>
-        {label ? <LayerMarker layer={layer} label={label} /> : null}
+        {label ? <p className="t-mono text-accent mb-4">{label}</p> : null}
         {children}
       </div>
     </section>

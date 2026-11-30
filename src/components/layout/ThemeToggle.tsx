@@ -1,53 +1,58 @@
 'use client'
 
+import { Layers, Moon, Sun } from 'lucide-react'
 import { useSyncExternalStore } from 'react'
 
-type Theme = 'light' | 'dark'
+type ThemeMode = 'editorial' | 'dark' | 'light'
 
-function current(): Theme {
+function current(): ThemeMode {
   const set = document.documentElement.getAttribute('data-theme')
   if (set === 'light' || set === 'dark') return set
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'editorial'
 }
 
 function subscribe(cb: () => void) {
   const mo = new MutationObserver(cb)
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  const mq = window.matchMedia('(prefers-color-scheme: dark)')
-  mq.addEventListener('change', cb)
-  return () => {
-    mo.disconnect()
-    mq.removeEventListener('change', cb)
-  }
+  return () => mo.disconnect()
 }
 
-/** Follows the system theme until the visitor picks one; the choice is remembered. */
 export function ThemeToggle({ className = '' }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, current, () => null)
-  const next: Theme = theme === 'dark' ? 'light' : 'dark'
+  const mode = useSyncExternalStore(subscribe, current, () => 'editorial' as ThemeMode)
+  const next: ThemeMode = mode === 'editorial' ? 'dark' : mode === 'dark' ? 'light' : 'editorial'
 
   const toggle = () => {
-    document.documentElement.setAttribute('data-theme', next)
-    try {
-      localStorage.setItem('theme', next)
-    } catch {}
+    const root = document.documentElement
+    if (next === 'editorial') {
+      root.removeAttribute('data-theme')
+      try {
+        localStorage.removeItem('theme')
+      } catch {}
+    } else {
+      root.setAttribute('data-theme', next)
+      try {
+        localStorage.setItem('theme', next)
+      } catch {}
+    }
   }
+
+  const label = mode === 'editorial' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light'
 
   return (
     <button
       type="button"
       onClick={toggle}
-      className={`t-mono inline-flex min-h-11 min-w-11 items-center justify-center gap-2 ${className}`}
+      className={`t-mono border-line bg-card hover:border-field inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 transition-colors ${className}`}
     >
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" />
-      </svg>
-      {/* Visible text stays part of the accessible name (WCAG 2.5.3). */}
-      <span className="sr-only sm:not-sr-only">
-        {theme === 'dark' ? 'Dark' : theme === 'light' ? 'Light' : 'Theme'}
-      </span>
-      {theme ? <span className="sr-only"> theme, switch to {next}</span> : null}
+      {mode === 'dark' ? (
+        <Moon className="size-3.5" aria-hidden="true" />
+      ) : mode === 'light' ? (
+        <Sun className="size-3.5" aria-hidden="true" />
+      ) : (
+        <Layers className="size-3.5" aria-hidden="true" />
+      )}
+      <span className="sr-only sm:not-sr-only">{label}</span>
+      <span className="sr-only"> theme mode, switch to {next}</span>
     </button>
   )
 }
