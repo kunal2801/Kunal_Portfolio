@@ -24,7 +24,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
       <div
         role="group"
         aria-label="Filter projects"
-        className="bg-panel border-line mb-8 inline-flex flex-wrap gap-1 rounded-[var(--radius-sm)] border p-1"
+        className="bg-panel border-line mb-8 inline-flex flex-wrap gap-1 rounded-[var(--radius-xs)] border p-1"
       >
         {FILTERS.map((f) => {
           const count =
@@ -37,14 +37,14 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
               aria-label={`${f.label} (${count})`}
               aria-pressed={active}
               onClick={() => setFilter(f.id)}
-              className={`t-mono roll-host relative inline-flex min-h-10 items-center gap-1.5 rounded-[6px] px-3.5 py-1.5 transition-colors ${
+              className={`t-mono roll-host relative inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-xs)] px-3.5 py-1.5 transition-colors ${
                 active ? 'text-fg' : 'text-muted hover:text-fg'
               }`}
             >
               {active ? (
                 <motion.span
                   layoutId="work-filter-pill"
-                  className="bg-card border-line absolute inset-0 rounded-[6px] border"
+                  className="bg-card border-line absolute inset-0 rounded-[var(--radius-xs)] border"
                   transition={{ duration: dur.micro, ease: fmEase.out }}
                 />
               ) : null}

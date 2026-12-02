@@ -15,20 +15,16 @@ export default function NotFound() {
     <PageTransition>
       <Layer
         ground="inverse"
-        label="404 · Unmapped Route"
         labelledBy="nf-title"
         className="volumetric-glow flex min-h-[calc(100svh-4rem)] items-center"
       >
-        <p className="t-display text-accent" aria-hidden="true">
-          404
-        </p>
         <MaskedLines
           as="h1"
           id="nf-title"
-          className="t-h2 mt-6"
-          lines={[{ text: 'Route not', italic: 'found.' }]}
+          className="t-display"
+          lines={['404 — Route unmapped.']}
         />
-        <p className="t-lead measure t-muted mt-4">
+        <p className="t-lead measure t-muted mt-6">
           The request went down the stack and nothing answered. The page may have moved, or the link
           may be wrong.
         </p>

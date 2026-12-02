@@ -17,10 +17,11 @@ type Props = {
 }
 
 const TOPICS = [
-  'Full-Time .NET Role',
+  'Full-Stack Project',
+  'Freelance Web App',
   'Backend & REST APIs',
   'SQL / Postgres Tuning',
-  'Full-Stack Project',
+  'Full-Time Role',
 ] as const
 
 const STACK_CHIPS = [
@@ -152,11 +153,11 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
       <form
         noValidate
         onSubmit={onSubmit}
-        className="card-surface col-span-full space-y-8 p-6 sm:p-8 lg:col-span-7"
+        className="border-line bg-bg/95 col-span-full space-y-8 border p-6 sm:p-8 lg:col-span-6"
         aria-describedby="form-status"
       >
         <div>
-          <span className="t-mono text-muted">01 · Inquiry type</span>
+          <span className="t-mono text-muted">Inquiry type</span>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Inquiry topic">
             {TOPICS.map((item) => {
               const selected = topic === item
@@ -164,11 +165,12 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
                 <button
                   key={item}
                   type="button"
+                  aria-label={item}
                   aria-pressed={selected}
                   onClick={() => setTopic((prev) => (prev === item ? null : item))}
                   className={`t-mono roll-host min-h-9 rounded-[var(--radius-xs)] border px-3 py-1.5 text-xs transition-colors ${
                     selected
-                      ? 'border-accent bg-accent/12 text-fg'
+                      ? 'border-accent bg-accent text-on-accent'
                       : 'border-line bg-panel text-muted hover:border-field hover:text-fg'
                   }`}
                 >
@@ -180,7 +182,7 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
         </div>
 
         <div>
-          <span className="t-mono text-muted">02 · Target stack (optional)</span>
+          <span className="t-mono text-muted">Target stack (optional)</span>
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Target stack">
             {STACK_CHIPS.map((tag) => {
               const selected = stackTags.includes(tag)
@@ -190,9 +192,9 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
                   type="button"
                   aria-pressed={selected}
                   onClick={() => toggleStackTag(tag)}
-                  className={`t-mono min-h-8 rounded-[var(--radius-xs)] border px-2.5 py-1 text-[11px] transition-colors ${
+                  className={`t-mono min-h-8 rounded-[var(--radius-xs)] border px-2.5 py-1 text-xs transition-colors ${
                     selected
-                      ? 'border-accent bg-accent/10 text-accent'
+                      ? 'border-accent bg-accent text-on-accent'
                       : 'border-line text-muted hover:border-field hover:text-fg'
                   }`}
                 >
@@ -206,7 +208,7 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
 
         <div className="grid gap-6 sm:grid-cols-2">
           <label className="block">
-            <span className="t-mono text-muted">03 · Name</span>
+            <span className="t-mono text-muted">Name</span>
             <input
               name="name"
               autoComplete="name"
@@ -222,14 +224,14 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
               }}
             />
             {errors.name ? (
-              <span id="name-error" className="t-mono text-accent mt-2 block">
+              <span id="name-error" className="t-mono text-accent-text mt-2 block">
                 {errors.name}
               </span>
             ) : null}
           </label>
 
           <label className="block">
-            <span className="t-mono text-muted">04 · Email</span>
+            <span className="t-mono text-muted">Email</span>
             <input
               name="email"
               type="email"
@@ -246,7 +248,7 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
               }}
             />
             {errors.email ? (
-              <span id="email-error" className="t-mono text-accent mt-2 block">
+              <span id="email-error" className="t-mono text-accent-text mt-2 block">
                 {errors.email}
               </span>
             ) : null}
@@ -254,11 +256,11 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
         </div>
 
         <label className="block">
-          <span className="t-mono text-muted">05 · Message</span>
+          <span className="t-mono text-muted">Message</span>
           <textarea
             name="message"
             rows={5}
-            placeholder="Share the backend bottleneck, API architecture, or engineering role you have in mind..."
+            placeholder="Share the web app, API architecture, SQL optimization, or timeline you have in mind..."
             required
             value={draft.message}
             className={`${fieldClass} resize-y`}
@@ -270,7 +272,7 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
             }}
           />
           {errors.message ? (
-            <span id="message-error" className="t-mono text-accent mt-2 block">
+            <span id="message-error" className="t-mono text-accent-text mt-2 block">
               {errors.message}
             </span>
           ) : null}
@@ -317,7 +319,7 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
           {status === 'unavailable' && (
             <>
               Email delivery isn&apos;t connected on this host yet.{' '}
-              <a href={mailto} className="link-u text-accent">
+              <a href={mailto} className="link-u text-accent-text">
                 Open your email app
               </a>{' '}
               — your message is pre-filled.
@@ -329,14 +331,14 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
       {/* Live interactive brief receipt inspired by melon.studio/contact */}
       <aside
         aria-label="Live request brief preview"
-        className="card-surface col-span-full space-y-5 p-6 sm:p-7 lg:sticky lg:top-24 lg:col-span-5"
+        className="border-line bg-bg/95 col-span-full space-y-5 border p-6 sm:p-7 lg:sticky lg:top-24 lg:col-span-6"
       >
         <div className="border-line flex items-center justify-between border-b pb-4">
           <span className="t-mono text-fg">YOUR BRIEF / DRAFT</span>
           <span
-            className={`t-mono rounded-[var(--radius-xs)] border px-2 py-0.5 text-[11px] ${
+            className={`t-mono rounded-[var(--radius-xs)] border px-2 py-0.5 text-xs ${
               status === 'sent' || completion >= 85
-                ? 'border-accent bg-accent/12 text-accent'
+                ? 'border-accent bg-accent text-on-accent'
                 : 'border-line text-muted'
             }`}
           >
@@ -347,7 +349,7 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs">
             <span className="t-mono text-muted">Brief completeness</span>
-            <span className="t-mono text-accent tabular-nums">{completion}%</span>
+            <span className="t-mono text-accent-text tabular-nums">{completion}%</span>
           </div>
           <div
             role="progressbar"
@@ -355,10 +357,10 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={completion}
-            className="bg-panel border-line h-2 w-full overflow-hidden rounded-full border"
+            className="bg-panel border-line h-2 w-full overflow-hidden rounded-[var(--radius-xs)] border"
           >
             <div
-              className="bg-accent h-full rounded-full transition-[width] duration-150 ease-out"
+              className="bg-accent h-full transition-[width] duration-150 ease-out"
               style={{ width: `${completion}%` }}
             />
           </div>
@@ -414,7 +416,7 @@ export function ContactForm({ email, location, timeZone, timeZoneLabel }: Props)
             className="bg-panel border-line hover:border-field t-mono flex w-full items-center justify-between rounded-[var(--radius-sm)] border px-3.5 py-2.5 text-xs transition-colors"
           >
             <span className="truncate">{email}</span>
-            <span className="text-accent inline-flex shrink-0 items-center gap-1.5 pl-3">
+            <span className="text-accent-text inline-flex shrink-0 items-center gap-1.5 pl-3">
               {copied ? (
                 <>
                   <Check className="size-3.5" aria-hidden="true" />

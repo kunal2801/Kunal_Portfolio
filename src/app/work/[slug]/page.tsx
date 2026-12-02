@@ -79,12 +79,7 @@ async function ProjectContent({ params }: Pick<PageProps<'/work/[slug]'>, 'param
 
   return (
     <PageTransition>
-      <Layer
-        ground="inverse"
-        label="Case study"
-        labelledBy="project-title"
-        className="volumetric-glow"
-      >
+      <Layer ground="inverse" labelledBy="project-title" className="volumetric-glow">
         <div className="mb-10 flex items-center justify-between gap-4">
           <TransitionLink
             href="/work"
@@ -137,17 +132,17 @@ async function ProjectContent({ params }: Pick<PageProps<'/work/[slug]'>, 'param
         ))}
       </Layer>
 
-      <Layer ground="surface" label="Request path" className="bg-dots">
+      <Layer ground="surface">
         <CaseStudy diagram={project.diagram} sections={sections} />
       </Layer>
 
-      <Layer ground="inverse" label="Next project" className="volumetric-glow">
+      <Layer ground="inverse" className="volumetric-glow">
         <TransitionLink
           href={`/work/${next.slug}`}
           data-cursor="Next"
           className="roll-host group block"
         >
-          <span className="t-mono text-accent">Next · {next.index}</span>
+          <span className="t-mono text-accent-text">Next · {next.index}</span>
           <span className="t-statement mt-3 block max-w-[18ch]">
             {next.title}{' '}
             <span className="arrow" aria-hidden="true">

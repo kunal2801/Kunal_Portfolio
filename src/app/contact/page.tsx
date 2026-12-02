@@ -9,7 +9,7 @@ import { profile } from '@/data/profile'
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: `Get in touch with ${profile.name}, a .NET developer in ${profile.location}.`,
+  description: `Get in touch with ${profile.name}, a full-stack & .NET developer in ${profile.location}.`,
   alternates: { canonical: '/contact' },
   openGraph: { url: '/contact' },
 }
@@ -17,23 +17,18 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <PageTransition>
-      <Layer
-        ground="inverse"
-        label="01 · Contact"
-        labelledBy="contact-title"
-        className="volumetric-glow !pb-12"
-      >
+      <Layer ground="inverse" labelledBy="contact-title" className="volumetric-glow !pb-12">
         <div className="grid-page items-end gap-y-8">
           <div className="col-span-full lg:col-span-7">
             <MaskedLines
               as="h1"
               id="contact-title"
               className="t-statement max-w-[14ch]"
-              lines={['Have a backend', { text: 'problem worth', italic: 'solving?' }]}
+              lines={['Have a product', 'or system to build?']}
             />
             <p className="t-lead text-muted measure mt-5">
-              Build your request below or copy my address directly. Every inquiry goes straight to
-              my inbox.
+              Scope your freelance project or engineering inquiry below, or copy my email directly.
+              Every brief goes straight to my inbox.
             </p>
           </div>
 
@@ -93,7 +88,7 @@ export default function ContactPage() {
         </Todo>
       </Layer>
 
-      <Layer ground="surface" label="02 · Brief Builder" className="bg-dots">
+      <Layer ground="surface">
         <ContactForm
           email={profile.email}
           location={profile.location}

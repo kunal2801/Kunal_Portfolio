@@ -48,13 +48,13 @@ export function WorkTable({
               <TransitionLink
                 href={`/work/${p.slug}`}
                 data-cursor="Inspect"
-                className="card-surface roll-host group hover:border-field flex w-full flex-col justify-between p-6 transition-colors sm:p-7"
+                className="border-line bg-bg roll-host group hover:border-field flex w-full flex-col justify-between border p-6 transition-colors sm:p-7"
               >
                 <div>
                   {/* Meta row */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="t-mono text-accent">{p.index}</span>
+                      <span className="t-mono text-accent-text">{p.index}</span>
                       <span className="t-mono text-muted">
                         {p.kind === 'work' ? 'Production' : 'Independent'}
                       </span>
@@ -70,17 +70,23 @@ export function WorkTable({
 
                   {/* Embedded system preview */}
                   <div className="mt-5">
-                    <ArchitectureDiagram diagram={p.diagram} variant="thumb" />
+                    <ArchitectureDiagram
+                      diagram={p.diagram}
+                      step={
+                        p.sections.find((s) => s.step?.path?.length)?.step ?? p.sections[0]?.step
+                      }
+                      variant="thumb"
+                    />
                   </div>
                 </div>
 
                 {/* Stack tags & footer link */}
                 <div className="mt-6 space-y-4">
-                  <ul className="flex flex-wrap gap-1.5">
+                  <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
                     {p.stack.slice(0, 4).map((tech) => (
                       <li
                         key={tech}
-                        className="panel-surface t-mono text-muted inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px]"
+                        className="t-mono text-muted inline-flex items-center gap-1.5 text-xs"
                       >
                         <TechIcon name={tech} />
                         <span>{tech}</span>
@@ -95,12 +101,12 @@ export function WorkTable({
                     </span>
 
                     {p.internal ? (
-                      <span className="t-mono text-muted inline-flex items-center gap-1 text-[11px]">
+                      <span className="t-mono text-muted inline-flex items-center gap-1 text-xs">
                         <Lock className="size-3" aria-hidden="true" />
                         Internal system
                       </span>
                     ) : p.links[0] ? (
-                      <span className="t-mono text-muted inline-flex items-center gap-1 text-[11px]">
+                      <span className="t-mono text-muted inline-flex items-center gap-1 text-xs">
                         {p.links[0].label}
                         <ArrowUpRight className="size-3" aria-hidden="true" />
                       </span>

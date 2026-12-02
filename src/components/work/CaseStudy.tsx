@@ -55,16 +55,16 @@ export function CaseStudy({ diagram, sections }: { diagram: Diagram; sections: C
                 aria-pressed={showGrid}
                 data-cursor={showGrid ? 'Grid Off' : 'Trace'}
                 onClick={() => setShowGrid((v) => !v)}
-                className={`t-mono roll-host inline-flex min-h-8 items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 py-1 text-[11px] transition-colors ${
+                className={`t-mono roll-host inline-flex min-h-8 items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 py-1 text-xs transition-colors ${
                   showGrid
-                    ? 'border-accent bg-accent/10 text-accent'
+                    ? 'border-accent bg-accent text-on-accent'
                     : 'border-line bg-panel text-muted hover:border-field hover:text-fg'
                 }`}
               >
                 <Grid3X3 className="size-3.5" aria-hidden="true" />
                 <RollText text={showGrid ? 'Trace: On' : 'Execution trace'} />
               </button>
-              <p className="t-mono text-accent" aria-live="polite">
+              <p className="t-mono text-accent-text" aria-live="polite">
                 {String(active + 1).padStart(2, '0')} / {String(sections.length).padStart(2, '0')}
               </p>
             </div>
@@ -84,7 +84,7 @@ export function CaseStudy({ diagram, sections }: { diagram: Diagram; sections: C
                   key={`${s.kind}-${i}`}
                   type="button"
                   onClick={() => jumpToChapter(i)}
-                  className={`t-mono roll-host rounded-[var(--radius-xs)] border px-2.5 py-1.5 text-[11px] transition-colors ${
+                  className={`t-mono roll-host rounded-[var(--radius-xs)] border px-2.5 py-1.5 text-xs transition-colors ${
                     isCurrent
                       ? 'border-accent bg-card text-fg'
                       : 'border-line text-muted hover:border-field hover:text-fg'
@@ -106,12 +106,12 @@ export function CaseStudy({ diagram, sections }: { diagram: Diagram; sections: C
             aria-labelledby={`chapter-${i}`}
             className="border-line border-t py-12 first:border-t-0 first:pt-0 lg:flex lg:min-h-[65svh] lg:flex-col lg:justify-center"
           >
-            <p className="t-mono text-accent">
-              {String(i + 1).padStart(2, '0')} · {s.label}
-            </p>
-            <h2 id={`chapter-${i}`} className="t-h3 mt-3">
+            <h2 id={`chapter-${i}`} className="t-h3">
               {s.heading}
             </h2>
+            <p className="t-mono text-accent-text mt-2">
+              {String(i + 1).padStart(2, '0')} · {s.label}
+            </p>
             <div className="lg:hidden">
               <DiagramPath diagram={diagram} step={s.step} />
             </div>

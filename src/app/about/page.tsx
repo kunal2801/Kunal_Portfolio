@@ -21,26 +21,21 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PageTransition>
-      <Layer
-        ground="inverse"
-        label="01 · About"
-        labelledBy="about-title"
-        className="volumetric-glow"
-      >
+      <Layer ground="inverse" labelledBy="about-title" className="volumetric-glow">
         <div className="grid-page gap-y-10">
           <div className="col-span-full lg:col-span-5">
             <MaskedLines
               as="h1"
               id="about-title"
               className="t-statement"
-              lines={[profile.name, { text: 'Backend', italic: 'craft.' }]}
+              lines={[profile.name, 'Full-stack engineering.']}
             />
-            <p className="t-mono text-accent mt-4">
+            <p className="t-mono text-accent-text mt-4">
               {profile.title} · {profile.location}
             </p>
             <Todo>{profile.todoFullName}</Todo>
             {profile.headshot ? (
-              <RevealImage media={profile.headshot} className="mt-8 max-w-sm" priority />
+              <RevealImage media={profile.headshot} className="mt-6 max-w-[260px]" priority />
             ) : null}
           </div>
           <Reveal trigger="load" delay={0.12} className="col-span-full space-y-5 lg:col-span-7">
@@ -64,19 +59,14 @@ export default function AboutPage() {
         </div>
       </Layer>
 
-      <Layer
-        ground="surface"
-        label="02 · Experience"
-        labelledBy="experience-title"
-        className="bg-dots"
-      >
+      <Layer ground="surface" labelledBy="experience-title">
         <h2 id="experience-title" className="t-h2 mb-10">
-          Experience &amp; <span className="t-serif-italic text-accent">education</span>
+          Experience &amp; <span className="text-accent-text font-semibold">education</span>
         </h2>
-        <ol className="space-y-6">
+        <ol className="border-line border-b">
           {experience.map((item) => (
-            <li key={item.title} className="card-surface work-sweep grid-page gap-y-4 p-6 sm:p-8">
-              <p className="t-mono text-accent col-span-full lg:col-span-3">{item.period}</p>
+            <li key={item.title} className="border-line grid-page gap-y-4 border-t py-7 sm:py-8">
+              <p className="t-mono text-accent-text col-span-full lg:col-span-3">{item.period}</p>
               <div className="col-span-full lg:col-span-9">
                 <h3 className="t-h3">{item.title}</h3>
                 <p className="t-muted mt-1">
@@ -88,7 +78,7 @@ export default function AboutPage() {
                     {item.points.map((pt) => (
                       <li key={pt} className="measure flex gap-3">
                         <span
-                          className="bg-accent mt-[0.55em] size-1.5 shrink-0 rounded-full"
+                          className="bg-accent mt-[0.55em] size-1.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{pt}</span>
@@ -102,24 +92,19 @@ export default function AboutPage() {
         </ol>
       </Layer>
 
-      <Layer
-        ground="inverse"
-        label="03 · Stack"
-        labelledBy="skills-title"
-        className="volumetric-glow"
-      >
+      <Layer ground="inverse" labelledBy="skills-title" className="volumetric-glow">
         <h2 id="skills-title" className="t-h2 mb-10">
-          Skills, by <span className="t-serif-italic text-accent">layer</span>
+          Skills, by <span className="text-accent-text font-semibold">layer</span>
         </h2>
         <StackLayers includeFoundations />
       </Layer>
 
-      <Layer ground="base" label="04 · Credentials" labelledBy="credentials-title">
+      <Layer ground="base" labelledBy="credentials-title">
         <h2 id="credentials-title" className="t-h2 mb-10">
-          Certification &amp; <span className="t-serif-italic text-accent">training</span>
+          Certification &amp; <span className="text-accent-text font-semibold">training</span>
         </h2>
         <div className="grid-page gap-y-6">
-          <div className="card-surface col-span-full p-6 sm:p-8 lg:col-span-5">
+          <div className="border-line bg-bg/95 col-span-full border p-6 sm:p-8 lg:col-span-6">
             <h3 className="t-mono t-muted">Certification</h3>
             <ul className="mt-4 space-y-3">
               {certifications.map((c) => (
@@ -129,15 +114,12 @@ export default function AboutPage() {
               ))}
             </ul>
           </div>
-          <div className="card-surface col-span-full p-6 sm:p-8 lg:col-span-7">
+          <div className="border-line bg-bg/95 col-span-full border p-6 sm:p-8 lg:col-span-6">
             <h3 className="t-mono t-muted">Additional training</h3>
             <ul className="mt-4 space-y-3">
               {training.map((t) => (
                 <li key={t} className="flex items-start gap-3">
-                  <span
-                    className="bg-accent mt-[0.55em] size-1.5 shrink-0 rounded-full"
-                    aria-hidden="true"
-                  />
+                  <span className="bg-accent mt-[0.55em] size-1.5 shrink-0" aria-hidden="true" />
                   <span>{t}</span>
                 </li>
               ))}

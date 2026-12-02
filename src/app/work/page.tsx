@@ -16,19 +16,14 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <PageTransition>
-      <Layer
-        ground="inverse"
-        label="01 · Selected Work"
-        labelledBy="work-heading"
-        className="volumetric-glow !pb-14"
-      >
+      <Layer ground="inverse" labelledBy="work-heading" className="volumetric-glow !pb-14">
         <div className="grid-page gap-y-6">
           <div className="col-span-full lg:col-span-6">
             <MaskedLines
               as="h1"
               id="work-heading"
               className="t-statement"
-              lines={[{ text: 'Production', italic: 'systems.' }]}
+              lines={['Production systems.']}
             />
           </div>
           <p className="t-lead text-muted measure col-span-full lg:col-span-6 lg:self-end">
@@ -37,7 +32,7 @@ export default function WorkPage() {
           </p>
         </div>
       </Layer>
-      <Layer ground="surface" label="02 · Case Studies" className="bg-dots">
+      <Layer ground="surface">
         <WorkIndex projects={projects} />
       </Layer>
     </PageTransition>

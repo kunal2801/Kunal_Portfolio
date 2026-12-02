@@ -8,8 +8,8 @@ import { dur, ease } from '@/lib/motion'
 
 const CELL_W = 280
 const CELL_H = 150
-const NODE_W = 188
-const NODE_W_THUMB = 222
+const NODE_W = 208
+const NODE_W_THUMB = 228
 
 type Props = {
   diagram: Diagram
@@ -165,16 +165,16 @@ export function ArchitectureDiagram({
                   className="diagram__edge"
                   strokeDasharray={e.dashed ? '6 6' : undefined}
                 />
-                {isActive && variant === 'full' ? (
+                {isActive ? (
                   <line
                     x1={a.x}
                     y1={a.y}
                     x2={b.x}
                     y2={b.y}
                     className="diagram__edge diagram__edge--active"
-                    pathLength={1}
-                    strokeDasharray="1"
-                    data-edge-active="true"
+                    {...(variant === 'full'
+                      ? { pathLength: 1, strokeDasharray: '1', 'data-edge-active': 'true' }
+                      : {})}
                   />
                 ) : null}
                 {e.label && variant === 'full' ? (
@@ -196,7 +196,7 @@ export function ArchitectureDiagram({
         </svg>
 
         {gridOn ? (
-          <div className="bg-bg/85 border-line t-mono text-accent pointer-events-none absolute top-2.5 left-3 z-10 rounded-[var(--radius-xs)] border px-2 py-0.5 text-[10px] backdrop-blur-sm">
+          <div className="bg-bg/90 border-line t-mono text-accent-text pointer-events-none absolute top-2.5 left-3 z-10 rounded-[var(--radius-xs)] border px-2 py-0.5 text-xs backdrop-blur-sm">
             {step?.path?.length
               ? `TRACE // ${step.path.join(' → ')}`
               : `GRID // ${diagram.cols}×${diagram.rows} · ${active.size} ACTIVE`}

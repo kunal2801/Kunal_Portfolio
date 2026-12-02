@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { MotionProvider } from '@/components/motion/MotionProvider'
+import { Preloader } from '@/components/motion/Preloader'
 import { SmoothScroll } from '@/components/motion/SmoothScroll'
 import { ActIndicator } from '@/components/ui/ActIndicator'
 import { CommandPalette } from '@/components/ui/CommandPalette'
@@ -12,10 +13,10 @@ import { bootScript } from '@/lib/boot'
 import { siteUrl } from '@/lib/site'
 import '@/styles/globals.css'
 
-const geist = Geist({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-geist',
+  weight: ['500', '600', '700'],
+  variable: '--font-bricolage',
   display: 'swap',
 })
 
@@ -56,8 +57,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#07090d' },
-    { media: '(prefers-color-scheme: light)', color: '#f4f5f7' },
+    { media: '(prefers-color-scheme: dark)', color: '#08090b' },
+    { media: '(prefers-color-scheme: light)', color: '#f3efe8' },
   ],
   colorScheme: 'dark light',
 }
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       data-type="software"
       data-radius="sharp"
-      className={`${geist.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body data-chapter="dark">
+        <Preloader />
         <MotionProvider>
           <a href="#main" className="skip-link">
             Skip to content
