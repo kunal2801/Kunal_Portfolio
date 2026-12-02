@@ -4,10 +4,8 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:30
   '',
 )
 
-/** TODO(confirm) placeholders are visible in development and hidden in production builds. */
-export const showTodos =
-  process.env.NEXT_PUBLIC_SHOW_TODOS === 'true' ||
-  (process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_SHOW_TODOS !== 'false')
+/** TODO(confirm) placeholders stay hidden unless explicitly enabled via NEXT_PUBLIC_SHOW_TODOS=true. */
+export const showTodos = process.env.NEXT_PUBLIC_SHOW_TODOS === 'true'
 
 export const isTodo = (value: string | null | undefined) =>
   !value || value.startsWith('TODO(confirm)')

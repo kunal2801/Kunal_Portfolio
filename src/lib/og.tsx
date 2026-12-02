@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 export const ogSize = { width: 1200, height: 630 }
 
-/** Open Graph card in the Obsidian & Electric Cyan palette. */
+/** Open Graph card in the Darkroom Silver & Signal Crimson palette. */
 export function renderOg({
   label,
   title,
@@ -18,8 +18,8 @@ export function renderOg({
         width: '100%',
         height: '100%',
         display: 'flex',
-        background: '#07090d',
-        color: '#f3f5f8',
+        background: '#08090b',
+        color: '#f3efe8',
         padding: '72px 80px',
         position: 'relative',
         fontFamily: 'sans-serif',
@@ -30,10 +30,9 @@ export function renderOg({
           position: 'absolute',
           right: 80,
           top: 72,
-          width: 48,
-          height: 48,
-          borderRadius: 24,
-          border: '3.5px solid #f3f5f8',
+          width: 44,
+          height: 44,
+          border: '2px solid rgba(243, 239, 232, 0.36)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -43,8 +42,7 @@ export function renderOg({
           style={{
             width: 14,
             height: 14,
-            borderRadius: 7,
-            background: '#22d3ee',
+            background: '#e13825',
           }}
         />
       </div>
@@ -58,7 +56,7 @@ export function renderOg({
         }}
       >
         <div
-          style={{ fontSize: 22, letterSpacing: 2, textTransform: 'uppercase', color: '#22d3ee' }}
+          style={{ fontSize: 22, letterSpacing: 2, textTransform: 'uppercase', color: '#f04a38' }}
         >
           {label}
         </div>
@@ -73,7 +71,7 @@ export function renderOg({
           {title}
         </div>
         <div
-          style={{ fontSize: 22, letterSpacing: 2, textTransform: 'uppercase', color: '#8d97a8' }}
+          style={{ fontSize: 22, letterSpacing: 2, textTransform: 'uppercase', color: '#a7a198' }}
         >
           {footer}
         </div>
