@@ -12,9 +12,9 @@ import { MobileMenu } from './MobileMenu'
 import { ThemeToggle } from './ThemeToggle'
 
 const CENTER_NAV = [
-  { href: '/', label: 'Home' },
   { href: '/work', label: 'Work', count: projects.length },
   { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ] as const
 
 const ALL_NAV = [
@@ -36,33 +36,43 @@ export function Header() {
   return (
     <header
       data-chapter="dark"
-      className="site-header bg-bg/90 border-line text-fg fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md"
+      className="site-header bg-bg/92 border-line text-fg fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md"
       style={{ viewTransitionName: 'site-header' }}
     >
       <div className="shell flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        {/* Left: Ring mark + Name */}
+        {/* Left: Darkroom registration mark + Name */}
         <TransitionLink
           href="/"
           className="roll-host inline-flex items-center gap-2.5 justify-self-start"
         >
           <svg
-            width="22"
-            height="22"
-            viewBox="0 0 22 22"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
             fill="none"
             aria-hidden="true"
             className="shrink-0"
           >
-            <circle cx="11" cy="11" r="8.5" stroke="currentColor" strokeWidth="2" />
-            <circle cx="11" cy="11" r="3" fill="var(--accent)" />
+            <rect
+              x="1.5"
+              y="1.5"
+              width="17"
+              height="17"
+              stroke="currentColor"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+            />
+            <rect x="7.5" y="7.5" width="5" height="5" fill="var(--accent)" />
           </svg>
-          <span className="text-[1.0625rem] font-medium tracking-tight">{profile.name}</span>
-          <span className="t-mono t-muted hidden xl:inline">· {profile.title}</span>
+          <span className="t-mono text-fg text-xs font-medium tracking-[0.08em] uppercase">
+            {profile.name}
+            <span className="text-muted hidden sm:inline"> · {profile.title}</span>
+          </span>
         </TransitionLink>
 
         {/* Center: RollText navigation */}
         <nav aria-label="Primary" className="hidden justify-self-center sm:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-8">
             {CENTER_NAV.map((item) => {
               const active = isActive(item.href)
               return (
@@ -76,7 +86,7 @@ export function Header() {
                   >
                     <RollText text={item.label} />
                     {'count' in item ? (
-                      <sup className="t-mono text-accent text-[10px]">({item.count})</sup>
+                      <sup className="t-mono text-accent-text text-xs">({item.count})</sup>
                     ) : null}
                     {active ? (
                       <motion.span
@@ -104,8 +114,11 @@ export function Header() {
             <span>K</span>
           </button>
           <ThemeToggle />
-          <TransitionLink href="/contact" className="btn roll-host min-h-10 px-4 text-sm">
-            <RollText text="Contact" />
+          <TransitionLink
+            href="/contact"
+            className="btn roll-host t-mono min-h-10 px-4 text-xs font-medium tracking-[0.04em]"
+          >
+            <RollText text="Start a brief" />
             <span className="arrow" aria-hidden="true">
               →
             </span>

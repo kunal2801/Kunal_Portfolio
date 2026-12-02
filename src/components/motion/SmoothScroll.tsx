@@ -26,7 +26,19 @@ export function SmoothScroll() {
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
+    const onAnchorClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]')
+      const hash = link?.getAttribute('href')
+      if (!hash || hash.length < 2) return
+      const target = document.querySelector<HTMLElement>(hash)
+      if (!target) return
+      e.preventDefault()
+      lenis.scrollTo(target, { offset: -64 })
+    }
+    document.addEventListener('click', onAnchorClick)
+
     return () => {
+      document.removeEventListener('click', onAnchorClick)
       gsap.ticker.remove(tick)
       lenis.destroy()
       lenisInstance = null

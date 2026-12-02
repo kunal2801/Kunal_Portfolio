@@ -1,15 +1,8 @@
 'use client'
 
 import { Layers, Moon, Sun } from 'lucide-react'
-import { useSyncExternalStore } from 'react'
-
-type ThemeMode = 'editorial' | 'dark' | 'light'
-
-function current(): ThemeMode {
-  const set = document.documentElement.getAttribute('data-theme')
-  if (set === 'light' || set === 'dark') return set
-  return 'editorial'
-}
+import { useSyncExternalStore, type MouseEvent } from 'react'
+import { cycleTheme, getNextThemeMode, getThemeMode, type ThemeMode } from '@/lib/theme'
 
 function subscribe(cb: () => void) {
   const mo = new MutationObserver(cb)
@@ -18,22 +11,15 @@ function subscribe(cb: () => void) {
 }
 
 export function ThemeToggle({ className = '' }: { className?: string }) {
-  const mode = useSyncExternalStore(subscribe, current, () => 'editorial' as ThemeMode)
-  const next: ThemeMode = mode === 'editorial' ? 'dark' : mode === 'dark' ? 'light' : 'editorial'
+  const mode = useSyncExternalStore(subscribe, getThemeMode, () => 'editorial' as ThemeMode)
+  const next = getNextThemeMode(mode)
 
-  const toggle = () => {
-    const root = document.documentElement
-    if (next === 'editorial') {
-      root.removeAttribute('data-theme')
-      try {
-        localStorage.removeItem('theme')
-      } catch {}
-    } else {
-      root.setAttribute('data-theme', next)
-      try {
-        localStorage.setItem('theme', next)
-      } catch {}
-    }
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    cycleTheme({
+      x: rect.left + rect.width * 0.5,
+      y: rect.top + rect.height * 0.5,
+    })
   }
 
   const label = mode === 'editorial' ? 'Auto' : mode === 'dark' ? 'Dark' : 'Light'

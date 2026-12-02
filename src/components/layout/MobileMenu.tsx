@@ -71,9 +71,17 @@ export function MobileMenu({ items, isActive }: Props) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: dur.micro, ease: fmEase.out }}
-            className="bg-bg text-fg fixed inset-0 z-[100] flex h-dvh flex-col"
+            className="bg-bg text-fg fixed inset-0 z-[100] flex h-dvh flex-col overflow-hidden"
           >
-            <div className="shell border-line flex h-16 items-center justify-between border-b">
+            <div className="arch-lines shell opacity-80" aria-hidden="true">
+              <div className="arch-lines__grid">
+                <div className="arch-lines__col" />
+                <div className="arch-lines__col" />
+                <div className="arch-lines__col" />
+                <div className="arch-lines__col" />
+              </div>
+            </div>
+            <div className="shell border-line relative z-10 flex h-16 items-center justify-between border-b">
               <span className="t-mono t-muted">{profile.name} · Menu</span>
               <button
                 ref={closeRef}
@@ -98,7 +106,7 @@ export function MobileMenu({ items, isActive }: Props) {
                         aria-current={isActive(item.href) ? 'page' : undefined}
                       >
                         <span>{item.label}</span>
-                        <span className="t-mono text-accent">0{i + 1}</span>
+                        <span className="t-mono text-accent-text">0{i + 1}</span>
                       </TransitionLink>
                     </li>
                   ))}

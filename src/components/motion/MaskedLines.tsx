@@ -4,8 +4,9 @@ import { motion } from 'framer-motion'
 import { dur, fmEase } from '@/lib/motion'
 
 export type LineSpec = {
-  text: string
+  text?: string
   italic?: string
+  tight?: boolean
 }
 
 type Props = {
@@ -23,18 +24,25 @@ type Props = {
 export function MaskedLines({ lines, as = 'h1', id, className = '', blur = true }: Props) {
   const Tag = as
   const plainText = lines
-    .map((l) => (typeof l === 'string' ? l : `${l.text}${l.italic ? ` ${l.italic}` : ''}`))
+    .map((l) =>
+      typeof l === 'string'
+        ? l
+        : l.tight
+          ? `${l.text ?? ''}${l.italic ?? ''}`
+          : [l.text, l.italic].filter(Boolean).join(' '),
+    )
     .join(' ')
 
   return (
     <Tag id={id} className={className} aria-label={plainText}>
       {lines.map((line, idx) => {
-        const text = typeof line === 'string' ? line : line.text
+        const text = typeof line === 'string' ? line : (line.text ?? '')
         const italic = typeof line === 'string' ? undefined : line.italic
+        const tight = typeof line === 'string' ? false : Boolean(line.tight)
 
         return (
           <span
-            key={`${text}-${idx}`}
+            key={`${text}-${italic ?? ''}-${idx}`}
             className="-mb-[0.12em] block overflow-hidden pb-[0.18em]"
             aria-hidden="true"
           >
@@ -48,11 +56,11 @@ export function MaskedLines({ lines, as = 'h1', id, className = '', blur = true 
                 delay: idx * 0.08,
               }}
             >
-              {text}
+              {text || null}
               {italic ? (
                 <>
-                  {' '}
-                  <span className="t-serif-italic text-accent font-normal">{italic}</span>
+                  {text && !tight ? ' ' : null}
+                  <span className="t-serif-italic text-accent-text font-normal">{italic}</span>
                 </>
               ) : null}
             </motion.span>

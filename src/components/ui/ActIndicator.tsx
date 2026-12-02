@@ -79,9 +79,9 @@ export function ActIndicator() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             aria-label={`Current section: Act ${activeAct.num} ${activeAct.label}. Click to jump to next act.`}
-            className="bg-card/90 text-fg border-line hover:border-accent fixed bottom-5 left-5 z-[60] hidden items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs shadow-lg backdrop-blur-md transition-colors sm:inline-flex"
+            className="bg-card/95 text-fg border-line hover:border-accent fixed right-5 bottom-5 z-[60] hidden items-center gap-2.5 rounded-[var(--radius-xs)] border px-3 py-1.5 text-xs backdrop-blur-md transition-colors sm:inline-flex"
           >
-            <span className="bg-accent inline-block size-2 rounded-full" aria-hidden="true" />
+            <span className="bg-accent inline-block size-2" aria-hidden="true" />
             <span className="t-mono text-muted">ACT {activeAct.num}</span>
             <span className="font-medium">{activeAct.label}</span>
           </motion.button>

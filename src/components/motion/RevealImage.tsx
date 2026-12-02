@@ -14,7 +14,7 @@ export function RevealImage({
 }: Props) {
   return (
     <figure className={className}>
-      <div className="border-line bg-panel overflow-hidden rounded-[var(--radius-sm)] border">
+      <div className="border-line bg-panel overflow-hidden rounded-[var(--radius-xs)] border">
         <Image
           src={media.src}
           alt={media.alt}

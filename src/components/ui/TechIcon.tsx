@@ -1,11 +1,19 @@
-import Image from 'next/image'
 import {
+  Activity,
   Braces,
+  Cloud,
   Code2,
+  Compass,
+  Container,
   Database,
+  FileCode2,
+  Flame,
+  GitBranch,
   KeyRound,
   Layers,
   Network,
+  Palette,
+  Play,
   Server,
   ShieldCheck,
   Terminal,
@@ -13,52 +21,35 @@ import {
   Wrench,
 } from 'lucide-react'
 
-const SVG_ICON_FILES: Record<string, string> = {
-  'C#': '/icons/c-sharp.svg',
-  'ASP.NET Core MVC': '/icons/dotnet.svg',
-  PostgreSQL: '/icons/postgres.svg',
-  MySQL: '/icons/mysql.svg',
-  React: '/icons/react.svg',
-  'Next.js': '/icons/nextjs.svg',
-  JavaScript: '/icons/javascript.svg',
-  'HTML/CSS': '/icons/html.svg',
-  SCSS: '/icons/sass.svg',
-  Firebase: '/icons/firebase.svg',
-  Docker: '/icons/docker.svg',
-  'Git/GitHub': '/icons/github.svg',
-  'GitHub Actions': '/icons/github-actions.svg',
-  Jira: '/icons/jira.svg',
-  'Azure Fundamentals': '/icons/azure.svg',
-  'Swagger/OpenAPI': '/icons/swagger.svg',
-}
-
+/**
+ * Unified monochrome stroke glyph set across stack bands and case studies.
+ * Inheriting stroke intensity cleanly lets primary (`used`) skills pop while `listed` skills recede.
+ */
 export function TechIcon({ name }: { name: string }) {
-  const file = SVG_ICON_FILES[name]
-  if (file) {
-    return (
-      <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-[4px] bg-white/95 p-0.5 shadow-xs">
-        <Image
-          src={file}
-          alt=""
-          width={16}
-          height={16}
-          unoptimized
-          className="size-3.5 object-contain"
-        />
-      </span>
-    )
-  }
-
   const props = {
-    className: 'size-3.5 shrink-0 text-accent',
+    className: 'tech-icon size-3.5 shrink-0',
+    strokeWidth: 1.75,
     'aria-hidden': true as const,
   }
 
   switch (name) {
+    case 'React':
+    case 'JavaScript':
+    case 'TypeScript':
+      return <Code2 {...props} />
+    case 'Next.js':
+      return <Compass {...props} />
+    case 'HTML/CSS':
+      return <FileCode2 {...props} />
+    case 'SCSS':
+      return <Palette {...props} />
     case 'Material UI':
       return <Layers {...props} />
+    case 'C#':
     case 'LINQ':
       return <Braces {...props} />
+    case 'ASP.NET Core':
+    case 'ASP.NET Core MVC':
     case 'Web API':
     case 'REST':
       return <Server {...props} />
@@ -66,15 +57,31 @@ export function TechIcon({ name }: { name: string }) {
       return <KeyRound {...props} />
     case 'Dependency injection':
       return <Workflow {...props} />
+    case 'Swagger/OpenAPI':
+      return <Activity {...props} />
     case 'ADO.NET':
     case 'EF Core':
     case 'SQL Server':
+    case 'PostgreSQL':
+    case 'MySQL':
     case 'Stored procedures':
     case 'Query optimization':
     case 'Indexing':
       return <Database {...props} />
-    case 'CI/CD basics':
+    case 'Firebase':
+      return <Flame {...props} />
+    case 'Git/GitHub':
+      return <GitBranch {...props} />
+    case 'GitHub Actions':
+      return <Play {...props} />
+    case 'Docker':
+      return <Container {...props} />
+    case 'Azure':
+    case 'Azure Fundamentals':
+      return <Cloud {...props} />
+    case 'Jira':
     case 'Agile/Scrum':
+    case 'CI/CD basics':
     case 'Production issue resolution':
       return <Wrench {...props} />
     case 'Unit testing':
@@ -83,7 +90,6 @@ export function TechIcon({ name }: { name: string }) {
       return <Network {...props} />
     case 'OOP':
     case 'SOLID':
-      return <Code2 {...props} />
     default:
       return <Terminal {...props} />
   }

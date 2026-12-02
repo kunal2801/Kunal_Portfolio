@@ -5,9 +5,9 @@ type Ground = 'base' | 'surface' | 'inverse'
 type Props = {
   ground?: Ground
   layer?: 0 | 1 | 2 | 3
-  label?: string
   id?: string
   labelledBy?: string
+  seams?: boolean
   className?: string
   innerClassName?: string
   children: ReactNode
@@ -16,9 +16,9 @@ type Props = {
 export function Layer({
   ground,
   layer,
-  label,
   id,
   labelledBy,
+  seams = true,
   className = '',
   innerClassName = '',
   children,
@@ -35,10 +35,17 @@ export function Layer({
       aria-labelledby={labelledBy}
       className={`section-band ${className}`}
     >
-      <div className={`shell ${innerClassName}`}>
-        {label ? <p className="t-mono text-accent mb-4">{label}</p> : null}
-        {children}
-      </div>
+      {seams ? (
+        <div className="arch-lines shell" aria-hidden="true">
+          <div className="arch-lines__grid">
+            <div className="arch-lines__col" />
+            <div className="arch-lines__col" />
+            <div className="arch-lines__col" />
+            <div className="arch-lines__col" />
+          </div>
+        </div>
+      ) : null}
+      <div className={`shell relative z-10 ${innerClassName}`}>{children}</div>
     </section>
   )
 }

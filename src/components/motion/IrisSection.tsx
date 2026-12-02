@@ -72,6 +72,14 @@ export function IrisSection({ id, labelledBy, className = '', children }: Props)
         <div className="iris-cover" />
         <div className="iris-ring" />
       </div>
+      <div className="arch-lines shell z-[1]" aria-hidden="true">
+        <div className="arch-lines__grid">
+          <div className="arch-lines__col" />
+          <div className="arch-lines__col" />
+          <div className="arch-lines__col" />
+          <div className="arch-lines__col" />
+        </div>
+      </div>
       <div className="shell relative z-10">{children}</div>
     </section>
   )

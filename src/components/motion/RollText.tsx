@@ -14,7 +14,7 @@ export function RollText({ text, className = '' }: { text: string; className?: s
           <span key={`${ch}-${i}`} className="roll-text__char">
             <span className="roll-text__stack" style={{ '--char-i': i } as CSSProperties}>
               <span>{ch === ' ' ? '\u00A0' : ch}</span>
-              <span className="text-accent">{ch === ' ' ? '\u00A0' : ch}</span>
+              <span className="roll-text__hover">{ch === ' ' ? '\u00A0' : ch}</span>
             </span>
           </span>
         ))}

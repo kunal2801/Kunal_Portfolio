@@ -22,7 +22,7 @@ export function WordHighlight({ tokens, className = '' }: Props) {
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 0.85', 'end 0.45'],
+    offset: ['start 0.88', 'center 0.52'],
   })
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {

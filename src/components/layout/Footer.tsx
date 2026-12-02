@@ -23,17 +23,14 @@ export function Footer() {
       <div className="film-grain pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="shell relative z-10 pt-16 pb-10">
-        {/* Closing statement + action */}
-        <div className="border-line grid-page items-end gap-y-8 border-b pb-14">
+        {/* Closing statement + action (no kicker above h2 per craft floor) */}
+        <div className="border-line grid-page items-end gap-y-8 border-b pb-12">
           <div className="col-span-full lg:col-span-8">
-            <p className="t-mono text-accent mb-3 flex items-center gap-2">
-              <span className="bg-accent inline-block size-2 rounded-full" aria-hidden="true" />
-              Backend · APIs · SQL Server → PostgreSQL
-            </p>
             <h2 className="t-statement max-w-[16ch]">
               Let&apos;s build what&apos;s{' '}
-              <span className="t-serif-italic text-accent font-normal">reliable.</span>
+              <span className="text-accent-text font-semibold">reliable.</span>
             </h2>
+            <p className="t-mono text-muted mt-4">React · Next.js · ASP.NET Core · SQL</p>
           </div>
 
           <div className="col-span-full flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">

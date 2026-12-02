@@ -49,7 +49,7 @@ export function PointerBadge() {
       ref={badgeRef}
       aria-hidden="true"
       data-chapter="dark"
-      className={`bg-accent text-on-accent t-mono pointer-events-none fixed top-0 left-0 z-[130] hidden rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase shadow-md transition-opacity duration-150 lg:block ${
+      className={`bg-accent text-on-accent t-mono border-bg pointer-events-none fixed top-0 left-0 z-[130] hidden rounded-[var(--radius-xs)] border px-2.5 py-1 text-xs font-semibold tracking-wider uppercase transition-opacity duration-150 lg:block ${
         label ? 'opacity-100' : 'opacity-0'
       }`}
     >

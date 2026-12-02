@@ -1,8 +1,9 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { prefersReducedMotion } from '@/lib/motion'
+import { isLightThemeActive, subscribeTheme } from '@/lib/theme'
 
 const VERT = `
 attribute vec2 a_pos;
@@ -51,50 +52,55 @@ void main() {
   vec2 p = vec2((uv.x - 0.5) * asp, uv.y);
   float t = u_time * 0.05;
 
-  // Obsidian-navy volumetric cyan glow
-  vec3 obsidian = vec3(0.027, 0.035, 0.055);
-  vec3 deepNavy = vec3(0.045, 0.11, 0.21);
-  vec3 cyanGlow = vec3(0.08, 0.55, 0.78);
-  vec3 electric = vec3(0.13, 0.82, 0.93);
+  // Darkroom Silver & Signal Crimson safelight field
+  vec3 obsidian = vec3(0.031, 0.035, 0.043);
+  vec3 silverPlate = vec3(0.086, 0.094, 0.114);
+  vec3 crimsonWash = vec3(0.56, 0.125, 0.085);
+  vec3 signalRim = vec3(0.88, 0.22, 0.145);
 
-  vec3 col = mix(obsidian, deepNavy, smoothstep(0.1, 0.85, uv.y));
-  vec2 centerA = vec2(0.28 * sin(t * 0.8) - 0.15, 0.45 + 0.1 * cos(t * 0.6));
-  float g1 = exp(-dot(p - centerA, p - centerA) * 2.4);
-  col = mix(col, cyanGlow, g1 * 0.55);
+  vec3 col = mix(obsidian, silverPlate, smoothstep(0.08, 0.88, uv.y));
+  vec2 centerA = vec2(0.32 + 0.14 * sin(t * 0.7), 0.62 + 0.08 * cos(t * 0.5));
+  float g1 = exp(-dot(p - centerA, p - centerA) * 2.1);
+  col = mix(col, crimsonWash, g1 * 0.48);
 
-  float horizon = 0.36 + 0.07 * fbm(vec2(p.x * 1.2 + t * 0.4, 2.1));
-  float ridge = smoothstep(horizon + 0.04, horizon - 0.04, uv.y);
-  vec3 ridgeCol = mix(obsidian, deepNavy * 1.25, smoothstep(0.0, 0.4, uv.y));
+  float horizon = 0.34 + 0.06 * fbm(vec2(p.x * 1.15 + t * 0.35, 2.4));
+  float ridge = smoothstep(horizon + 0.045, horizon - 0.045, uv.y);
+  vec3 ridgeCol = mix(obsidian, silverPlate * 1.12, smoothstep(0.0, 0.42, uv.y));
   col = mix(col, ridgeCol, ridge);
 
-  float rim = exp(-pow((uv.y - horizon) * 14.0, 2.0)) * 0.4;
-  col = mix(col, electric, rim * 0.42);
+  float rim = exp(-pow((uv.y - horizon) * 15.0, 2.0)) * 0.35;
+  col = mix(col, signalRim, rim * 0.36);
 
-  float grain = (hash(gl_FragCoord.xy + fract(t) * 100.0) - 0.5) * 0.03;
+  float grain = (hash(gl_FragCoord.xy + fract(t) * 100.0) - 0.5) * 0.032;
   gl_FragColor = vec4(clamp(col + grain, 0.0, 1.0), 1.0);
 }
 `
 
 /**
- * Volumetric Obsidian & Cyan WebGL atmospheric shader stage with CSS fallback,
- * reduced-motion stillness, off-screen/hidden-tab pause, and accessible pause toggle.
+ * Darkroom Silver & Signal Crimson WebGL halftone ember atmospheric backdrop.
+ * Yields automatically to bone-paper ground tokens when data-theme="light" is active,
+ * disables animation under prefers-reduced-motion, and exposes an accessible pause toggle.
  */
 export function PainterlyField({
   className = '',
-  children,
+  showToggle = false,
 }: {
   className?: string
-  children?: ReactNode
+  showToggle?: boolean
 }) {
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [paused, setPaused] = useState(false)
   const [webglReady, setWebglReady] = useState(false)
+  const isLightTheme = useSyncExternalStore(subscribeTheme, isLightThemeActive, () => false)
 
   useEffect(() => {
     const canvas = canvasRef.current
     const host = hostRef.current
-    if (!canvas || !host || prefersReducedMotion()) return
+    if (!canvas || !host || isLightTheme || prefersReducedMotion()) {
+      setWebglReady(false)
+      return
+    }
 
     const gl = canvas.getContext('webgl', { antialias: false, alpha: false })
     if (!gl) return
@@ -198,31 +204,38 @@ export function PainterlyField({
       gl.deleteShader(vs)
       gl.deleteShader(fs)
     }
-  }, [paused])
+  }, [isLightTheme, paused])
+
+  if (isLightTheme) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`volumetric-glow pointer-events-none absolute inset-0 z-0 ${className}`}
+      />
+    )
+  }
 
   return (
     <div
       ref={hostRef}
-      className={`relative overflow-hidden ${className}`}
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`}
       style={{
-        background:
-          'radial-gradient(65% 75% at 24% 38%, rgba(34, 211, 238, 0.24) 0%, transparent 65%), radial-gradient(70% 80% at 80% 80%, rgba(14, 165, 233, 0.2) 0%, transparent 70%), linear-gradient(180deg, #090e18 0%, #0d1c2e 55%, #07090d 100%)',
+        background: 'linear-gradient(180deg, #08090b 0%, #101217 55%, #08090b 100%)',
       }}
     >
       <canvas
         ref={canvasRef}
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-500 ${
-          webglReady ? 'opacity-100' : 'opacity-0'
+        className={`h-full w-full transition-opacity duration-500 ${
+          webglReady ? 'opacity-90' : 'opacity-0'
         }`}
       />
-      <div className="relative z-10">{children}</div>
-      {webglReady ? (
+      {showToggle && webglReady ? (
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? 'Resume shader field' : 'Pause shader field'}
-          className="bg-d-bg/80 text-d-fg border-d-line hover:border-d-accent absolute right-3 bottom-3 z-20 inline-flex size-8 items-center justify-center rounded-full border backdrop-blur-xs transition-colors"
+          aria-label={paused ? 'Resume shader backdrop' : 'Pause shader backdrop'}
+          className="bg-bg/85 text-fg border-line hover:border-accent pointer-events-auto absolute right-4 bottom-4 z-20 inline-flex size-8 items-center justify-center rounded-[var(--radius-xs)] border backdrop-blur-xs transition-colors"
         >
           {paused ? (
             <Play className="size-3.5" aria-hidden="true" />

@@ -20,6 +20,7 @@ import { getLenis } from '@/components/motion/SmoothScroll'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { dur, fmEase } from '@/lib/motion'
+import { cycleTheme } from '@/lib/theme'
 
 type ActionItem = {
   id: string
@@ -54,20 +55,7 @@ export function CommandPalette() {
     }
 
     const toggleTheme = () => {
-      const root = document.documentElement
-      const cur = root.getAttribute('data-theme')
-      const next = cur === 'dark' ? 'light' : cur === 'light' ? 'editorial' : 'dark'
-      if (next === 'editorial') {
-        root.removeAttribute('data-theme')
-        try {
-          localStorage.removeItem('theme')
-        } catch {}
-      } else {
-        root.setAttribute('data-theme', next)
-        try {
-          localStorage.setItem('theme', next)
-        } catch {}
-      }
+      cycleTheme()
       setOpen(false)
     }
 
@@ -169,20 +157,7 @@ export function CommandPalette() {
         return
       }
       if (!inInput && !open && e.key.toLowerCase() === 't') {
-        const root = document.documentElement
-        const cur = root.getAttribute('data-theme')
-        const next = cur === 'dark' ? 'light' : cur === 'light' ? 'editorial' : 'dark'
-        if (next === 'editorial') {
-          root.removeAttribute('data-theme')
-          try {
-            localStorage.removeItem('theme')
-          } catch {}
-        } else {
-          root.setAttribute('data-theme', next)
-          try {
-            localStorage.setItem('theme', next)
-          } catch {}
-        }
+        cycleTheme()
       }
     }
 
@@ -250,7 +225,7 @@ export function CommandPalette() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: -8 }}
               transition={{ duration: dur.micro, ease: fmEase.out }}
-              className="bg-card text-fg border-line w-full max-w-[560px] overflow-hidden rounded-[var(--radius-md)] border shadow-2xl"
+              className="bg-card text-fg border-field w-full max-w-[560px] overflow-hidden rounded-[var(--radius-md)] border"
             >
               <div className="border-line flex items-center gap-3 border-b px-4 py-3">
                 <Search className="text-muted size-4 shrink-0" aria-hidden="true" />
@@ -290,7 +265,7 @@ export function CommandPalette() {
                           aria-selected={active}
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={item.run}
-                          className={`flex w-full items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left text-sm transition-colors ${
+                          className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-xs)] px-3 py-2.5 text-left text-sm transition-colors ${
                             active ? 'bg-accent text-on-accent' : 'text-fg hover:bg-surface'
                           }`}
                         >
@@ -299,7 +274,7 @@ export function CommandPalette() {
                             <span className="truncate font-medium">{item.label}</span>
                           </span>
                           <span
-                            className={`t-mono shrink-0 text-[11px] ${
+                            className={`t-mono shrink-0 text-xs ${
                               active ? 'opacity-90' : 'text-muted'
                             }`}
                           >
@@ -312,7 +287,7 @@ export function CommandPalette() {
                 )}
               </ul>
 
-              <div className="border-line bg-panel text-muted t-mono flex items-center justify-between border-t px-4 py-2 text-[11px]">
+              <div className="border-line bg-panel text-muted t-mono flex items-center justify-between border-t px-4 py-2 text-xs">
                 <span>↑↓ Navigate · ↵ Open</span>
                 <span className="inline-flex items-center gap-1">
                   <Command className="size-3" aria-hidden="true" />K to toggle
@@ -333,9 +308,9 @@ export function CommandPalette() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="bg-card text-fg border-accent fixed right-5 bottom-5 z-[150] inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium shadow-lg"
+            className="bg-card text-fg border-accent fixed right-5 bottom-16 z-[150] inline-flex items-center gap-2 rounded-[var(--radius-xs)] border px-4 py-2 text-xs font-medium"
           >
-            <Check className="text-accent size-3.5" aria-hidden="true" />
+            <Check className="text-accent-text size-3.5" aria-hidden="true" />
             Copied {profile.email}
           </motion.div>
         ) : null}
