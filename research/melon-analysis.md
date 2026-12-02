@@ -189,3 +189,23 @@ Durations cluster at **0.25 / 0.45 / 0.55–0.7 / 0.9s**.
 - **Testimonials:** red, with a "01 / 03" pager and arrow buttons.
 - **Footer:** columns stack.
 - **Hover-only effects:** client-cell fills are wired to `:active`/`:focus-visible` as well, so they work on tap (verified CSS). The direction-aware row fills are hover-only.
+
+---
+
+## 9. Forensic Update (2026-12-01 Live Walkthrough)
+
+Additional tokens, routes, and interactive mechanics verified directly in Chromium (`1440×900` and `390×844`):
+
+- **Exact Extended Tokens & Lab/OKLCH Progressive Enhancement:**
+  - `--black: #0f0000` (`lab(.9669% 4.29 1.54)`), `--white: #f6efed`, `--red: red` (`#FF0000` / `lab(54.3% 80.8 69.9)`), `--red-3: #e5524a`, `--liquid-pink: #ffb3b3`, `--sil-color: #b80000`, hero shader stops `--wm-stop0: #45e0ea`, `--wm-stop1: #1497ac`.
+  - Layout & timing helpers: `--gutter: 40px` (`20px` mobile), `--f-gap: 24px`, `--st-gap: clamp(72px, 9.5vw, 144px)`, `--atf-hero: max(83svh, calc(.8vh + 32.4vw + 64px))` (yields `747px` inside `900px` viewport so the first project card peeks cleanly at the fold), `--col-w: min(52vw, 92svh)`.
+- **Header Blend Mode (`2xl8lostbsxm4.css`):** Fixed top bar at `top: 22px` using `mix-blend-mode: difference` (`@keyframes topbar-blend` scroll-timeline) so nav links invert cleanly across dark red, cream, and black chapters (`work (7)`, `services (4)`, `pricing`, `articles (6)`, `about`, `contact`).
+- **Preloader Stroke-Fill Mechanics (`27hyzowjsbws7.css`):** `.f-ld__mark-fill` reveals horizontally via `clip-path: inset(0% 100% 0% 0%) -> inset(0)` synced with the `000% -> 100%` slashed-zero mono counter and bottom red bar.
+- **Testimonials Carousel (`3bhf79un3idq6.css`):** Full-bleed red grained shader (`kind-words-grain-desktop.webp`), giant quotation marks, and interactive `← 01/03 →` pager swapping client quotes immediately.
+- **Inner Routes Verified:**
+  - **`/services`:** 4 structured offerings (`SaaS & product design`, `Web design`, `Design for agencies`, `Website & product audit`) with red-blur-to-crisp heading morph (`data-liquid-head`).
+  - **`/pricing`:** `"Start small, then stay"` (`Audit` `$3,000` fixed / ~1 wk; `Project` from `$8,000` / 2–10 wks; `Monthly partner` from `$3,200/mo`), 4 numbered packages with `lekick-regular` red numerals (`01..04`: `$3,000`, `$8,000`, `$10,000`, `$15,000`), `"Agencies: $650 a day"`, monthly plans, and FAQ.
+  - **`/insights`:** 6 articles on `--white: #f6efed` cream with category filters (`All`, `Pricing`, `Web design`, `Product design`) and blackletter `W` drop-cap thumbnails.
+  - **`/about`:** Inline circular red-tinted portrait `.f-face` (`1.2136em`, `border-radius: 50%`) inside `"Piotr Brzeziński [avatar] — UX/UI & Product Designer in Poznań"`.
+  - **`/contact`:** Project-type pills (`Product / SaaS`, `Website`, `E-commerce`, `Design system`, `App`, `Audit`, `Something else`), underline-only inputs, and sticky `YOUR BRIEF / DRAFT` receipt card whose red spray fill rises dynamically with completion (`0% -> 43% Written`).
+  - **`@modal` Intercepting Route (`Mastercard Music`):** Opens a full-bleed brand-tinted `<dialog>` (`01 — Context` through `06 — Outcome`), floating `× Close` link, `pj-close-b` exit animation, and `lekick-regular` liquid headings while preserving underlying `/work` scroll state.
