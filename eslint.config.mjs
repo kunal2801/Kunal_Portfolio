@@ -17,6 +17,10 @@ const eslintConfig = defineConfig([
     'next-env.d.ts',
     'research/**',
     '.taste-skill/**',
+    // Liquid Glass UI (bilalgursen/liquid-glass): vendored, copied verbatim.
+    'src/components/liquid-glass/**',
+    // Singularity (AppKade, CC BY-NC-SA 3.0): vendored, copied verbatim.
+    'src/lib/singularity.js',
   ]),
 ])
 
