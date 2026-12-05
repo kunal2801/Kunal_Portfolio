@@ -1,131 +1,140 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { Command } from 'lucide-react'
 import { usePathname } from 'next/navigation'
-import { RollText } from '@/components/motion/RollText'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { profile } from '@/data/profile'
-import { projects } from '@/data/projects'
-import { dur, fmEase } from '@/lib/motion'
-import { MobileMenu } from './MobileMenu'
-import { ThemeToggle } from './ThemeToggle'
+import { useModKey } from '@/lib/platform'
 
-const CENTER_NAV = [
-  { href: '/work', label: 'Work', count: projects.length },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-] as const
+type Chapter = 'light' | 'dark'
 
-const ALL_NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-] as const
+/**
+ * Reads the chapter (light/dark ground) of whatever section sits under the header, so the
+ * header's ink always matches the page beneath it, and whether the page has left the top.
+ */
+function useChapterUnderHeader(pathname: string) {
+  const [chapter, setChapter] = useState<Chapter>('dark')
+  const [scrolled, setScrolled] = useState(false)
 
-export function Header() {
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      setScrolled(window.scrollY > 8)
+      // Geometry, not hit-testing: overlays (preloader, palette) never get in the way. Of the
+      // page's bands spanning the header's bottom edge, the innermost (shortest) one wins.
+      const edge = 64
+      let best: HTMLElement | null = null
+      let bestHeight = Infinity
+      for (const el of document.querySelectorAll<HTMLElement>(
+        'main [data-chapter], footer[data-chapter]',
+      )) {
+        const r = el.getBoundingClientRect()
+        if (r.top <= edge && r.bottom > edge && r.height < bestHeight) {
+          best = el
+          bestHeight = r.height
+        }
+      }
+      if (best) setChapter(best.dataset.chapter === 'light' ? 'light' : 'dark')
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [pathname])
+
+  return { chapter, scrolled }
+}
+
+/**
+ * The site header: the name on the left and the pages as plain words on the right, with no
+ * bar behind them. Each link draws an underline on hover and keeps it on the current page;
+ * Work carries the number of case studies. On first load the words rise into place. The
+ * header stays pinned on the home page, fading the ground in behind it once the page moves;
+ * on every other page it sits at the top and scrolls away with the page.
+ */
+export function Header({ workCount }: { workCount: number }) {
   const pathname = usePathname()
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
+  const { chapter, scrolled } = useChapterUnderHeader(pathname)
+  const mod = useModKey()
+  const pinned = pathname === '/'
 
-  const openCommandPalette = () => {
-    window.dispatchEvent(new Event('open-command-palette'))
-  }
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+
+  const pages = [
+    { href: '/work', label: 'Work', count: workCount },
+    { href: '/about', label: 'About' },
+    { href: '/contact', label: 'Contact' },
+  ]
 
   return (
     <header
-      data-chapter="dark"
-      className="site-header bg-bg/92 border-line text-fg fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md"
+      data-chapter={chapter}
+      data-scrolled={scrolled || undefined}
+      data-pinned={pinned || undefined}
+      className="site-header text-fg"
       style={{ viewTransitionName: 'site-header' }}
     >
-      <div className="shell flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        {/* Left: Darkroom registration mark + Name */}
-        <TransitionLink
-          href="/"
-          className="roll-host inline-flex items-center gap-2.5 justify-self-start"
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
+      <div className="shell flex h-16 items-center justify-between gap-4">
+        <TransitionLink href="/" className="site-header__home" aria-label={`${profile.name}, home`}>
+          <span
+            className="nav-in inline-flex items-baseline gap-3"
+            style={{ '--i': 0 } as CSSProperties}
           >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="17"
-              height="17"
-              stroke="currentColor"
-              strokeOpacity="0.45"
-              strokeWidth="1.5"
-            />
-            <rect x="7.5" y="7.5" width="5" height="5" fill="var(--accent)" />
-          </svg>
-          <span className="t-mono text-fg text-xs font-medium tracking-[0.08em] uppercase">
-            {profile.name}
-            <span className="text-muted hidden sm:inline"> · {profile.title}</span>
+            <span className="text-xl font-semibold tracking-[-0.03em]">
+              {profile.name}
+              <span className="text-accent-text">.</span>
+            </span>
+            <span className="t-label text-muted hidden text-[11px] tracking-[0.08em] uppercase md:inline">
+              {profile.jobTitle}
+            </span>
           </span>
         </TransitionLink>
 
-        {/* Center: RollText navigation */}
-        <nav aria-label="Primary" className="hidden justify-self-center sm:block">
-          <ul className="flex items-center gap-8">
-            {CENTER_NAV.map((item) => {
-              const active = isActive(item.href)
-              return (
-                <li key={item.href} className="relative py-1">
-                  <TransitionLink
-                    href={item.href}
-                    className={`roll-host relative inline-flex min-h-11 items-center gap-1 text-[0.9375rem] font-medium transition-colors ${
-                      active ? 'text-fg' : 'text-muted hover:text-fg'
-                    }`}
-                    aria-current={active ? 'page' : undefined}
-                  >
-                    <RollText text={item.label} />
-                    {'count' in item ? (
-                      <sup className="t-mono text-accent-text text-xs">({item.count})</sup>
-                    ) : null}
-                    {active ? (
-                      <motion.span
-                        layoutId="nav-active-bar"
-                        className="bg-accent absolute inset-x-0 bottom-1.5 h-[2px]"
-                        transition={{ duration: dur.micro, ease: fmEase.out }}
-                      />
-                    ) : null}
-                  </TransitionLink>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-
-        {/* Right: Command Palette trigger, Theme mode, Primary CTA */}
-        <div className="hidden items-center gap-2 justify-self-end sm:flex">
+        <nav aria-label="Primary" className="site-nav">
+          {pages.map((item, i) => (
+            <TransitionLink
+              key={item.href}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              className="site-nav__link"
+            >
+              <span className="nav-in" style={{ '--i': i + 1 } as CSSProperties}>
+                {item.label}
+                {item.count ? (
+                  <>
+                    <sup className="site-nav__count" aria-hidden="true">
+                      {item.count}
+                    </sup>
+                    <span className="sr-only"> ({item.count} case studies)</span>
+                  </>
+                ) : null}
+              </span>
+            </TransitionLink>
+          ))}
           <button
             type="button"
-            onClick={openCommandPalette}
-            aria-label="Open command palette"
-            className="t-mono border-line bg-card text-muted hover:border-field hover:text-fg hidden min-h-10 items-center gap-1.5 rounded-[var(--radius-xs)] border px-2.5 text-xs transition-colors md:inline-flex"
+            onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+            aria-keyshortcuts="Control+K Meta+K"
+            className="site-nav__link site-nav__search"
           >
-            <Command className="size-3" aria-hidden="true" />
-            <span>K</span>
-          </button>
-          <ThemeToggle />
-          <TransitionLink
-            href="/contact"
-            className="btn roll-host t-mono min-h-10 px-4 text-xs font-medium tracking-[0.04em]"
-          >
-            <RollText text="Start a brief" />
-            <span className="arrow" aria-hidden="true">
-              →
+            <span className="nav-in" style={{ '--i': pages.length + 1 } as CSSProperties}>
+              Search
+              {mod ? (
+                <sup className="site-nav__count" aria-hidden="true">
+                  {mod === '⌘' ? '⌘K' : 'Ctrl K'}
+                </sup>
+              ) : null}
             </span>
-          </TransitionLink>
-        </div>
-
-        <MobileMenu items={ALL_NAV} isActive={isActive} />
+          </button>
+        </nav>
       </div>
     </header>
   )

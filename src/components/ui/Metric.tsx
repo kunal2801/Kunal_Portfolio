@@ -32,7 +32,7 @@ export function Metric({ value, prefix = '', suffix = '', label, className = '' 
 
   return (
     <figure className={className}>
-      <p className="t-display text-accent-text">
+      <p className="t-display text-fg">
         <span className="sr-only">{`${prefix}${value}${suffix}`}</span>
         <span aria-hidden="true">
           {prefix}
@@ -40,7 +40,7 @@ export function Metric({ value, prefix = '', suffix = '', label, className = '' 
           {suffix}
         </span>
       </p>
-      <figcaption className="t-mono t-muted mt-3">{label}</figcaption>
+      <figcaption className="t-label t-muted mt-3">{label}</figcaption>
     </figure>
   )
 }

@@ -1,26 +1,13 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  ArrowUp,
-  Check,
-  Command,
-  Copy,
-  FileCode2,
-  Home,
-  Mail,
-  Search,
-  SunMoon,
-  User,
-  X,
-} from 'lucide-react'
+import { ArrowUp, Check, Copy, FileCode2, Home, Mail, Search, User, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getLenis } from '@/components/motion/SmoothScroll'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
-import { dur, fmEase } from '@/lib/motion'
-import { cycleTheme } from '@/lib/theme'
+import { useModKey } from '@/lib/platform'
 
 type ActionItem = {
   id: string
@@ -33,6 +20,7 @@ type ActionItem = {
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false)
+  const mod = useModKey()
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
   const [copiedToast, setCopiedToast] = useState(false)
@@ -51,11 +39,6 @@ export function CommandPalette() {
       } catch {}
       setCopiedToast(true)
       setTimeout(() => setCopiedToast(false), 2200)
-      setOpen(false)
-    }
-
-    const toggleTheme = () => {
-      cycleTheme()
       setOpen(false)
     }
 
@@ -87,7 +70,7 @@ export function CommandPalette() {
       {
         id: 'contact',
         group: 'Navigate',
-        label: 'Contact & Request Brief',
+        label: 'Contact · Let’s talk',
         hint: '/contact',
         icon: Mail,
         run: () => go('/contact'),
@@ -107,14 +90,6 @@ export function CommandPalette() {
         hint: 'Clipboard',
         icon: Copy,
         run: copyEmail,
-      },
-      {
-        id: 'theme',
-        group: 'Actions',
-        label: 'Cycle theme (Editorial / Dark / Light)',
-        hint: 'T',
-        icon: SunMoon,
-        run: toggleTheme,
       },
       {
         id: 'top',
@@ -140,11 +115,6 @@ export function CommandPalette() {
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null
-      const inInput =
-        target &&
-        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
-
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         if (open) {
@@ -154,10 +124,6 @@ export function CommandPalette() {
           setActiveIndex(0)
           setOpen(true)
         }
-        return
-      }
-      if (!inInput && !open && e.key.toLowerCase() === 't') {
-        cycleTheme()
       }
     }
 
@@ -214,20 +180,15 @@ export function CommandPalette() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: dur.instant }}
-            className="fixed inset-0 z-[140] flex items-start justify-center bg-black/65 px-4 pt-[14vh] backdrop-blur-md"
+            transition={{ duration: 0 }}
+            className="fixed inset-0 z-[140] flex items-start justify-center bg-black/40 px-4 pt-[14vh]"
             onClick={(e) => {
               if (e.target === e.currentTarget) setOpen(false)
             }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: -8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: -8 }}
-              transition={{ duration: dur.micro, ease: fmEase.out }}
-              className="bg-card text-fg border-field w-full max-w-[560px] overflow-hidden rounded-[var(--radius-md)] border"
-            >
-              <div className="border-line flex items-center gap-3 border-b px-4 py-3">
+            {/* Opened from the keyboard many times a day, so it appears and leaves instantly. */}
+            <div className="glass text-fg w-full max-w-[600px] overflow-hidden">
+              <div className="border-line flex items-center gap-3 border-b px-5 py-4">
                 <Search className="text-muted size-4 shrink-0" aria-hidden="true" />
                 <input
                   ref={inputRef}
@@ -238,13 +199,13 @@ export function CommandPalette() {
                   }}
                   placeholder="Jump to a project, route, or action..."
                   aria-label="Search commands"
-                  className="placeholder:text-muted w-full bg-transparent text-sm focus:outline-none"
+                  className="placeholder:text-muted w-full bg-transparent text-lg focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close command palette"
-                  className="text-muted hover:text-fg rounded p-1"
+                  className="text-muted hover:text-fg rounded-full p-1"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -252,7 +213,7 @@ export function CommandPalette() {
 
               <ul className="max-h-[340px] overflow-y-auto p-2" role="listbox">
                 {filtered.length === 0 ? (
-                  <li className="t-mono text-muted px-3 py-6 text-center">No matching commands</li>
+                  <li className="text-muted px-3 py-6 text-center text-sm">No matching commands</li>
                 ) : (
                   filtered.map((item, idx) => {
                     const Icon = item.icon
@@ -265,8 +226,8 @@ export function CommandPalette() {
                           aria-selected={active}
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={item.run}
-                          className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-xs)] px-3 py-2.5 text-left text-sm transition-colors ${
-                            active ? 'bg-accent text-on-accent' : 'text-fg hover:bg-surface'
+                          className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-left text-sm ${
+                            active ? 'bg-accent text-on-accent' : 'text-fg'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 truncate">
@@ -274,9 +235,7 @@ export function CommandPalette() {
                             <span className="truncate font-medium">{item.label}</span>
                           </span>
                           <span
-                            className={`t-mono shrink-0 text-xs ${
-                              active ? 'opacity-90' : 'text-muted'
-                            }`}
+                            className={`shrink-0 text-xs ${active ? 'opacity-90' : 'text-muted'}`}
                           >
                             {item.hint ?? item.group}
                           </span>
@@ -287,13 +246,11 @@ export function CommandPalette() {
                 )}
               </ul>
 
-              <div className="border-line bg-panel text-muted t-mono flex items-center justify-between border-t px-4 py-2 text-xs">
+              <div className="border-line text-muted flex items-center justify-between border-t px-5 py-2.5 text-xs">
                 <span>↑↓ Navigate · ↵ Open</span>
-                <span className="inline-flex items-center gap-1">
-                  <Command className="size-3" aria-hidden="true" />K to toggle
-                </span>
+                <span>{mod === '⌘' ? '⌘K' : 'Ctrl K'} to toggle</span>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -308,7 +265,7 @@ export function CommandPalette() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="bg-card text-fg border-accent fixed right-5 bottom-16 z-[150] inline-flex items-center gap-2 rounded-[var(--radius-xs)] border px-4 py-2 text-xs font-medium"
+            className="glass text-fg fixed right-5 bottom-16 z-[150] inline-flex items-center gap-2 !rounded-full px-4 py-2.5 text-sm font-medium"
           >
             <Check className="text-accent-text size-3.5" aria-hidden="true" />
             Copied {profile.email}
