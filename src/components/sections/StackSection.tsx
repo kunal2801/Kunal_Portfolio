@@ -1,28 +1,31 @@
-import { IrisSection } from '@/components/motion/IrisSection'
-import { Metric } from '@/components/ui/Metric'
+import { RevealWords } from '@/components/motion/RevealWords'
 import { DataEngineMetro } from './DataEngineMetro'
 import { StackLayers } from './StackLayers'
 
 export function StackSection() {
   return (
-    <IrisSection
+    <section
       id="act-04"
-      labelledBy="stack-title"
-      className="flex flex-col justify-center !py-[clamp(1.75rem,3.5svh,2.75rem)] md:min-h-[calc(100svh-4rem)]"
+      data-chapter="light"
+      aria-labelledby="stack-title"
+      className="section-band"
     >
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-        <h2 id="stack-title" className="t-h2">
-          Performance,{' '}
-          <span className="text-accent-text font-semibold">migration &amp; stack.</span>
-        </h2>
-        <Metric value={20} prefix="−" suffix="%" label="Data-retrieval latency" />
-      </div>
+      <div className="shell">
+        <RevealWords
+          id="stack-title"
+          className="t-statement max-w-[20ch]"
+          text="Faster queries. An active migration. The stack behind"
+          italic="both."
+        />
 
-      <DataEngineMetro />
+        <div className="card-surface mt-12 p-5 sm:p-8">
+          <DataEngineMetro />
+        </div>
 
-      <div className="mt-4">
-        <StackLayers compact />
+        <div className="mt-12">
+          <StackLayers compact />
+        </div>
       </div>
-    </IrisSection>
+    </section>
   )
 }

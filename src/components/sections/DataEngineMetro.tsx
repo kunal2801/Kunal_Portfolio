@@ -1,8 +1,9 @@
 'use client'
 
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { useState } from 'react'
+import { GlassSegmented } from '@/components/ui/GlassSegmented'
 import { TransitionLink } from '@/components/ui/TransitionLink'
 import { dur, fmEase } from '@/lib/motion'
 
@@ -10,7 +11,7 @@ type LineId = 'tuning' | 'migration' | 'api'
 
 const METRO_LINES: {
   id: LineId
-  index: string
+  tab: string
   title: string
   subtitle: string
   stations: string[]
@@ -21,39 +22,39 @@ const METRO_LINES: {
 }[] = [
   {
     id: 'tuning',
-    index: 'LINE 01',
+    tab: 'Tuning',
     title: 'SQL Server Tuning',
     subtitle: 'Indexing & Stored Procedures',
     stations: ['Request', 'ASP.NET Core', 'ADO.NET', 'Stored Procs & Indexes', 'SQL Server'],
     activeStation: 3,
     summary:
-      'Refactored reporting stored procedures, parameterized SQL queries, and table indexing accessed via ADO.NET — eliminating production query bottlenecks.',
+      'Optimised SQL Server stored procedures, queries and indexing strategies accessed through ADO.NET, cutting data-retrieval latency by 20%.',
     details: [
       { label: 'Access path', value: 'ADO.NET → Stored Procedures' },
       { label: 'Focus', value: 'Indexing & query execution paths' },
-      { label: 'Outcome', value: 'Indexed proc throughput' },
+      { label: 'Outcome', value: '20% lower retrieval latency' },
     ],
     href: '/work/query-performance-postgres-migration',
   },
   {
     id: 'migration',
-    index: 'LINE 02',
+    tab: 'Migration',
     title: 'PostgreSQL Migration',
     subtitle: 'SQL Server → Postgres',
     stations: ['App Logic', 'ADO.NET DAL', 'Procedure Adaptation', 'SQL Dialect', 'PostgreSQL'],
     activeStation: 4,
     summary:
-      'Actively migrating platform workloads from SQL Server to PostgreSQL by adapting data access layers and translating stored-procedure logic for cross-platform compatibility.',
+      'Contributing to an active migration from SQL Server to PostgreSQL, adapting data access layers and stored-procedure logic for cross-platform compatibility.',
     details: [
       { label: 'Direction', value: 'MS SQL Server → PostgreSQL' },
       { label: 'Scope', value: 'DAL & stored-procedure logic' },
-      { label: 'Status', value: 'Active production migration' },
+      { label: 'Status', value: 'In progress' },
     ],
     href: '/work/query-performance-postgres-migration',
   },
   {
     id: 'api',
-    index: 'LINE 03',
+    tab: 'Web API',
     title: 'ASP.NET Core Web API',
     subtitle: 'EF Core · JWT · Swagger',
     stations: ['HTTP Client', 'Auth & Role Guard', 'Controller', 'Repository + DI', 'SQL Server'],
@@ -70,7 +71,7 @@ const METRO_LINES: {
 ]
 
 /**
- * Interactive Backend Metro Track (inspired by justkamalthings.com's Open-Source Metro Visualizer).
+ * A request traced along a rail of stations, one line per piece of backend work.
  * Switching lines animates the request packet along the rail to the active node.
  */
 export function DataEngineMetro() {
@@ -83,50 +84,28 @@ export function DataEngineMetro() {
   const railStartPct = (0.5 / stationCount) * 100
 
   return (
-    <div className="border-line bg-card/95 border p-4 sm:p-5">
+    <div>
       {/* Line Selector Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="t-mono text-accent-text text-xs">Interactive Execution Rail</p>
-          <p className="text-muted mt-1 text-sm">
-            Select a backend track to trace the request packet
+          <h3 className="t-h3">Trace a request.</h3>
+          <p className="text-muted t-small mt-1">
+            Pick a piece of backend work and follow the packet to where the change happened.
           </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Backend engineering tracks"
-          className="bg-panel border-line flex flex-wrap gap-1 border p-1"
-        >
-          {METRO_LINES.map((item) => {
-            const selected = item.id === selectedId
-            return (
-              <button
-                key={item.id}
-                role="tab"
-                type="button"
-                aria-selected={selected}
-                onClick={() => setSelectedId(item.id)}
-                className={`t-mono relative px-3 py-1.5 text-xs transition-colors ${
-                  selected ? 'text-fg' : 'text-muted hover:text-fg'
-                }`}
-              >
-                {selected ? (
-                  <motion.span
-                    layoutId="metro-tab-pill"
-                    className="bg-card border-line absolute inset-0 border"
-                    transition={{ duration: dur.micro, ease: fmEase.out }}
-                  />
-                ) : null}
-                <span className="relative z-10">{item.title}</span>
-              </button>
-            )
-          })}
-        </div>
+        <GlassSegmented
+          label="Backend work"
+          controls="metro-detail"
+          size="md"
+          options={METRO_LINES.map((l) => ({ value: l.id, label: l.tab }))}
+          value={selectedId}
+          onChange={setSelectedId}
+        />
       </div>
 
       {/* Metro Track Visualizer: clean vertical trace on small mobile, horizontal animated rail >= 640px */}
-      <div className="border-line relative mt-4 border-y py-4 sm:py-5">
+      <div className="border-line relative mt-6 border-y py-5 sm:py-6">
         {/* Mobile vertical trace (< 640px) — hairline rows + registration squares */}
         <ol className="divide-line divide-y sm:hidden" aria-label="Execution stations">
           {line.stations.map((station, idx) => {
@@ -136,7 +115,7 @@ export function DataEngineMetro() {
               <li key={station} className="flex items-center justify-between gap-3 py-2.5">
                 <span className="flex items-center gap-2.5">
                   <span
-                    className={`inline-block size-2 shrink-0 border ${
+                    className={`inline-block size-2 shrink-0 rounded-full border ${
                       active
                         ? 'border-accent bg-accent'
                         : reached
@@ -145,11 +124,11 @@ export function DataEngineMetro() {
                     }`}
                     aria-hidden="true"
                   />
-                  <span className="t-mono text-muted text-xs">
+                  <span className="t-label text-muted text-xs">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   <span
-                    className={`t-mono text-xs ${
+                    className={`t-label text-xs ${
                       active ? 'text-accent-text font-semibold' : reached ? 'text-fg' : 'text-muted'
                     }`}
                   >
@@ -157,7 +136,7 @@ export function DataEngineMetro() {
                   </span>
                 </span>
                 {active ? (
-                  <span className="bg-accent text-on-accent t-mono px-2 py-0.5 text-xs font-semibold">
+                  <span className="bg-accent text-on-accent t-label rounded-full px-2 py-0.5 text-xs font-semibold">
                     PKT
                   </span>
                 ) : null}
@@ -183,7 +162,7 @@ export function DataEngineMetro() {
           {/* Animated Packet Train sitting clearly above the rail with 6px vertical air */}
           <motion.div
             aria-hidden="true"
-            className="bg-accent text-on-accent t-mono absolute top-0 z-10 -translate-x-1/2 px-2 py-0.5 text-xs font-semibold"
+            className="bg-accent text-on-accent t-label absolute top-0 z-10 -translate-x-1/2 rounded-full px-2 py-0.5 text-xs font-semibold"
             animate={{ left: `${packetLeftPct}%` }}
             transition={{ duration: dur.base, ease: fmEase.out }}
           >
@@ -198,7 +177,7 @@ export function DataEngineMetro() {
               return (
                 <div key={station} className="flex flex-col items-center text-center">
                   <span
-                    className={`-mt-[6px] mb-2.5 size-3 border-2 transition-colors ${
+                    className={`-mt-[6px] mb-2.5 size-3 rounded-full border-2 transition-colors ${
                       active
                         ? 'border-accent bg-accent'
                         : reached
@@ -208,7 +187,7 @@ export function DataEngineMetro() {
                     aria-hidden="true"
                   />
                   <span
-                    className={`t-mono text-xs ${
+                    className={`t-label text-xs ${
                       active ? 'text-accent-text font-semibold' : reached ? 'text-fg' : 'text-muted'
                     }`}
                   >
@@ -225,6 +204,8 @@ export function DataEngineMetro() {
       <AnimatePresence mode="wait">
         <motion.div
           key={line.id}
+          id="metro-detail"
+          aria-live="polite"
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
@@ -232,28 +213,25 @@ export function DataEngineMetro() {
           className="mt-4 grid items-end gap-4 lg:grid-cols-12"
         >
           <div className="space-y-1.5 lg:col-span-6">
-            <p className="t-mono text-accent-text text-xs">
-              {line.index} · {line.subtitle}
-            </p>
+            <h4 className="font-semibold">
+              {line.title} <span className="text-muted font-normal">· {line.subtitle}</span>
+            </h4>
             <p className="text-muted text-sm leading-relaxed">{line.summary}</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3 lg:col-span-6">
             {line.details.map((d) => (
               <div key={d.label} className="border-line border-t pt-2.5">
-                <p className="t-mono text-muted text-xs">{d.label}</p>
+                <p className="t-label text-muted text-xs">{d.label}</p>
                 <p className="mt-1 text-sm font-medium">{d.value}</p>
               </div>
             ))}
           </div>
 
           <div className="border-line col-span-full flex justify-end border-t pt-3">
-            <TransitionLink
-              href={line.href}
-              className="link-u inline-flex items-center gap-1.5 text-sm font-medium"
-            >
-              Read full case study
-              <ArrowRight className="arrow size-3.5" aria-hidden="true" />
+            <TransitionLink href={line.href} className="chev-link t-small">
+              Read the case study
+              <ChevronRight aria-hidden="true" />
             </TransitionLink>
           </div>
         </motion.div>

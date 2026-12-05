@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
+import { ArrowUpRight } from 'lucide-react'
 import { ContactForm } from '@/components/contact/ContactForm'
-import { Layer } from '@/components/layout/Layer'
-import { MaskedLines } from '@/components/motion/MaskedLines'
+import { MeltText } from '@/components/motion/MeltText'
 import { PageTransition } from '@/components/motion/PageTransition'
 import { LocalTime } from '@/components/ui/LocalTime'
 import { Todo } from '@/components/ui/Todo'
@@ -15,87 +15,86 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
+  const elsewhere = [profile.links.github, profile.links.linkedin]
+
   return (
     <PageTransition>
-      <Layer ground="inverse" labelledBy="contact-title" className="volumetric-glow !pb-12">
-        <div className="grid-page items-end gap-y-8">
+      <section
+        data-chapter="dark"
+        aria-labelledby="contact-title"
+        className="section-band !pt-[calc(var(--section-y)+1rem)]"
+      >
+        <div className="shell grid-page items-end gap-y-12">
           <div className="col-span-full lg:col-span-7">
-            <MaskedLines
-              as="h1"
-              id="contact-title"
-              className="t-statement max-w-[14ch]"
-              lines={['Have a product', 'or system to build?']}
-            />
-            <p className="t-lead text-muted measure mt-5">
-              Scope your freelance project or engineering inquiry below, or copy my email directly.
-              Every brief goes straight to my inbox.
+            <p className="flex items-center gap-3 text-sm">
+              <span aria-hidden="true" className="live-dot" />
+              Open to {profile.openTo}.
             </p>
+            <MeltText
+              as="h1"
+              trigger="arrive"
+              id="contact-title"
+              className="t-display mt-6"
+              text="Let's"
+              italic="talk."
+            />
           </div>
 
-          <dl className="col-span-full space-y-3 lg:col-span-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
-              <dt className="t-mono t-muted">Email</dt>
-              <dd>
-                <a href={`mailto:${profile.email}`} className="link-u font-medium break-all">
-                  {profile.email}
-                </a>
-              </dd>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
-              <dt className="t-mono t-muted">Local time</dt>
-              <dd>
-                <LocalTime
-                  timeZone={profile.timeZone}
-                  label={`${profile.timeZoneLabel} (UTC+5:30), ${profile.location}`}
-                />
-              </dd>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <dt className="t-mono t-muted">Elsewhere</dt>
-              <dd className="flex gap-6">
-                <a
-                  href={profile.links.github.href}
-                  className="link-u font-medium"
-                  target="_blank"
-                  rel="me noopener"
-                >
-                  GitHub{' '}
-                  <span className="arrow arrow-ne" aria-hidden="true">
-                    ↗
-                  </span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                <a
-                  href={profile.links.linkedin.href}
-                  className="link-u font-medium"
-                  target="_blank"
-                  rel="me noopener"
-                >
-                  LinkedIn{' '}
-                  <span className="arrow arrow-ne" aria-hidden="true">
-                    ↗
-                  </span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
+          <div className="col-span-full lg:col-span-5 lg:col-start-8">
+            <p className="t-lead">
+              Tell me about the product or system below, or write to me directly. Every message
+              comes straight to me.
+            </p>
+            <dl className="case-meta mt-8">
+              <div className="case-meta__row">
+                <dt className="text-muted">Email</dt>
+                <dd>
+                  <a href={`mailto:${profile.email}`} className="link-u break-all">
+                    {profile.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="case-meta__row">
+                <dt className="text-muted">Based in</dt>
+                <dd className="tabular-nums">
+                  {profile.location} ·{' '}
+                  <LocalTime timeZone={profile.timeZone} label={profile.timeZoneLabel} />
+                </dd>
+              </div>
+              <div className="case-meta__row">
+                <dt className="text-muted">Elsewhere</dt>
+                <dd className="flex flex-wrap gap-x-5 gap-y-1">
+                  {elsewhere.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="link-u inline-flex items-center gap-1"
+                      target="_blank"
+                      rel="me noopener"
+                    >
+                      {link.label}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+            <Todo>
+              TODO(confirm): typical reply time, and whether you are open to full-time, freelance or
+              both.
+            </Todo>
+          </div>
         </div>
+      </section>
 
-        <Todo>
-          TODO(confirm): typical reply time, and whether you are open to full-time, freelance or
-          both.
-        </Todo>
-      </Layer>
-
-      <Layer ground="surface">
-        <ContactForm
-          email={profile.email}
-          location={profile.location}
-          timeZone={profile.timeZone}
-          timeZoneLabel={profile.timeZoneLabel}
-        />
-      </Layer>
+      <section data-chapter="dark" aria-label="Contact form" className="section-band !pt-0">
+        <div className="shell">
+          <div className="border-line border-t pt-[clamp(3rem,8svh,5rem)]">
+            <ContactForm email={profile.email} />
+          </div>
+        </div>
+      </section>
     </PageTransition>
   )
 }

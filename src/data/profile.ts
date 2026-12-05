@@ -22,7 +22,7 @@ export const profile: Profile = {
     github: { label: 'GitHub', href: 'https://github.com/kunal2801' },
     linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kunal2801' },
   },
-  openTo: 'select freelance & engineering work',
+  openTo: 'freelance & full-time roles',
   headshot: {
     src: '/images/kunal-portrait.webp',
     alt: 'Studio monochrome portrait of Kunal',

@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { Layer } from '@/components/layout/Layer'
-import { MaskedLines } from '@/components/motion/MaskedLines'
+import { MeltText } from '@/components/motion/MeltText'
 import { PageTransition } from '@/components/motion/PageTransition'
-import { RollText } from '@/components/motion/RollText'
-import { TransitionLink } from '@/components/ui/TransitionLink'
+import { ArrowLink } from '@/components/ui/ArrowLink'
 
 export const metadata: Metadata = {
   title: 'Not found',
@@ -16,29 +15,30 @@ export default function NotFound() {
       <Layer
         ground="inverse"
         labelledBy="nf-title"
-        className="volumetric-glow flex min-h-[calc(100svh-4rem)] items-center"
+        className="flex min-h-[calc(100svh-4rem)] items-center text-center"
+        innerClassName="flex flex-col items-center"
       >
-        <MaskedLines
+        <MeltText
           as="h1"
+          trigger="arrive"
           id="nf-title"
           className="t-display"
-          lines={['404 — Route unmapped.']}
+          text="Nothing"
+          italic="here."
         />
-        <p className="t-lead measure t-muted mt-6">
+        <p className="t-lead text-muted mt-6 max-w-[40ch]">
           The request went down the stack and nothing answered. The page may have moved, or the link
           may be wrong.
         </p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <TransitionLink href="/" data-cursor="Home" className="btn roll-host">
-            <RollText text="Back to home" />
-            <span className="arrow" aria-hidden="true">
-              →
-            </span>
-          </TransitionLink>
-          <TransitionLink href="/work" className="btn btn-secondary roll-host">
-            <RollText text="See the work" />
-          </TransitionLink>
-        </div>
+        <nav
+          aria-label="Leave this page"
+          className="mt-10 flex flex-wrap justify-center gap-x-10 gap-y-4"
+        >
+          <ArrowLink href="/" back>
+            Back to home
+          </ArrowLink>
+          <ArrowLink href="/work">See the work</ArrowLink>
+        </nav>
       </Layer>
     </PageTransition>
   )

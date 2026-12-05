@@ -1,37 +1,41 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { MotionProvider } from '@/components/motion/MotionProvider'
+import { projects } from '@/data/projects'
 import { Preloader } from '@/components/motion/Preloader'
+import { ChapterGround } from '@/components/motion/ChapterGround'
+import { LiquidDefs } from '@/components/motion/LiquidHeading'
 import { SmoothScroll } from '@/components/motion/SmoothScroll'
-import { ActIndicator } from '@/components/ui/ActIndicator'
 import { CommandPalette } from '@/components/ui/CommandPalette'
-import { PointerBadge } from '@/components/ui/PointerBadge'
 import { profile } from '@/data/profile'
 import { bootScript } from '@/lib/boot'
 import { siteUrl } from '@/lib/site'
 import '@/styles/globals.css'
 
-const bricolage = Bricolage_Grotesque({
+// SF Pro is the world's face (it renders natively on Apple devices, first in the stack);
+// Inter with optical sizing is its open counterpart everywhere else.
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-bricolage',
+  axes: ['opsz'],
+  variable: '--font-inter',
   display: 'swap',
 })
 
+// One emphasised word per heading is set in this serif italic.
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['400'],
-  style: ['italic'],
-  variable: '--font-serif',
+  weight: '400',
+  style: 'italic',
+  variable: '--font-instrument',
   display: 'swap',
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
 })
 
@@ -57,8 +61,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#08090b' },
-    { media: '(prefers-color-scheme: light)', color: '#f3efe8' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#000000' },
   ],
   colorScheme: 'dark light',
 }
@@ -81,8 +85,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="en"
       data-type="software"
-      data-radius="sharp"
-      className={`${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      // Named outright so React keeps the root snapshot in every page change: the page burn
+      // takes the whole screen, not only the page, from the clicked point.
+      style={{ viewTransitionName: 'root' }}
       suppressHydrationWarning
     >
       <head>
@@ -96,16 +102,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <a href="#main" className="skip-link">
             Skip to content
           </a>
-          <Header />
+          <Header workCount={projects.length} />
           <main id="main" tabIndex={-1} className="relative flex-1 pt-16 outline-none">
             {children}
           </main>
           <Footer />
-          <div className="route-line" aria-hidden="true" />
           <SmoothScroll />
-          <ActIndicator />
+          <ChapterGround />
+          <LiquidDefs />
           <CommandPalette />
-          <PointerBadge />
         </MotionProvider>
         <script
           type="application/ld+json"

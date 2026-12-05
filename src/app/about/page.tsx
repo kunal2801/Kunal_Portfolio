@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
-import { Layer } from '@/components/layout/Layer'
-import { MaskedLines } from '@/components/motion/MaskedLines'
+import Image from 'next/image'
+import { LiquidHeading } from '@/components/motion/LiquidHeading'
+import { MeltText } from '@/components/motion/MeltText'
 import { PageTransition } from '@/components/motion/PageTransition'
-import { Reveal } from '@/components/motion/Reveal'
-import { RevealImage } from '@/components/motion/RevealImage'
-import { RollText } from '@/components/motion/RollText'
-import { StackLayers } from '@/components/sections/StackLayers'
+import { RevealList } from '@/components/motion/RevealWords'
+import { ExperienceSection } from '@/components/sections/ExperienceSection'
+import { ArrowLink } from '@/components/ui/ArrowLink'
 import { Todo } from '@/components/ui/Todo'
-import { TransitionLink } from '@/components/ui/TransitionLink'
-import { certifications, experience, training } from '@/data/experience'
 import { profile } from '@/data/profile'
 
 export const metadata: Metadata = {
@@ -18,115 +16,151 @@ export const metadata: Metadata = {
   openGraph: { url: '/about' },
 }
 
+/** The three layers of a request, as on the resume, each with the case study that shows it. */
+const DISCIPLINES = [
+  {
+    title: 'Interfaces',
+    body: 'React front ends in JavaScript, styled with SCSS and Material UI, with Next.js on newer work.',
+    href: '/work/chat-room-app',
+    link: 'Chat Room Web App',
+  },
+  {
+    title: 'APIs',
+    body: 'ASP.NET Core MVC modules and RESTful Web APIs in C#, with EF Core or ADO.NET, JWT auth and Swagger docs.',
+    href: '/work/dotnet-web-api',
+    link: '.NET Core Web API',
+  },
+  {
+    title: 'Data layers',
+    body: 'SQL Server stored procedures, queries and indexes, tuned to cut retrieval latency by 20%, now moving to PostgreSQL.',
+    href: '/work/query-performance-postgres-migration',
+    link: 'Query performance',
+  },
+]
+
+const TOOLS = [
+  'React',
+  'Next.js',
+  'C#',
+  'ASP.NET Core',
+  'EF Core',
+  'SQL Server',
+  'PostgreSQL',
+  'Firebase',
+  'Git and GitHub',
+  'Jira',
+]
+
+const ALSO =
+  'ADO.NET, LINQ, REST, JWT auth, Swagger/OpenAPI, dependency injection, SCSS, Material UI, Docker, GitHub Actions'
+
 export default function AboutPage() {
+  const headshot = profile.headshot
+
   return (
     <PageTransition>
-      <Layer ground="inverse" labelledBy="about-title" className="volumetric-glow">
-        <div className="grid-page gap-y-10">
-          <div className="col-span-full lg:col-span-5">
-            <MaskedLines
-              as="h1"
-              id="about-title"
-              className="t-statement"
-              lines={[profile.name, 'Full-stack engineering.']}
+      {/* Who he is: one line with his face in it, then the portrait beside the longer story */}
+      <section
+        data-chapter="light"
+        aria-labelledby="about-title"
+        className="section-band !pt-[calc(var(--section-y)+1rem)]"
+      >
+        <div className="shell">
+          <h1
+            id="about-title"
+            className="about-intro max-w-[18ch]"
+            aria-label={`${profile.name} — full-stack developer in Gurugram.`}
+          >
+            <MeltText as="span" trigger="arrive" text={profile.name} />{' '}
+            {headshot ? (
+              <span className="about-intro__chip">
+                <Image
+                  src={headshot.src}
+                  alt=""
+                  width={96}
+                  height={96}
+                  sizes="96px"
+                  preload
+                  className="about-chip"
+                />
+              </span>
+            ) : null}{' '}
+            <MeltText
+              as="span"
+              trigger="arrive"
+              start={profile.name.length}
+              text="— full-stack developer in"
+              italic="Gurugram."
             />
-            <p className="t-mono text-accent-text mt-4">
-              {profile.title} · {profile.location}
-            </p>
-            <Todo>{profile.todoFullName}</Todo>
-            {profile.headshot ? (
-              <RevealImage media={profile.headshot} className="mt-6 max-w-[260px]" priority />
-            ) : null}
-          </div>
-          <Reveal trigger="load" delay={0.12} className="col-span-full space-y-5 lg:col-span-7">
-            {profile.bio.map((p) => (
-              <p key={p} className="t-lead measure text-muted first:text-fg">
-                {p}
-              </p>
-            ))}
-            <div className="flex flex-wrap gap-3 pt-4">
-              <TransitionLink href="/work" className="btn roll-host">
-                <RollText text="Explore systems" />
-                <span className="arrow" aria-hidden="true">
-                  →
-                </span>
-              </TransitionLink>
-              <TransitionLink href="/contact" className="btn btn-secondary roll-host">
-                <RollText text="Start a brief" />
-              </TransitionLink>
-            </div>
-          </Reveal>
-        </div>
-      </Layer>
+          </h1>
+          <Todo>{profile.todoFullName}</Todo>
 
-      <Layer ground="surface" labelledBy="experience-title">
-        <h2 id="experience-title" className="t-h2 mb-10">
-          Experience &amp; <span className="text-accent-text font-semibold">education</span>
-        </h2>
-        <ol className="border-line border-b">
-          {experience.map((item) => (
-            <li key={item.title} className="border-line grid-page gap-y-4 border-t py-7 sm:py-8">
-              <p className="t-mono text-accent-text col-span-full lg:col-span-3">{item.period}</p>
-              <div className="col-span-full lg:col-span-9">
-                <h3 className="t-h3">{item.title}</h3>
-                <p className="t-muted mt-1">
-                  {item.org}
-                  {item.location ? `, ${item.location}` : ''}
-                </p>
-                {item.points.length ? (
-                  <ul className="mt-6 space-y-3">
-                    {item.points.map((pt) => (
-                      <li key={pt} className="measure flex gap-3">
-                        <span
-                          className="bg-accent mt-[0.55em] size-1.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
+          <div className="grid-page mt-[clamp(3rem,9svh,6rem)] items-start gap-y-12">
+            {headshot ? (
+              <div className="col-span-full sm:col-span-6 lg:col-span-4">
+                <Image
+                  src={headshot.src}
+                  alt={headshot.alt}
+                  width={headshot.width}
+                  height={headshot.height}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                  className="aspect-[4/5] w-full rounded-[var(--radius-lg)] object-cover"
+                />
               </div>
-            </li>
-          ))}
-        </ol>
-      </Layer>
-
-      <Layer ground="inverse" labelledBy="skills-title" className="volumetric-glow">
-        <h2 id="skills-title" className="t-h2 mb-10">
-          Skills, by <span className="text-accent-text font-semibold">layer</span>
-        </h2>
-        <StackLayers includeFoundations />
-      </Layer>
-
-      <Layer ground="base" labelledBy="credentials-title">
-        <h2 id="credentials-title" className="t-h2 mb-10">
-          Certification &amp; <span className="text-accent-text font-semibold">training</span>
-        </h2>
-        <div className="grid-page gap-y-6">
-          <div className="border-line bg-bg/95 col-span-full border p-6 sm:p-8 lg:col-span-6">
-            <h3 className="t-mono t-muted">Certification</h3>
-            <ul className="mt-4 space-y-3">
-              {certifications.map((c) => (
-                <li key={c} className="t-lead">
-                  {c}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="border-line bg-bg/95 col-span-full border p-6 sm:p-8 lg:col-span-6">
-            <h3 className="t-mono t-muted">Additional training</h3>
-            <ul className="mt-4 space-y-3">
-              {training.map((t) => (
-                <li key={t} className="flex items-start gap-3">
-                  <span className="bg-accent mt-[0.55em] size-1.5 shrink-0" aria-hidden="true" />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
+            ) : null}
+            <div className="col-span-full lg:col-span-6 lg:col-start-7">
+              <p className="t-lead text-fg">{profile.bio[0]}</p>
+              <div className="text-muted mt-8 grid gap-x-8 gap-y-5 leading-relaxed sm:grid-cols-2">
+                {profile.bio.slice(1).map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <ArrowLink href="/work" className="mt-10">
+                See the work
+              </ArrowLink>
+            </div>
           </div>
         </div>
-      </Layer>
+      </section>
+
+      {/* What he builds: the three layers of a request, as one line, then a column each */}
+      <section data-chapter="dark" aria-labelledby="do-title" className="section-band">
+        <div className="shell">
+          <RevealList
+            as="h2"
+            id="do-title"
+            label="What I build"
+            items={DISCIPLINES.map((d) => d.title)}
+            className="t-display"
+          />
+          <ul className="mt-[clamp(3rem,8svh,5rem)] grid gap-x-8 gap-y-10 md:grid-cols-3">
+            {DISCIPLINES.map((d) => (
+              <li key={d.title} className="border-line border-t pt-6">
+                <h3 className="font-semibold">{d.title}</h3>
+                <p className="text-muted mt-3 max-w-[38ch] leading-relaxed">{d.body}</p>
+                <ArrowLink href={d.href} className="mt-6">
+                  {d.link}
+                </ArrowLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* The tools: the title holds the left while the names run as one line on the right */}
+      <section data-chapter="light" aria-labelledby="tools-title" className="section-band">
+        <div className="shell grid-page gap-y-10">
+          <div className="col-span-full lg:col-span-5">
+            <LiquidHeading id="tools-title" text="Tools" className="t-display" />
+          </div>
+          <div className="col-span-full lg:col-span-6 lg:col-start-7">
+            <RevealList items={TOOLS} label="Main tools" className="t-h2" />
+            <p className="text-muted mt-10 max-w-[56ch] leading-relaxed">Also: {ALSO}.</p>
+          </div>
+        </div>
+      </section>
+
+      <ExperienceSection detailed />
     </PageTransition>
   )
 }

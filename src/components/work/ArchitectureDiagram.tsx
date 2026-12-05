@@ -196,7 +196,7 @@ export function ArchitectureDiagram({
         </svg>
 
         {gridOn ? (
-          <div className="bg-bg/90 border-line t-mono text-accent-text pointer-events-none absolute top-2.5 left-3 z-10 rounded-[var(--radius-xs)] border px-2 py-0.5 text-xs backdrop-blur-sm">
+          <div className="bg-bg/90 border-line t-label text-accent-text pointer-events-none absolute top-2.5 left-3 z-10 rounded-[var(--radius-xs)] border px-2 py-0.5 text-xs backdrop-blur-sm">
             {step?.path?.length
               ? `TRACE // ${step.path.join(' → ')}`
               : `GRID // ${diagram.cols}×${diagram.rows} · ${active.size} ACTIVE`}
@@ -219,7 +219,7 @@ export function ArchitectureDiagram({
               <div className="flex items-center justify-between gap-1.5">
                 <span className="diagram__label">{n.label}</span>
                 {gridOn ? (
-                  <span className="t-mono text-muted text-[9px]">
+                  <span className="t-label text-muted text-[9px]">
                     C{n.col}:R{n.row}
                   </span>
                 ) : null}
@@ -242,7 +242,7 @@ export function DiagramPath({ diagram, step }: { diagram: Diagram; step: Diagram
       {nodes.map((n, i) => (
         <li key={n.id} className={step.active.includes(n.id) ? 'is-active' : ''}>
           <span className="diagram-path__label">{n.label}</span>
-          {n.sub ? <span className="t-mono t-muted">{n.sub}</span> : null}
+          {n.sub ? <span className="t-label t-muted">{n.sub}</span> : null}
           {i < nodes.length - 1 ? (
             <span className="diagram-path__arrow" aria-hidden="true">
               ↓

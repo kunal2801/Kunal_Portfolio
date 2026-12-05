@@ -64,7 +64,7 @@ export function HeroStackTabs() {
       aria-label="Active engineering stack"
       className="border-line bg-card rounded-[var(--radius-sm)] border p-4 sm:p-5"
     >
-      <div className="t-mono mb-3 flex items-center justify-between gap-2 text-xs tracking-[0.06em] uppercase">
+      <div className="t-label mb-3 flex items-center justify-between gap-2 text-xs tracking-[0.06em] uppercase">
         <span className="text-accent-text">Active Stack</span>
         <span className="text-muted">
           {profile.location.split(',')[0]} ·{' '}
@@ -90,12 +90,12 @@ export function HeroStackTabs() {
                 {selected ? (
                   <span className="bg-accent inline-block size-1.5 shrink-0" aria-hidden="true" />
                 ) : null}
-                <span className={`t-mono text-xs ${selected ? 'text-accent-text' : 'text-muted'}`}>
+                <span className={`t-label text-xs ${selected ? 'text-accent-text' : 'text-muted'}`}>
                   {layer.num}
                 </span>
                 <span>{layer.label}</span>
               </span>
-              <span className="t-mono text-muted text-xs">{layer.tech}</span>
+              <span className="t-label text-muted text-xs">{layer.tech}</span>
               {selected ? (
                 <motion.span
                   layoutId="hero-lane-indicator"
@@ -119,11 +119,10 @@ export function HeroStackTabs() {
         >
           <p className="text-muted text-sm leading-relaxed">{current.trace}</p>
           <div className="mt-2.5 flex items-center justify-between gap-2">
-            <span className="t-mono text-accent-text text-xs">{current.tech}</span>
+            <span className="t-label text-accent-text text-xs">{current.tech}</span>
             <TransitionLink
               href={current.href}
-              data-cursor="Inspect"
-              className="link-u t-mono text-fg inline-flex items-center gap-1 text-xs"
+              className="link-u t-label text-fg inline-flex items-center gap-1 text-xs"
             >
               <span>{current.cta}</span>
               <ArrowRight className="arrow size-3" aria-hidden="true" />
