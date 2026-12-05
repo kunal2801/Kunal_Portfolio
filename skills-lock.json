@@ -98,6 +98,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "liquid-glass": {
+      "commit": "23fd4821f878154f479bb98e4c1bb6f0acb9a53e",
+      "computedHash": "24cae9de7d7431e0dd612d1e71ce4fd766895eea2fc82b91ef32d894960e3aff",
+      "skillPath": "skills/liquid-glass/SKILL.md",
+      "source": "bilalgursen/liquid-glass",
+      "sourceType": "github"
+    },
     "mobile-native": {
       "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
       "computedHash": "2f55a258f185314d585cb6a3514a66c15e9cfc8cd45c936284c4fb7374603d7e",
