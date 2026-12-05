@@ -1,9 +1,8 @@
 'use client'
 
 import { Pause, Play } from 'lucide-react'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '@/lib/motion'
-import { isLightThemeActive, subscribeTheme } from '@/lib/theme'
 
 const VERT = `
 attribute vec2 a_pos;
@@ -78,8 +77,7 @@ void main() {
 
 /**
  * Darkroom Silver & Signal Crimson WebGL halftone ember atmospheric backdrop.
- * Yields automatically to bone-paper ground tokens when data-theme="light" is active,
- * disables animation under prefers-reduced-motion, and exposes an accessible pause toggle.
+ * Disables animation under prefers-reduced-motion, and exposes an accessible pause toggle.
  */
 export function PainterlyField({
   className = '',
@@ -92,12 +90,11 @@ export function PainterlyField({
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [paused, setPaused] = useState(false)
   const [webglReady, setWebglReady] = useState(false)
-  const isLightTheme = useSyncExternalStore(subscribeTheme, isLightThemeActive, () => false)
 
   useEffect(() => {
     const canvas = canvasRef.current
     const host = hostRef.current
-    if (!canvas || !host || isLightTheme || prefersReducedMotion()) {
+    if (!canvas || !host || prefersReducedMotion()) {
       setWebglReady(false)
       return
     }
@@ -204,16 +201,7 @@ export function PainterlyField({
       gl.deleteShader(vs)
       gl.deleteShader(fs)
     }
-  }, [isLightTheme, paused])
-
-  if (isLightTheme) {
-    return (
-      <div
-        aria-hidden="true"
-        className={`volumetric-glow pointer-events-none absolute inset-0 z-0 ${className}`}
-      />
-    )
-  }
+  }, [paused])
 
   return (
     <div

@@ -7,7 +7,6 @@ export const dur = {
   roll: 0.42,
   base: 0.45,
   reveal: 0.72,
-  route: 0.75,
 } as const
 
 export const fmEase = {

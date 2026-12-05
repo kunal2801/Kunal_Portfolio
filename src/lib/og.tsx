@@ -18,8 +18,8 @@ export function renderOg({
         width: '100%',
         height: '100%',
         display: 'flex',
-        background: '#08090b',
-        color: '#f3efe8',
+        background: '#000000',
+        color: '#f5f5f7',
         padding: '72px 80px',
         position: 'relative',
         fontFamily: 'sans-serif',
@@ -32,7 +32,8 @@ export function renderOg({
           top: 72,
           width: 44,
           height: 44,
-          border: '2px solid rgba(243, 239, 232, 0.36)',
+          border: '2px solid rgba(245, 245, 247, 0.36)',
+          borderRadius: 22,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -42,7 +43,8 @@ export function renderOg({
           style={{
             width: 14,
             height: 14,
-            background: '#e13825',
+            borderRadius: 7,
+            background: '#ff9a3c',
           }}
         />
       </div>
@@ -55,26 +57,19 @@ export function renderOg({
           width: '100%',
         }}
       >
-        <div
-          style={{ fontSize: 22, letterSpacing: 2, textTransform: 'uppercase', color: '#f04a38' }}
-        >
-          {label}
-        </div>
+        <div style={{ fontSize: 22, color: '#ff9a3c' }}>{label}</div>
         <div
           style={{
             fontSize: title.length > 48 ? 62 : 76,
             lineHeight: 1.04,
-            letterSpacing: -2,
+            letterSpacing: -2.5,
+            fontWeight: 600,
             maxWidth: 960,
           }}
         >
           {title}
         </div>
-        <div
-          style={{ fontSize: 22, letterSpacing: 2, textTransform: 'uppercase', color: '#a7a198' }}
-        >
-          {footer}
-        </div>
+        <div style={{ fontSize: 22, color: '#a1a1a6' }}>{footer}</div>
       </div>
     </div>,
     ogSize,

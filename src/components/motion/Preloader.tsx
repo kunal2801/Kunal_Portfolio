@@ -7,9 +7,10 @@ import { prefersReducedMotion } from '@/lib/motion'
 const STORAGE_KEY = 'kunal_intro_seen'
 
 /**
- * First-visit editorial preloader (<= 950ms total, skipped on repeat tab visits
- * and under prefers-reduced-motion). Shown before hydration only when bootScript
- * marks html.intro-pending so repeat loads pay zero LCP cost.
+ * First-visit intro (<= 950ms total, skipped on repeat tab visits and under
+ * prefers-reduced-motion): the wordmark on black over a thin amber bar, then a fade into the
+ * hero. Shown before hydration only when bootScript marks html.intro-pending, so repeat
+ * loads pay zero LCP cost.
  */
 export function Preloader() {
   const [pct, setPct] = useState(0)
@@ -69,37 +70,21 @@ export function Preloader() {
 
   if (done) return null
 
-  const formatted = String(pct).padStart(3, '0')
-
   return (
     <div
       aria-hidden="true"
-      className={`site-preloader fixed inset-0 z-[180] flex flex-col justify-between bg-[#08090b] text-[#f3efe8] transition-[clip-path,opacity] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] ${
-        exiting
-          ? 'pointer-events-none opacity-0 [clip-path:inset(0_0_100%_0)]'
-          : '[clip-path:inset(0_0_0_0)]'
+      data-chapter="dark"
+      className={`site-preloader bg-bg text-fg fixed inset-0 z-[180] flex flex-col items-center justify-center gap-6 transition-opacity duration-300 ease-out ${
+        exiting ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
-      <div className="shell flex items-center justify-between pt-6">
-        <span className="t-mono text-xs tracking-[0.08em] text-[#a7a198] uppercase">
-          {profile.name} · {profile.title}
-        </span>
-        <span className="t-mono text-xs text-[#f04a38]">PLATE / 01</span>
-      </div>
-
-      <div className="shell flex items-end justify-between pb-8">
-        <p className="t-mono text-xs tracking-[0.08em] text-[#a7a198] uppercase">
-          Calibrating workspace
-        </p>
-        <p className="font-mono text-[clamp(2.5rem,7vw,5.5rem)] leading-none font-medium tracking-[-0.04em] text-[#f3efe8] tabular-nums">
-          {formatted}
-          <span className="text-[#f04a38]">%</span>
-        </p>
-      </div>
-
-      <div className="h-[2px] w-full bg-[#f3efe8]/10">
+      <p className="font-[family-name:var(--font-head)] text-[2rem] font-semibold tracking-[-0.03em]">
+        {profile.name}
+        <span className="text-accent-text">.</span>
+      </p>
+      <div className="bg-fg/12 h-[3px] w-28 overflow-hidden rounded-full">
         <div
-          className="h-full bg-[#e13825] transition-[width] duration-75 ease-out"
+          className="bg-accent h-full rounded-full transition-[width] duration-75 ease-out"
           style={{ width: `${pct}%` }}
         />
       </div>

@@ -4,7 +4,7 @@ import type { Media } from '@/data/types'
 type Props = { media: Media; className?: string; priority?: boolean; sizes?: string }
 
 /**
- * Responsive next/image frame with explicit dimensions (zero CLS) and subtle hairline border.
+ * Responsive next/image frame with explicit dimensions (zero CLS), set in a rounded tile.
  */
 export function RevealImage({
   media,
@@ -14,7 +14,7 @@ export function RevealImage({
 }: Props) {
   return (
     <figure className={className}>
-      <div className="border-line bg-panel overflow-hidden rounded-[var(--radius-xs)] border">
+      <div className="bg-panel overflow-hidden rounded-[var(--radius-md)]">
         <Image
           src={media.src}
           alt={media.alt}
@@ -26,7 +26,7 @@ export function RevealImage({
         />
       </div>
       {media.caption ? (
-        <figcaption className="t-mono t-muted mt-3">{media.caption}</figcaption>
+        <figcaption className="t-label t-muted mt-3">{media.caption}</figcaption>
       ) : null}
     </figure>
   )
