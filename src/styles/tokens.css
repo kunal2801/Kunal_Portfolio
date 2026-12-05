@@ -1,38 +1,48 @@
-/* Design system tokens: "Darkroom Silver & Signal Crimson" (Obsidian, Warm Bone & Crimson).
-   Sharp registration seams, silver-halide contrast, and crisp crimson action sweeps. */
+/* Design system tokens: "Event Horizon Glass".
+   An Apple pro-product page whose product is a person: true black and Apple light gray
+   chapters, frosted glass panes, continuous corners, and one light taken from the black
+   hole: its amber near side, for actions, links, focus and the live path through a diagram. */
 
 :root {
-  /* Darkroom Silver (obsidian plate) chapter tokens */
-  --d-bg: #08090b;
-  --d-surface: #121419;
-  --d-card: #101217;
-  --d-panel: #0b0c10;
-  --d-fg: #f3efe8;
-  --d-muted: #a7a198;
-  --d-line: rgba(243, 239, 232, 0.12);
-  --d-field: #8e887e;
-  --d-accent: #e13825;
-  --d-accent-text: #ff6250;
-  --d-accent-ink: #08090b;
-  --d-highlight: rgba(243, 239, 232, 0.06);
-  --d-glow: rgba(225, 56, 37, 0.16);
+  /* Black chapter */
+  --d-bg: #000000;
+  --d-surface: #0b0b0d;
+  --d-card: #1c1c1e;
+  --d-panel: #111113;
+  --d-fg: #f5f5f7;
+  --d-muted: #a1a1a6;
+  --d-line: rgba(255, 255, 255, 0.12);
+  --d-field: #6e6e73;
+  --d-accent: #ff9a3c;
+  --d-accent-text: #ff9a3c;
+  --d-accent-ink: #000000;
+  --d-highlight: rgba(255, 255, 255, 0.16);
+  --d-glow: rgba(255, 154, 60, 0.18);
+  --d-live: #30d158;
+  --d-glass: rgba(28, 28, 30, 0.46);
+  --d-glass-rim: rgba(255, 255, 255, 0.14);
+  --d-glass-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
 
-  /* Warm Bone Paper chapter tokens */
-  --l-bg: #f3efe8;
-  --l-surface: #e8e2d7;
-  --l-card: #faf8f4;
-  --l-panel: #ede7dd;
-  --l-fg: #08090b;
-  --l-muted: #56514a;
-  --l-line: rgba(8, 9, 11, 0.13);
-  --l-field: #615b53;
-  --l-accent: #b82616;
-  --l-accent-text: #b82616;
-  --l-accent-ink: #f3efe8;
-  --l-highlight: rgba(255, 255, 255, 0.85);
-  --l-glow: rgba(184, 38, 22, 0.12);
+  /* Light chapter */
+  --l-bg: #f5f5f7;
+  --l-surface: #ebebf0;
+  --l-card: #ffffff;
+  --l-panel: #ececf0;
+  --l-fg: #1d1d1f;
+  --l-muted: #6e6e73;
+  --l-line: rgba(0, 0, 0, 0.1);
+  --l-field: #86868b;
+  --l-accent: #a84a08;
+  --l-accent-text: #a84a08;
+  --l-accent-ink: #ffffff;
+  --l-highlight: rgba(255, 255, 255, 0.9);
+  --l-glow: rgba(168, 74, 8, 0.12);
+  --l-live: #248a3d;
+  --l-glass: rgba(255, 255, 255, 0.62);
+  --l-glass-rim: rgba(0, 0, 0, 0.06);
+  --l-glass-shadow: 0 22px 50px -26px rgba(0, 0, 0, 0.22);
 
-  /* Active ground defaults (Darkroom Hero opening) */
+  /* Active ground defaults (the black opening) */
   --bg: var(--d-bg);
   --surface: var(--d-surface);
   --card: var(--d-card);
@@ -46,15 +56,29 @@
   --on-accent: var(--d-accent-ink);
   --highlight: var(--d-highlight);
   --glow: var(--d-glow);
+  --live: var(--d-live);
+  --glass: var(--d-glass);
+  --glass-rim: var(--d-glass-rim);
+  --glass-shadow: var(--d-glass-shadow);
 
-  /* Type scale */
+  /* Faces: SF Pro on Apple devices, Inter (optical sizes) elsewhere; mono only for data */
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-inter), system-ui, sans-serif;
+  --font-head:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', var(--font-inter), system-ui, sans-serif;
+  --font-code: 'SF Mono', ui-monospace, var(--font-jetbrains), 'Cascadia Mono', monospace;
+  /* One emphasised word per heading, in a serif italic */
+  --font-serif: var(--font-instrument), 'New York', Georgia, serif;
+
+  /* Type scale (display capped at 6rem) */
   --step--1: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
-  --step-0: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
-  --step-1: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
-  --step-2: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
-  --step-3: clamp(1.75rem, 1.32rem + 1.8vw, 3rem);
-  --step-4: clamp(2.375rem, 1.55rem + 3.5vw, 4.75rem);
-  --step-5: clamp(2.75rem, 1.3rem + 6.2vw, 7.5rem);
+  --step-small: 0.9375rem;
+  --step-0: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --step-1: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --step-2: clamp(1.3125rem, 1.15rem + 0.6vw, 1.75rem);
+  --step-3: clamp(2rem, 1.45rem + 2.1vw, 3.5rem);
+  --step-4: clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem);
+  --step-5: clamp(3.25rem, 1.9rem + 5.4vw, 6rem);
 
   /* Space */
   --space-1: 4px;
@@ -67,20 +91,23 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 128px;
-  --section-y: clamp(4.5rem, 11svh, 8rem);
+  --section-y: clamp(5rem, 13svh, 9rem);
 
   /* Grid */
-  --page-max: 1280px;
+  --page-max: 1200px;
   --margin: 20px;
   --gutter: 16px;
   --cols: 12;
 
-  /* Crisp darkroom plate radii */
-  --radius-xs: 0px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
+  /* Continuous corners */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
+
+  /* Frosted material */
+  --blur: 28px;
 
   /* Motion tokens */
   --dur-instant: 120ms;
@@ -88,7 +115,6 @@
   --dur-roll: 420ms;
   --dur-base: 450ms;
   --dur-reveal: 720ms;
-  --dur-route: 750ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-roll: cubic-bezier(0.11, 0.06, 0.18, 1);
   --ease-micro: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -110,7 +136,7 @@
   }
 }
 
-/* Explicit Light / Dark chapter polarity */
+/* Chapter polarity: each section picks black or light with data-chapter */
 [data-chapter='dark'],
 [data-ground='inverse'] {
   --bg: var(--d-bg);
@@ -126,6 +152,10 @@
   --on-accent: var(--d-accent-ink);
   --highlight: var(--d-highlight);
   --glow: var(--d-glow);
+  --live: var(--d-live);
+  --glass: var(--d-glass);
+  --glass-rim: var(--d-glass-rim);
+  --glass-shadow: var(--d-glass-shadow);
   color-scheme: dark;
 }
 
@@ -145,60 +175,14 @@
   --on-accent: var(--l-accent-ink);
   --highlight: var(--l-highlight);
   --glow: var(--l-glow);
+  --live: var(--l-live);
+  --glass: var(--l-glass);
+  --glass-rim: var(--l-glass-rim);
+  --glass-shadow: var(--l-glass-shadow);
   color-scheme: light;
 }
 
 [data-ground='surface'] {
   --bg: var(--l-surface);
   --surface: var(--l-bg);
-}
-
-/* Manual full-site Dark or Light theme lock */
-:root[data-theme='dark'],
-:root[data-theme='dark'] [data-chapter='light'],
-:root[data-theme='dark'] [data-ground='base'],
-:root[data-theme='dark'] [data-ground='surface'] {
-  --bg: #08090b;
-  --surface: #121419;
-  --card: #101217;
-  --panel: #0b0c10;
-  --fg: var(--d-fg);
-  --muted: var(--d-muted);
-  --line: var(--d-line);
-  --field: var(--d-field);
-  --accent: var(--d-accent);
-  --accent-text: var(--d-accent-text);
-  --on-accent: var(--d-accent-ink);
-  --highlight: var(--d-highlight);
-  --glow: var(--d-glow);
-  color-scheme: dark;
-}
-:root[data-theme='dark'] [data-chapter='light'],
-:root[data-theme='dark'] [data-ground='surface'] {
-  --bg: #0e1014;
-  --surface: #14171d;
-}
-
-:root[data-theme='light'],
-:root[data-theme='light'] [data-chapter='dark'],
-:root[data-theme='light'] [data-ground='inverse'] {
-  --bg: #f3efe8;
-  --surface: #e8e2d7;
-  --card: #faf8f4;
-  --panel: #ede7dd;
-  --fg: var(--l-fg);
-  --muted: var(--l-muted);
-  --line: var(--l-line);
-  --field: var(--l-field);
-  --accent: var(--l-accent);
-  --accent-text: var(--l-accent-text);
-  --on-accent: var(--l-accent-ink);
-  --highlight: var(--l-highlight);
-  --glow: var(--l-glow);
-  color-scheme: light;
-}
-:root[data-theme='light'] [data-chapter='dark'],
-:root[data-theme='light'] [data-ground='inverse'] {
-  --bg: #e8e2d7;
-  --surface: #f3efe8;
 }
